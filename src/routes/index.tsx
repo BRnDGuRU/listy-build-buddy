@@ -644,16 +644,15 @@ function TypedText({ text, animate }: { text: string; animate: boolean }) {
 
 type HeroTab = "scraping" | "replies" | "infra";
 const heroTabOrder: HeroTab[] = ["scraping", "replies", "infra"];
-const rotatingWords = [
-  { lead: "Live in", word: "7–14 Days" },
-  { lead: "Powered by", word: "24/7 AI Replies" },
-  { lead: "Built for", word: "10 Appointments / Quarter" },
-];
+const rotatingSlots = ["AI-Powered", "10+ Account", "Done-For-You"];
 
 function Hero() {
   const [playing, setPlaying] = useState(false);
   const [motionOk, setMotionOk] = useState(false);
-  const [rotIndex, setRotIndex] = useState(0);
+  const [rotState, setRotState] = useState<{ current: number; prev: number | null }>({
+    current: 0,
+    prev: null,
+  });
   const [activeTab, setActiveTab] = useState<HeroTab>("scraping");
   const [userPicked, setUserPicked] = useState(false);
   const [hovered, setHovered] = useState(false);
@@ -710,8 +709,11 @@ function Hero() {
   useEffect(() => {
     if (!playing) return;
     const interval = setInterval(() => {
-      setRotIndex((prev) => (prev + 1) % rotatingWords.length);
-    }, 2800);
+      setRotState((state) => ({
+        current: (state.current + 1) % rotatingSlots.length,
+        prev: state.current,
+      }));
+    }, 2400);
     return () => clearInterval(interval);
   }, [playing]);
 
@@ -738,19 +740,34 @@ function Hero() {
                 id="hero-heading"
                 className="hero-reference-heading text-center font-hero font-bold text-foreground"
               >
-                <span className="block">Your <span className="hero-keyword">Consulting Rev Engine™</span></span>
-                <span className="hero-wording-grid inline-grid w-full align-baseline">
-                  {rotatingWords.map((item, index) => (
-                    <span
-                      key={item.word}
-                      aria-hidden={index !== rotIndex}
-                      data-testid={index === rotIndex ? "active-hero-wording" : undefined}
-                      className={`[grid-area:1/1] ${index === rotIndex ? "animate-rotnum-in" : "invisible"}`}
-                    >
-                      {item.lead}{" "}
-                      <span className="text-primary">{item.word}</span>.
-                    </span>
-                  ))}
+                <span className="block">
+                  Launch your{" "}
+                  <span className="hero-slot sm:text-left">
+                    {rotatingSlots.map((slot, index) => {
+                      const isCurrent = index === rotState.current;
+                      const isPrev = index === rotState.prev && rotState.prev !== rotState.current;
+                      const animClass = isCurrent
+                        ? rotState.prev !== null && motionOk
+                          ? "animate-rotnum-in"
+                          : ""
+                        : isPrev && motionOk
+                          ? "animate-rotnum-out pointer-events-none"
+                          : "invisible pointer-events-none";
+                      return (
+                        <span
+                          key={slot}
+                          aria-hidden={!isCurrent}
+                          data-testid={isCurrent ? "active-hero-wording" : undefined}
+                          className={`[grid-area:1/1] whitespace-nowrap text-primary ${animClass}`}
+                        >
+                          {slot}
+                        </span>
+                      );
+                    })}
+                  </span>
+                </span>
+                <span className="block">
+                  <span className="hero-keyword">Consulting Rev Engine™</span>.
                 </span>
               </h1>
             </Reveal>
@@ -758,7 +775,7 @@ function Hero() {
 
           {/* Clean Subtitle Paragraph (ListKit Style with Underline & Highlight Box) */}
           <Reveal delay={200}>
-            <p className="max-w-[1120px] text-center text-lg font-normal leading-[1.5] tracking-[-0.025em] text-muted-foreground sm:text-2xl md:text-[28px]">
+            <p className="max-w-[980px] text-center text-lg font-normal leading-[1.55] tracking-[-0.02em] text-muted-foreground sm:text-xl md:text-[24px]">
               With BrndGuru, deploy LinkedIn outreach, AI replies, founder content and a complimentary GHL CRM — all built for US consulting firms.{" "}
               <span className="underline decoration-primary decoration-[3px] underline-offset-4 font-semibold text-foreground">
                 One partner builds, manages and scales your pipeline.
