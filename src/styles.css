@@ -547,6 +547,24 @@
     ),
     var(--background);
 }
+.hero-reference-heading {
+  font-size: clamp(2.25rem, 6.45vw, 5.25rem);
+  line-height: 1.12;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+.hero-wording-grid {
+  margin-top: 0.08em;
+}
+@media (max-width: 639px) {
+  .hero-reference-heading {
+    font-size: clamp(2.25rem, 9.4vw, 3.5rem);
+    line-height: 1.14;
+  }
+  .hero-wording-grid {
+    margin-top: 0.2em;
+  }
+}
 .hero-glow-strong {
   box-shadow: 0 4px 16px -2px color-mix(in oklab, var(--primary) 40%, transparent);
 }

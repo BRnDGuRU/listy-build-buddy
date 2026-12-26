@@ -645,9 +645,9 @@ function TypedText({ text, animate }: { text: string; animate: boolean }) {
 type HeroTab = "scraping" | "replies" | "infra";
 const heroTabOrder: HeroTab[] = ["scraping", "replies", "infra"];
 const rotatingWords = [
-  { lead: "in", word: "7–14 Days" },
-  { lead: "with", word: "24/7 AI Replies" },
-  { lead: "for", word: "10 Appointments / Quarter" },
+  { lead: "Live in", word: "7–14 Days" },
+  { lead: "Powered by", word: "24/7 AI Replies" },
+  { lead: "Built for", word: "10 Appointments / Quarter" },
 ];
 
 function Hero() {
@@ -713,23 +713,22 @@ function Hero() {
       setRotIndex((prev) => (prev + 1) % rotatingWords.length);
     }, 2800);
     return () => clearInterval(interval);
-  }, [playing, rotatingWords.length]);
+  }, [playing]);
 
   return (
     <section
       id="top"
       aria-labelledby="hero-heading"
-      className="hero-consulting relative overflow-hidden px-5 pb-16 pt-12 text-foreground sm:px-8 md:py-20"
+      className="hero-consulting relative overflow-hidden px-5 pb-16 pt-10 text-foreground sm:px-8 md:pb-20 md:pt-12"
     >
-      <div className="relative z-10 mx-auto flex max-w-[1040px] flex-col items-center gap-10 sm:gap-12">
+      <div className="relative z-10 mx-auto flex max-w-[1240px] flex-col items-center gap-10 sm:gap-12">
         {/* Top Header Group (ListKit Style) */}
-        <div className="flex w-full flex-col items-center gap-6">
-          <div className="flex w-full flex-col items-center gap-4">
+        <div className="flex w-full flex-col items-center gap-7 md:gap-9">
+          <div className="flex w-full flex-col items-center gap-7">
             {/* Clean Pill Eyebrow */}
             <Reveal>
-              <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-center text-[13px] font-semibold tracking-[-0.15px] text-primary sm:text-sm">
-                <Sparkles className="size-3.5 text-primary" /> For US B2B Consulting Firms • Launch
-                Fast. Optimize. Scale.
+              <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-5 py-2 text-center text-[13px] font-medium tracking-[-0.15px] text-primary sm:px-6 sm:py-2.5 sm:text-base">
+                The Rev Engine for US B2B Consulting Firms
               </span>
             </Reveal>
 
@@ -737,27 +736,21 @@ function Hero() {
             <Reveal delay={100}>
               <h1
                 id="hero-heading"
-                className="text-balance text-center text-[34px] font-bold leading-[1.04] tracking-[-0.05em] text-foreground sm:text-[52px] md:text-[72px]"
+                className="hero-reference-heading text-center font-hero font-bold text-foreground"
               >
-                <span className="block">
-                  Launch your{" "}
-                  <span className="hero-keyword text-primary">Consulting Rev Engine™</span>{" "}
-                  <span className="inline-grid max-w-full align-baseline font-[inherit] leading-[inherit] tabular-nums">
-                    {rotatingWords.map((item, index) => (
-                      <span
-                        key={item.word}
-                        className={`[grid-area:1/1] text-center ${
-                          index === rotIndex ? "animate-rotnum-in" : "invisible"
-                        }`}
-                      >
-                        {item.lead}{" "}
-                        <span className="font-bold text-primary underline decoration-primary decoration-[3.5px] underline-offset-8">
-                          {item.word}
-                        </span>
-                        .
-                      </span>
-                    ))}
-                  </span>
+                <span className="block">Your <span className="hero-keyword">Consulting Rev Engine™</span></span>
+                <span className="hero-wording-grid inline-grid w-full align-baseline">
+                  {rotatingWords.map((item, index) => (
+                    <span
+                      key={item.word}
+                      aria-hidden={index !== rotIndex}
+                      data-testid={index === rotIndex ? "active-hero-wording" : undefined}
+                      className={`[grid-area:1/1] ${index === rotIndex ? "animate-rotnum-in" : "invisible"}`}
+                    >
+                      {item.lead}{" "}
+                      <span className="text-primary">{item.word}</span>.
+                    </span>
+                  ))}
                 </span>
               </h1>
             </Reveal>
@@ -765,9 +758,8 @@ function Hero() {
 
           {/* Clean Subtitle Paragraph (ListKit Style with Underline & Highlight Box) */}
           <Reveal delay={200}>
-            <p className="max-w-3xl text-center text-base font-medium leading-[1.38] tracking-[-0.025em] text-muted-foreground sm:text-xl md:text-2xl">
-              LinkedIn outreach, AI replies, founder content and complimentary GHL CRM — built for
-              US consulting firms.{" "}
+            <p className="max-w-[1120px] text-center text-lg font-normal leading-[1.5] tracking-[-0.025em] text-muted-foreground sm:text-2xl md:text-[28px]">
+              With BrndGuru, deploy LinkedIn outreach, AI replies, founder content and a complimentary GHL CRM — all built for US consulting firms.{" "}
               <span className="underline decoration-primary decoration-[3px] underline-offset-4 font-semibold text-foreground">
                 One partner builds, manages and scales your pipeline.
               </span>{" "}
@@ -844,7 +836,7 @@ function Hero() {
           </div>
         </Reveal>
         {/* ListKit-Style Interactive Showcase Window */}
-        <Reveal scale delay={350} className="w-full">
+        <Reveal scale delay={350} className="w-full max-w-[1040px]">
           <div
             ref={previewRef}
             className="hero-preview overflow-hidden rounded-3xl border border-border bg-card shadow-card"
