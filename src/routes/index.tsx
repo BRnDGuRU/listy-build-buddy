@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   Activity,
   ArrowRight,
@@ -1239,509 +1239,13 @@ function Hero() {
   );
 }
 
-function EcosystemSection() {
-  return (
-    <section
-      id="ecosystem"
-      className="border-b border-ink-border bg-ink py-16 text-primary-foreground md:py-24"
-    >
-      <div className="page-container">
-        <Reveal>
-          <div className="mx-auto max-w-3xl text-center">
-            <span className="eyebrow eyebrow-dark">
-              <Workflow className="size-3.5 text-primary" /> Core 4-Part Ecosystem
-            </span>
-            <h2 className="mt-4 font-display text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
-              One Engine. From Outreach To Appointments.
-            </h2>
-            <p className="mt-4 text-base text-ink-muted sm:text-lg">
-              Consulting Rev Engine™ connects your US buyer targeting, LinkedIn outreach, AI replies
-              and complimentary CRM.
-            </p>
-          </div>
-        </Reveal>
-
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {ecosystemSteps.map((step, idx) => (
-            <Reveal key={step.number} delay={100 * (idx + 1)}>
-              <div className="flex h-full flex-col justify-between rounded-3xl border border-ink-border bg-ink-card p-6 shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:border-primary/50">
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="font-display text-xs font-black uppercase tracking-wider text-primary">
-                      {step.number}
-                    </span>
-                    <step.icon className="size-5 text-brand-light" />
-                  </div>
-                  <h3 className="mt-5 font-display text-lg font-bold text-primary-foreground">
-                    {step.title}
-                  </h3>
-                  <span className="text-xs font-semibold text-brand-light">{step.subtitle}</span>
-                  <div className="my-4 border-t border-ink-border" />
-                  <ul className="space-y-2.5">
-                    {step.items.map((item) => (
-                      <li key={item} className="flex items-center gap-2 text-xs text-ink-muted">
-                        <Check className="size-3.5 shrink-0 text-primary" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function IncludedSection() {
-  return (
-    <section id="included" className="section-space bg-background">
-      <div className="page-container">
-        <Reveal>
-          <div className="max-w-3xl">
-            <span className="eyebrow">Everything Included</span>
-            <h2 className="section-title mt-5">Your Core Engine. Two Optional Top-Ups.</h2>
-            <p className="mt-5 max-w-2xl leading-relaxed text-muted-foreground">
-              Start with Consulting Rev Engine™. Add email reach or paid retargeting when you need
-              it — without rebuilding your pipeline.
-            </p>
-          </div>
-        </Reveal>
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {inclusions.map((item, idx) => (
-            <Reveal key={item.title} delay={50 * (idx + 1)}>
-              <article className="flex h-full flex-col justify-between rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-soft">
-                <div>
-                  <div className="flex items-center justify-between">
-                    <item.icon className="h-6 w-6 text-primary" />
-                    <span className="rounded-full border border-success/30 bg-success/10 px-2.5 py-0.5 text-[10px] font-bold text-success font-display">
-                      {item.badge}
-                    </span>
-                  </div>
-                  <h3 className="mt-6 font-display text-base font-bold text-foreground">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{item.text}</p>
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function EnginePillarsSection() {
-  return (
-    <section className="section-space bg-soft">
-      <div className="page-container">
-        <Reveal>
-          <div className="grid gap-8 lg:grid-cols-[.85fr_1.15fr]">
-            <div>
-              <span className="eyebrow">What We Build</span>
-              <h2 className="section-title mt-5">Built For Consulting. Run For Growth.</h2>
-            </div>
-            <p className="max-w-xl self-end leading-relaxed text-muted-foreground">
-              Your expertise deserves more than referrals and random outreach. We connect the work
-              that turns buyer interest into sales conversations.
-            </p>
-          </div>
-        </Reveal>
-        <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {enginePillars.map((pillar, idx) => (
-            <Reveal key={pillar.number} delay={80 * (idx + 1)}>
-              <article className="h-full rounded-2xl border border-border bg-card p-7 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-soft">
-                <div className="flex items-center justify-between">
-                  <span className="font-display text-xs font-black uppercase tracking-wider text-primary">
-                    {pillar.number}
-                  </span>
-                  <pillar.icon className="h-5 w-5 text-primary" />
-                </div>
-                <h3 className="mt-6 font-display text-lg font-bold">{pillar.title}</h3>
-                <p className="mt-2.5 text-xs leading-relaxed text-muted-foreground">
-                  {pillar.text}
-                </p>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-const techIntegrations = [
-  {
-    category: "Core · Consulting Rev Engine™",
-    description: "Your primary consulting acquisition engine.",
-    tools: [
-      { name: "LinkedIn Outreach", role: "10+ Accounts & ICP Prospecting", badge: "Core" },
-      { name: "Founder Content", role: "Consulting Authority", badge: "Core" },
-      { name: "AI Reply Agent", role: "Intent & Calendar Routing", badge: "Core" },
-      { name: "GHL CRM", role: "Pipeline & Real-Time Dashboard", badge: "Complimentary" },
-    ],
-  },
-  {
-    category: "Top-Up #1 · Cold Email GTM",
-    description: "Extend reach with email and complimentary assets.",
-    tools: [
-      { name: "AI Scraping & Reply Agents", role: "Research & Reply Workflows", badge: "Email" },
-      { name: "Multi-Inbox Sending", role: "Warmup & Deliverability Management", badge: "Email" },
-      {
-        name: "8M+ Leads & 50K Agency Owners",
-        role: "Supplementary Lead Assets",
-        badge: "Complimentary",
-      },
-      { name: "ManyReach", role: "20K Email Credits", badge: "Complimentary" },
-    ],
-  },
-  {
-    category: "Top-Up #2 · Paid Ads Retargeting",
-    description: "Re-engage warm buyers in the same pipeline.",
-    tools: [
-      { name: "Google", role: "Retargeting Campaign", badge: "Optional" },
-      { name: "Meta", role: "Retargeting Campaign", badge: "Optional" },
-      { name: "LinkedIn", role: "Retargeting Campaign", badge: "Optional" },
-      { name: "GHL Lead-Form Routing", role: "One Core Campaign Per Platform", badge: "Connected" },
-    ],
-  },
-];
-
-function TechStackSection() {
-  return (
-    <section className="section-space dark-grid text-primary-foreground">
-      <div className="page-container">
-        <Reveal>
-          <div className="mx-auto max-w-3xl text-center">
-            <span className="eyebrow eyebrow-dark">
-              <Layers className="size-3.5 text-primary" /> Connected Architecture
-            </span>
-            <h2 className="section-title mt-5">Three Offers. One Connected Stack.</h2>
-            <p className="mt-4 text-ink-muted">
-              Core LinkedIn outreach, optional email and optional retargeting — all connected to
-              your complimentary GHL CRM.
-            </p>
-          </div>
-        </Reveal>
-
-        <div className="mt-14 grid gap-8 lg:grid-cols-3">
-          {techIntegrations.map((group, idx) => (
-            <Reveal key={group.category} delay={100 * (idx + 1)}>
-              <div className="flex h-full flex-col justify-between rounded-3xl border border-ink-border bg-ink-card/90 p-7 shadow-soft">
-                <div>
-                  <span className="font-display text-xs font-bold uppercase tracking-wider text-brand-light">
-                    {group.category}
-                  </span>
-                  <p className="mt-1 text-xs text-ink-muted">{group.description}</p>
-                  <div className="mt-6 space-y-3">
-                    {group.tools.map((tool) => (
-                      <div
-                        key={tool.name}
-                        className="flex items-center justify-between rounded-xl border border-ink-border bg-ink-elevated p-3.5 transition-all hover:border-primary/50"
-                      >
-                        <div>
-                          <strong className="block font-display text-sm font-bold text-primary-foreground">
-                            {tool.name}
-                          </strong>
-                          <span className="text-[11px] text-ink-muted">{tool.role}</span>
-                        </div>
-                        <span className="rounded-md border border-ink-border bg-ink px-2 py-0.5 font-display text-[10px] font-semibold text-primary">
-                          {tool.badge}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function OldWaySection() {
-  return (
-    <section className="section-space bg-background">
-      <div className="page-container">
-        <Reveal>
-          <div className="max-w-3xl">
-            <span className="eyebrow">A Better Operating Model</span>
-            <h2 className="section-title mt-5">Scattered Effort vs. A Consulting Rev Engine</h2>
-          </div>
-        </Reveal>
-        <div className="mt-12 grid gap-6 lg:grid-cols-2">
-          <Reveal delay={100}>
-            <article className="h-full rounded-2xl border border-border bg-soft p-7 sm:p-9">
-              <p className="font-display text-xs font-bold uppercase text-muted-foreground">
-                Disconnected Acquisition
-              </p>
-              <h3 className="mt-4 font-display text-2xl font-bold text-foreground">
-                Tools Without An Operator
-              </h3>
-              <ul className="mt-8 space-y-4 text-sm text-muted-foreground">
-                {[
-                  "Relying on referrals without a repeatable outbound pipeline",
-                  "Partners spend selling time coordinating disconnected tools",
-                  "Generic messages fail to communicate your consulting expertise",
-                  "Interested buyers wait while replies and follow-ups fall behind",
-                  "Multiple channels create fragmented reporting and ownership",
-                ].map((item) => (
-                  <li key={item} className="flex gap-3">
-                    <X className="h-5 w-5 shrink-0 text-destructive" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-          </Reveal>
-          <Reveal delay={200}>
-            <article className="h-full rounded-2xl border border-primary/40 bg-card p-7 shadow-soft sm:p-9">
-              <p className="font-display text-xs font-bold uppercase text-primary">
-                The Consulting Rev Engine Model
-              </p>
-              <h3 className="mt-4 font-display text-2xl font-bold text-foreground">
-                One Partner. One Consulting Pipeline.
-              </h3>
-              <ul className="mt-8 space-y-4 text-sm text-foreground">
-                {[
-                  "Consulting Rev Engine™ deployed in 7–14 days",
-                  "10+ LinkedIn accounts, ICP prospecting and founder content",
-                  "AI replies and calendar routing support qualified conversations",
-                  "Complimentary GHL CRM and real-time pipeline visibility",
-                  "Optional email and retargeting connect to the same pipeline",
-                ].map((item) => (
-                  <li key={item} className="flex gap-3">
-                    <Check className="h-5 w-5 shrink-0 text-primary" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-          </Reveal>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function RoadmapSection() {
-  return (
-    <section id="roadmap" className="section-space bg-background">
-      <div className="page-container">
-        <Reveal>
-          <div className="mx-auto max-w-3xl text-center">
-            <span className="eyebrow">Your First Quarter</span>
-            <h2 className="section-title mt-5">Deploy In 7–14 Days. Improve Every Quarter.</h2>
-            <p className="mt-4 text-muted-foreground">
-              Start with a focused deployment. Then refine targeting, messaging and appointments
-              with ongoing support.
-            </p>
-          </div>
-        </Reveal>
-
-        <div className="mt-14 space-y-4">
-          {roadmap.map((item, idx) => (
-            <Reveal key={item.stage} delay={100 * (idx + 1)}>
-              <div className="flex flex-col gap-6 rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 lg:flex-row lg:items-center lg:justify-between">
-                <div className="flex items-start gap-4 lg:w-1/4">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft font-display text-sm font-bold text-primary">
-                    {item.stage}
-                  </span>
-                  <div>
-                    <span className="font-display text-xs font-bold text-primary">
-                      {item.period}
-                    </span>
-                    <h3 className="font-display text-base font-bold text-foreground">
-                      {item.title}
-                    </h3>
-                  </div>
-                </div>
-
-                <div className="lg:w-2/5">
-                  <p className="text-xs font-semibold text-foreground">{item.focus}</p>
-                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{item.text}</p>
-                </div>
-
-                <div className="flex items-center justify-between rounded-xl border border-border bg-soft px-4 py-3 lg:w-1/4">
-                  <div>
-                    <span className="block text-[10px] uppercase tracking-wider text-muted-foreground font-display">
-                      Phase Deliverable
-                    </span>
-                    <strong className="text-xs font-bold text-primary font-display">
-                      {item.deliverable}
-                    </strong>
-                  </div>
-                  <BadgeCheck className="size-5 text-primary" />
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function VariableCostsSection() {
-  const [tierIndex, setTierIndex] = useState(2);
-  const currentTier = volumeTiers[tierIndex]!;
-
-  return (
-    <section
-      id="variable-costs"
-      className="border-y border-ink-border bg-ink py-16 text-primary-foreground md:py-24"
-    >
-      <div className="page-container">
-        <Reveal>
-          <div className="mx-auto max-w-3xl text-center">
-            <span className="eyebrow eyebrow-dark">
-              <ServerCog className="size-3.5 text-primary" /> Cold Email GTM · Optional Top-Up
-            </span>
-            <h2 className="mt-4 font-display text-3xl font-bold tracking-tight sm:text-4xl md:text-5xl">
-              Email Reach That Scales With You.
-            </h2>
-            <div className="mx-auto mt-6 inline-block rounded-2xl border border-primary/40 bg-primary/10 px-6 py-3">
-              <span className="font-display text-2xl font-black text-primary sm:text-3xl">
-                $150 – $2,000+
-              </span>
-              <span className="ml-2 text-xs font-medium text-ink-muted">
-                Variable email infrastructure / month
-              </span>
-            </div>
-            <p className="mt-6 text-sm leading-relaxed text-ink-muted sm:text-base">
-              Email pricing:{" "}
-              <strong className="text-primary-foreground">
-                $650 activation + $347/month retainer + $750/month infrastructure.
-              </strong>{" "}
-              The scale slider illustrates changing requirements, not an additional charge. Your
-              actual scope is confirmed before launch.
-            </p>
-          </div>
-        </Reveal>
-
-        {/* Dynamic Volume Estimator */}
-        <Reveal scale delay={150}>
-          <div className="mx-auto mt-12 max-w-4xl rounded-3xl border border-ink-border bg-ink-card p-6 shadow-2xl sm:p-8">
-            <div className="flex items-center justify-between gap-4">
-              <span className="font-display text-sm font-semibold text-ink-muted sm:text-base">
-                Cold Email Monthly Outreach Scale
-              </span>
-              <span className="tabular-nums font-display text-xl font-bold text-primary sm:text-2xl">
-                {currentTier.volume}{" "}
-                <span className="text-xs font-normal text-ink-muted">emails/mo</span>
-              </span>
-            </div>
-
-            <input
-              type="range"
-              min="0"
-              max="4"
-              step="1"
-              value={tierIndex}
-              onChange={(e) => setTierIndex(Number(e.target.value))}
-              className="range-input mt-4"
-              aria-label="Monthly outreach scale slider"
-            />
-
-            <div className="mt-3 flex justify-between font-display text-xs font-medium text-ink-muted">
-              {volumeTiers.map((t, idx) => (
-                <button
-                  key={t.label}
-                  type="button"
-                  onClick={() => setTierIndex(idx)}
-                  className={`cursor-pointer transition-colors ${idx === tierIndex ? "font-bold text-primary" : "hover:text-primary-foreground"}`}
-                >
-                  {t.label}
-                </button>
-              ))}
-            </div>
-
-            <div className="mt-8 grid grid-cols-2 gap-4 border-t border-ink-border pt-6 sm:grid-cols-4">
-              <div className="rounded-xl border border-ink-border bg-ink-elevated p-4 text-center">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
-                  Dedicated Inboxes
-                </p>
-                <strong className="mt-1 block font-display text-2xl font-bold text-primary-foreground">
-                  {currentTier.inboxes}
-                </strong>
-                <span className="text-[10px] text-ink-muted">Warmed &amp; Rotated</span>
-              </div>
-              <div className="rounded-xl border border-ink-border bg-ink-elevated p-4 text-center">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
-                  Verified Prospects
-                </p>
-                <strong className="mt-1 block font-display text-2xl font-bold text-brand-light">
-                  {currentTier.leads}
-                </strong>
-                <span className="text-[10px] text-ink-muted">Illustrative Lead Capacity</span>
-              </div>
-              <div className="rounded-xl border border-ink-border bg-ink-elevated p-4 text-center">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
-                  Est. Infrastructure
-                </p>
-                <strong className="mt-1 block font-display text-2xl font-bold text-success">
-                  {currentTier.estInfra}
-                </strong>
-                <span className="text-[10px] text-ink-muted">Illustrative / month</span>
-              </div>
-              <div className="rounded-xl border border-ink-border bg-ink-elevated p-4 text-center">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
-                  Management
-                </p>
-                <strong className="mt-1 block font-display text-2xl font-bold text-primary">
-                  100%
-                </strong>
-                <span className="text-[10px] text-ink-muted">Fully Done For You</span>
-              </div>
-            </div>
-          </div>
-        </Reveal>
-
-        {/* 9 Cost Factors Grid */}
-        <div className="mt-14">
-          <Reveal>
-            <h3 className="text-center font-display text-xl font-bold text-primary-foreground">
-              What Shapes Your Email Infrastructure Cost?
-            </h3>
-            <p className="mt-2 text-center text-xs text-ink-muted">
-              Domains, inboxes, data and usage depend on your email scope. Infrastructure is
-              client-funded; we agree the costs before launch.
-            </p>
-          </Reveal>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {variableFactors.map((factor, idx) => (
-              <Reveal key={factor.name} delay={60 * (idx + 1)}>
-                <div className="h-full rounded-2xl border border-ink-border bg-ink-card p-5 transition-all hover:border-primary/50">
-                  <div className="flex items-center gap-2">
-                    <CircleCheck className="size-4 text-primary" />
-                    <strong className="font-display text-sm font-bold text-primary-foreground">
-                      {factor.name}
-                    </strong>
-                  </div>
-                  <p className="mt-2 text-xs leading-relaxed text-ink-muted">{factor.desc}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function InvestmentSection() {
   return (
-    <section id="investment" className="section-space bg-soft">
-      <div className="page-container">
+    <section id="investment" className="section-space bg-background">
+      <div className="page-container max-w-[1040px]">
         <Reveal>
           <div className="mx-auto max-w-3xl text-center">
-            <span className="eyebrow">Choose Your Growth Stack</span>
-            <h2 className="section-title mt-5">One Core Engine. Two Optional Top-Ups.</h2>
+            <h2 className="section-title">One Core Engine. Two Optional Top-Ups.</h2>
             <p className="mt-4 text-muted-foreground">
               Start with Consulting Rev Engine™. Add the channels your consulting firm needs.
             </p>
@@ -1990,35 +1494,16 @@ function InvestmentSection() {
             </article>
           </Reveal>
         ))}
-        <Reveal delay={250}>
-          <div
-            id="commitment"
-            className="mt-8 rounded-2xl border border-primary/40 bg-card p-6 shadow-sm sm:p-8"
-          >
-            <div className="flex items-center gap-3">
-              <ShieldCheck className="size-6 shrink-0 text-primary" />
-              <h3 className="font-display text-lg font-bold">
-                10 Qualified Appointments Per Quarter
-              </h3>
-            </div>
-            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-              Our Consulting Rev Engine™ commitment: if we haven’t hit the agreed 10 qualified
-              appointments, the ops fee is paused until we do. We agree qualification criteria
-              before launch. This applies to the core offer, not a promise of closed revenue.
-            </p>
-          </div>
-        </Reveal>
         <div className="mt-14">
           <Reveal>
             <div className="text-center">
-              <span className="eyebrow">Your Connected Growth Stack</span>
-              <h3 className="mt-3 font-display text-2xl font-bold">Everything Has A Clear Role.</h3>
+              <h3 className="font-display text-2xl font-bold">Everything Has A Clear Role.</h3>
             </div>
           </Reveal>
           <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {outcomes.map((outcome, idx) => (
               <Reveal key={outcome} delay={40 * (idx + 1)}>
-                <div className="flex items-center gap-3 rounded-xl border border-border bg-card p-4 shadow-sm">
+                <div className="flex items-center gap-3 rounded-xl border border-border bg-soft p-4">
                   <CircleCheck className="size-4 shrink-0 text-success" />
                   <span className="font-display text-xs font-bold">{outcome}</span>
                 </div>
@@ -2031,7 +1516,65 @@ function InvestmentSection() {
   );
 }
 
+function SmallCta({ children = "Book a Strategy Call" }: { children?: ReactNode }) {
+  return (
+    <Button
+      asChild
+      className="h-10 rounded-full px-5 text-sm font-semibold shadow-soft transition-transform duration-200 hover:-translate-y-0.5"
+    >
+      <a href="#strategy-call">{children}</a>
+    </Button>
+  );
+}
+
+function CenterHead({ title, text }: { title: string; text?: string }) {
+  return (
+    <Reveal>
+      <div className="mx-auto max-w-3xl text-center">
+        <h2 className="section-title">{title}</h2>
+        {text && (
+          <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-muted-foreground">
+            {text}
+          </p>
+        )}
+      </div>
+    </Reveal>
+  );
+}
+
+function SplitHead({ title, text, cta }: { title: string; text: string; cta?: string }) {
+  return (
+    <Reveal>
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,.6fr)] lg:gap-16">
+        <h2 className="section-title">{title}</h2>
+        <div className="lg:pt-2">
+          <p className="text-sm leading-relaxed text-muted-foreground">{text}</p>
+          {cta && (
+            <div className="mt-5">
+              <SmallCta>{cta}</SmallCta>
+            </div>
+          )}
+        </div>
+      </div>
+    </Reveal>
+  );
+}
+
+function CheckList({ items }: { items: string[] }) {
+  return (
+    <ul className="space-y-3 text-sm text-muted-foreground">
+      {items.map((item) => (
+        <li key={item} className="flex gap-2.5">
+          <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function ConsultingFitSection() {
+  const [active, setActive] = useState(0);
   const profiles = [
     {
       title: "Management & Operations",
@@ -2049,33 +1592,441 @@ function ConsultingFitSection() {
       text: "Reach relevant business buyers with clear messaging and connected follow-ups.",
     },
   ];
+  const current = profiles[active] ?? profiles[0]!;
   return (
     <section className="section-space bg-background">
-      <div className="page-container">
-        <Reveal>
-          <div className="mx-auto max-w-3xl text-center">
-            <span className="eyebrow">Built For Your Niche</span>
-            <h2 className="section-title mt-5">US Consulting Firms. Clear Buyer Fit.</h2>
-            <p className="mt-4 text-muted-foreground">
-              A defined consulting offer. The capacity to take sales calls. A team ready to grow
-              beyond referrals.
+      <div className="page-container max-w-[1040px]">
+        <CenterHead
+          title="US Consulting Firms. Clear Buyer Fit."
+          text="A defined consulting offer. The capacity to take sales calls. A team ready to grow beyond referrals."
+        />
+        <Reveal delay={100}>
+          <div
+            className="mt-10 flex flex-wrap justify-center gap-3"
+            role="group"
+            aria-label="Consulting type"
+          >
+            {profiles.map((profile, idx) => (
+              <button
+                key={profile.title}
+                type="button"
+                aria-pressed={idx === active}
+                onClick={() => setActive(idx)}
+                className={`rounded-full border px-5 py-2.5 font-display text-sm font-semibold transition-colors ${
+                  idx === active
+                    ? "border-primary bg-primary text-primary-foreground"
+                    : "border-border bg-card text-foreground hover:border-primary hover:text-primary"
+                }`}
+              >
+                {profile.title}
+              </button>
+            ))}
+          </div>
+          <div
+            key={current.title}
+            className="hero-tab-content mt-6 rounded-2xl border border-border bg-soft px-6 py-10 text-center"
+          >
+            <BriefcaseBusiness className="mx-auto size-7 text-primary" />
+            <h3 className="mt-4 font-display text-lg font-bold">{current.title}</h3>
+            <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-muted-foreground">
+              {current.text}
             </p>
+            <p className="mt-4 text-xs font-semibold text-primary">{current.role}</p>
           </div>
         </Reveal>
-        <div className="mt-14 grid gap-6 lg:grid-cols-3">
-          {profiles.map((profile, idx) => (
-            <Reveal key={profile.title} delay={120 * (idx + 1)}>
-              <article className="flex h-full flex-col justify-between rounded-3xl border border-border bg-card p-7 shadow-card transition-all duration-300 hover:-translate-y-1 sm:p-8">
-                <div>
-                  <BriefcaseBusiness className="size-6 text-primary" />
-                  <h3 className="mt-5 font-display text-xl font-bold">{profile.title}</h3>
-                  <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                    {profile.text}
+      </div>
+    </section>
+  );
+}
+
+function VariableCostsSection() {
+  const [tierIndex, setTierIndex] = useState(2);
+  const currentTier = volumeTiers[tierIndex]!;
+  const tiles = [
+    { label: "Dedicated Inboxes", value: String(currentTier.inboxes), note: "Warmed & Rotated" },
+    { label: "Verified Prospects", value: currentTier.leads, note: "Illustrative Lead Capacity" },
+    { label: "Est. Infrastructure", value: currentTier.estInfra, note: "Illustrative / month" },
+    { label: "Management", value: "100%", note: "Fully Done For You" },
+  ];
+
+  return (
+    <section id="variable-costs" className="section-space bg-background">
+      <div className="page-container max-w-[1040px]">
+        <CenterHead
+          title="Email Reach That Scales With You."
+          text="Cold Email GTM · Optional Top-Up. Move the slider to see how email infrastructure requirements change with volume."
+        />
+
+        <Reveal scale delay={150}>
+          <div className="mt-12 grid overflow-hidden rounded-2xl border border-border bg-card lg:grid-cols-2">
+            <div className="p-6 sm:p-8">
+              <h3 className="font-display text-base font-bold">Your Email Scope</h3>
+              <div className="mt-5 flex items-center justify-between gap-4">
+                <span className="text-sm text-muted-foreground">
+                  Cold Email Monthly Outreach Scale
+                </span>
+                <span className="tabular-nums font-display text-base font-bold text-foreground">
+                  {currentTier.volume}{" "}
+                  <span className="text-xs font-normal text-muted-foreground">emails/mo</span>
+                </span>
+              </div>
+
+              <input
+                type="range"
+                min="0"
+                max="4"
+                step="1"
+                value={tierIndex}
+                onChange={(e) => setTierIndex(Number(e.target.value))}
+                className="range-input mt-4"
+                aria-label="Monthly outreach scale slider"
+              />
+
+              <div className="mt-3 flex justify-between font-display text-xs font-medium text-muted-foreground">
+                {volumeTiers.map((t, idx) => (
+                  <button
+                    key={t.label}
+                    type="button"
+                    onClick={() => setTierIndex(idx)}
+                    className={`cursor-pointer transition-colors ${idx === tierIndex ? "font-bold text-primary" : "hover:text-foreground"}`}
+                  >
+                    {t.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="mt-8 flex flex-wrap items-baseline gap-2">
+                <span className="font-display text-2xl font-bold text-primary sm:text-3xl">
+                  $150 – $2,000+
+                </span>
+                <span className="text-xs font-medium text-muted-foreground">
+                  Variable email infrastructure / month
+                </span>
+              </div>
+
+              <div className="mt-5 rounded-xl bg-soft p-4 text-xs leading-relaxed text-muted-foreground">
+                Email pricing:{" "}
+                <strong className="text-foreground">
+                  $650 activation + $347/month retainer + $750/month infrastructure.
+                </strong>{" "}
+                The scale slider illustrates changing requirements, not an additional charge. Your
+                actual scope is confirmed before launch.
+              </div>
+            </div>
+
+            <div className="border-t border-border bg-soft p-6 sm:p-8 lg:border-l lg:border-t-0">
+              <h3 className="font-display text-base font-bold">Illustrative Monthly Scope</h3>
+              <div className="mt-5 grid grid-cols-2 gap-3">
+                {tiles.map((tile) => (
+                  <div key={tile.label} className="rounded-xl border border-border bg-card p-4">
+                    <p className="text-xs text-muted-foreground">{tile.label}</p>
+                    <strong className="mt-1 block font-display text-xl font-bold tabular-nums text-foreground sm:text-2xl">
+                      {tile.value}
+                    </strong>
+                    <span className="text-[11px] text-muted-foreground">{tile.note}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-6 flex items-center justify-between border-t border-border pt-5">
+                <span className="text-sm text-muted-foreground">Quoted infrastructure</span>
+                <strong className="font-display text-2xl font-bold text-foreground">
+                  $750<span className="text-sm font-semibold text-muted-foreground"> / month</span>
+                </strong>
+              </div>
+              <Button
+                asChild
+                className="mt-6 h-11 w-full rounded-full text-sm font-semibold shadow-soft"
+              >
+                <a href="#strategy-call">Discuss Email GTM</a>
+              </Button>
+            </div>
+          </div>
+        </Reveal>
+
+        <div className="mt-14">
+          <Reveal>
+            <h3 className="text-center font-display text-xl font-bold">
+              What Shapes Your Email Infrastructure Cost?
+            </h3>
+            <p className="mx-auto mt-2 max-w-xl text-center text-xs leading-relaxed text-muted-foreground">
+              Domains, inboxes, data and usage depend on your email scope. Infrastructure is
+              client-funded; we agree the costs before launch.
+            </p>
+          </Reveal>
+          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {variableFactors.map((factor, idx) => (
+              <Reveal key={factor.name} delay={40 * (idx + 1)}>
+                <div className="h-full rounded-xl border border-border bg-soft p-5">
+                  <div className="flex items-center gap-2">
+                    <CircleCheck className="size-4 shrink-0 text-primary" />
+                    <strong className="font-display text-sm font-bold">{factor.name}</strong>
+                  </div>
+                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                    {factor.desc}
                   </p>
                 </div>
-                <p className="mt-6 border-t border-border pt-4 text-xs font-semibold text-primary">
-                  {profile.role}
-                </p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function EcosystemSection() {
+  return (
+    <section id="ecosystem" className="section-space bg-background">
+      <div className="page-container max-w-[1040px]">
+        <SplitHead
+          title="One Engine. From Outreach To Appointments."
+          text="Consulting Rev Engine™ connects your US buyer targeting, LinkedIn outreach, AI replies and complimentary CRM."
+          cta="Book a Strategy Call"
+        />
+        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {ecosystemSteps.map((step, idx) => (
+            <Reveal key={step.number} delay={80 * (idx + 1)}>
+              <article className="h-full rounded-2xl border border-border bg-soft p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40">
+                <span className="font-display text-3xl font-bold text-primary">{step.number}</span>
+                <h3 className="mt-3 font-display text-base font-bold">{step.title}</h3>
+                <p className="text-xs font-semibold text-primary">{step.subtitle}</p>
+                <ul className="mt-4 space-y-2">
+                  {step.items.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-center gap-2 text-xs text-muted-foreground"
+                    >
+                      <Check className="size-3.5 shrink-0 text-primary" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal delay={200}>
+          <p className="mt-6 text-center text-xs text-muted-foreground">
+            10 qualified appointments per quarter. Ops fee paused until hit.
+          </p>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+const oldWayRows = [
+  "Relying on referrals without a repeatable outbound pipeline",
+  "Partners spend selling time coordinating disconnected tools",
+  "Generic messages fail to communicate your consulting expertise",
+  "Interested buyers wait while replies and follow-ups fall behind",
+  "Multiple channels create fragmented reporting and ownership",
+];
+
+const newWayRows = [
+  "Consulting Rev Engine™ deployed in 7–14 days",
+  "10+ LinkedIn accounts, ICP prospecting and founder content",
+  "AI replies and calendar routing support qualified conversations",
+  "Complimentary GHL CRM and real-time pipeline visibility",
+  "Optional email and retargeting connect to the same pipeline",
+];
+
+function OldWaySection() {
+  return (
+    <section className="section-space bg-background">
+      <div className="page-container max-w-[1040px]">
+        <CenterHead title="Scattered Effort vs. A Consulting Rev Engine" />
+        <Reveal delay={100}>
+          <div className="mt-12 overflow-hidden rounded-2xl border border-border bg-card">
+            <p className="bg-soft px-5 py-4 text-center font-display text-base font-bold">
+              Old Way: Tools Without An Operator
+            </p>
+            {oldWayRows.map((row) => (
+              <div
+                key={row}
+                className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-t border-border px-5 py-4 text-sm text-muted-foreground sm:px-8"
+              >
+                <span className="min-w-0">{row}</span>
+                <X className="size-4 shrink-0 text-destructive" aria-label="Not covered" />
+              </div>
+            ))}
+          </div>
+        </Reveal>
+        <Reveal delay={200}>
+          <div className="mt-8 overflow-hidden rounded-2xl border border-primary bg-card">
+            <p className="bg-primary px-5 py-4 text-center font-display text-base font-bold text-primary-foreground">
+              The Consulting Rev Engine Way: One Partner. One Consulting Pipeline.
+            </p>
+            {newWayRows.map((row) => (
+              <div
+                key={row}
+                className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-t border-border px-5 py-4 text-sm text-foreground sm:px-8"
+              >
+                <span className="min-w-0">{row}</span>
+                <span className="shrink-0 rounded-full border border-primary/20 bg-primary-soft px-3 py-1 text-[11px] font-semibold text-primary">
+                  Included
+                </span>
+              </div>
+            ))}
+            <div className="flex flex-col items-start justify-between gap-4 border-t border-border bg-primary-soft px-5 py-5 sm:flex-row sm:items-center sm:px-8">
+              <strong className="font-display text-base font-bold text-primary">
+                Consulting Rev Engine™, one connected pipeline
+              </strong>
+              <SmallCta />
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+const techIntegrations = [
+  {
+    title: "Consulting Rev Engine™",
+    category: "Core",
+    description: "Your primary consulting acquisition engine.",
+    points: [
+      "Deployed in 7–14 days",
+      "10+ LinkedIn accounts & ICP prospecting",
+      "AI reply agent & founder content",
+      "Real-time dashboard & complimentary GHL CRM",
+    ],
+    tools: [
+      { name: "LinkedIn Outreach", role: "10+ Accounts & ICP Prospecting", badge: "Core" },
+      { name: "Founder Content", role: "Consulting Authority", badge: "Core" },
+      { name: "AI Reply Agent", role: "Intent & Calendar Routing", badge: "Core" },
+      { name: "GHL CRM", role: "Pipeline & Real-Time Dashboard", badge: "Complimentary" },
+    ],
+  },
+  {
+    title: "Cold Email GTM",
+    category: "Optional Top-Up #1",
+    description: "Extend reach with email and complimentary assets.",
+    points: [
+      "14-day email launch sprint",
+      "AI scraping & reply agents",
+      "8M+ B2B leads + 50K Agency Owners — complimentary",
+      "20K ManyReach credits — complimentary",
+    ],
+    tools: [
+      { name: "AI Scraping & Reply Agents", role: "Research & Reply Workflows", badge: "Email" },
+      { name: "Multi-Inbox Sending", role: "Warmup & Deliverability Management", badge: "Email" },
+      {
+        name: "8M+ Leads & 50K Agency Owners",
+        role: "Supplementary Lead Assets",
+        badge: "Complimentary",
+      },
+      { name: "ManyReach", role: "20K Email Credits", badge: "Complimentary" },
+    ],
+  },
+  {
+    title: "Paid Ads Retargeting",
+    category: "Optional Top-Up #2",
+    description: "Re-engage warm buyers in the same pipeline.",
+    points: [
+      "Google, Meta & LinkedIn retargeting",
+      "One core campaign per platform",
+      "Lead forms routed to complimentary GHL CRM",
+      "Ad spend paid directly by you",
+    ],
+    tools: [
+      { name: "Google", role: "Retargeting Campaign", badge: "Optional" },
+      { name: "Meta", role: "Retargeting Campaign", badge: "Optional" },
+      { name: "LinkedIn", role: "Retargeting Campaign", badge: "Optional" },
+      { name: "GHL Lead-Form Routing", role: "One Core Campaign Per Platform", badge: "Connected" },
+    ],
+  },
+];
+
+function TechStackSection() {
+  return (
+    <section className="section-space bg-background">
+      <div className="page-container max-w-[1040px]">
+        <SplitHead
+          title="Three Offers. One Connected Stack."
+          text="Core LinkedIn outreach, optional email and optional retargeting — all connected to your complimentary GHL CRM."
+          cta="Book a Strategy Call"
+        />
+        <div className="mt-14 space-y-16 lg:space-y-20">
+          {techIntegrations.map((group, idx) => (
+            <Reveal key={group.title}>
+              <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+                <div className={idx % 2 === 1 ? "lg:order-2" : ""}>
+                  <span
+                    aria-hidden="true"
+                    className="block font-display text-6xl font-bold leading-none text-foreground/10"
+                  >
+                    0{idx + 1}
+                  </span>
+                  <h3 className="mt-2 font-display text-2xl font-bold">{group.title}</h3>
+                  <p className="mt-1 text-xs font-bold uppercase tracking-wider text-primary">
+                    {group.category}
+                  </p>
+                  <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+                    {group.description}
+                  </p>
+                  <div className="mt-5">
+                    <CheckList items={group.points} />
+                  </div>
+                </div>
+                <div className="rounded-2xl border border-border bg-soft p-4 sm:p-6">
+                  <div className="space-y-3">
+                    {group.tools.map((tool) => (
+                      <div
+                        key={tool.name}
+                        className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-border bg-card p-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40"
+                      >
+                        <div className="min-w-0">
+                          <strong className="block font-display text-sm font-bold">
+                            {tool.name}
+                          </strong>
+                          <span className="text-[11px] text-muted-foreground">{tool.role}</span>
+                        </div>
+                        <span className="shrink-0 rounded-full border border-primary/20 bg-primary-soft px-2.5 py-0.5 font-display text-[10px] font-semibold text-primary">
+                          {tool.badge}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function IncludedSection() {
+  return (
+    <section id="included" className="section-space bg-background">
+      <div className="page-container grid max-w-[1040px] gap-10 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] lg:gap-16">
+        <Reveal>
+          <div className="lg:sticky lg:top-36">
+            <h2 className="section-title">Your Core Engine. Two Optional Top-Ups.</h2>
+            <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+              Start with Consulting Rev Engine™. Add email reach or paid retargeting when you need
+              it — without rebuilding your pipeline.
+            </p>
+            <div className="mt-6">
+              <SmallCta />
+            </div>
+          </div>
+        </Reveal>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {inclusions.map((item, idx) => (
+            <Reveal key={item.title} delay={40 * (idx + 1)}>
+              <article className="h-full rounded-2xl border border-border bg-soft p-5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40">
+                <div className="flex items-center justify-between gap-3">
+                  <item.icon className="size-5 text-primary" />
+                  <span className="rounded-full border border-primary/20 bg-primary-soft px-2.5 py-0.5 font-display text-[10px] font-semibold text-primary">
+                    {item.badge}
+                  </span>
+                </div>
+                <h3 className="mt-4 font-display text-base font-bold">{item.title}</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{item.text}</p>
               </article>
             </Reveal>
           ))}
@@ -2085,30 +2036,182 @@ function ConsultingFitSection() {
   );
 }
 
-function FaqSection() {
+function RoadmapSection() {
   return (
-    <section id="faq" className="section-space bg-soft">
-      <div className="page-container grid gap-12 lg:grid-cols-[.7fr_1.3fr]">
+    <section id="roadmap" className="section-space bg-background">
+      <div className="page-container max-w-[1040px]">
+        <Reveal>
+          <div className="mx-auto max-w-3xl text-center">
+            <h2 className="section-title">Deploy In 7–14 Days. Improve Every Quarter.</h2>
+            <p className="mt-4 text-muted-foreground">
+              Start with a focused deployment. Then refine targeting, messaging and appointments
+              with ongoing support.
+            </p>
+          </div>
+        </Reveal>
+
+        <div className="mt-14 space-y-4">
+          {roadmap.map((item, idx) => (
+            <Reveal key={item.stage} delay={100 * (idx + 1)}>
+              <div className="flex flex-col gap-6 rounded-2xl border border-border bg-soft p-6 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 lg:flex-row lg:items-center lg:justify-between">
+                <div className="flex items-start gap-4 lg:w-1/4">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-soft font-display text-sm font-bold text-primary">
+                    {item.stage}
+                  </span>
+                  <div>
+                    <span className="font-display text-xs font-bold text-primary">
+                      {item.period}
+                    </span>
+                    <h3 className="font-display text-base font-bold text-foreground">
+                      {item.title}
+                    </h3>
+                  </div>
+                </div>
+
+                <div className="lg:w-2/5">
+                  <p className="text-xs font-semibold text-foreground">{item.focus}</p>
+                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{item.text}</p>
+                </div>
+
+                <div className="flex items-center justify-between rounded-xl border border-border bg-card px-4 py-3 lg:w-1/4">
+                  <div>
+                    <span className="block text-[10px] uppercase tracking-wider text-muted-foreground font-display">
+                      Phase Deliverable
+                    </span>
+                    <strong className="text-xs font-bold text-primary font-display">
+                      {item.deliverable}
+                    </strong>
+                  </div>
+                  <BadgeCheck className="size-5 text-primary" />
+                </div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const builtFor = [
+  "US B2B consulting firms in Management, IT/Tech, GTM, HR and Operations",
+  "Founders, managing partners and directors",
+  "Firms with a clear consulting offer",
+  "Teams that can take qualified sales calls",
+  "Firms ready to grow beyond referrals",
+];
+
+function BuiltForSection() {
+  return (
+    <section className="section-space bg-background">
+      <div className="page-container max-w-[1040px]">
+        <CenterHead title="Built For US Consulting Firms Ready To Grow Beyond Referrals." />
+        <div className="mt-12 grid gap-6 lg:grid-cols-2">
+          <Reveal delay={100}>
+            <article className="h-full rounded-2xl border border-primary/40 bg-card p-7 sm:p-8">
+              <h3 className="font-display text-lg font-bold">This is for…</h3>
+              <ul className="mt-6 space-y-4 text-sm text-muted-foreground">
+                {builtFor.map((item) => (
+                  <li key={item} className="flex gap-3">
+                    <BadgeCheck className="size-5 shrink-0 text-primary" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          </Reveal>
+          <Reveal delay={200}>
+            <article className="flex h-full flex-col items-center justify-center rounded-2xl border border-border bg-soft p-7 text-center shadow-soft sm:p-10">
+              <h3 className="max-w-sm font-display text-lg font-bold leading-snug">
+                Not sure if Consulting Rev Engine™ is right for you? Book a 30-minute strategy call.
+              </h3>
+              <div className="mt-6">
+                <SmallCta />
+              </div>
+              <p className="mt-4 text-xs text-muted-foreground">30 min · No obligation</p>
+            </article>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function EnginePillarsSection() {
+  return (
+    <section className="section-space bg-soft">
+      <div className="page-container grid max-w-[1040px] items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)] lg:gap-16">
         <Reveal>
           <div>
-            <span className="eyebrow">Frequently Asked Questions</span>
-            <h2 className="section-title mt-5">Everything You Need To Know</h2>
+            <h2 className="section-title">Built For Consulting. Run For Growth.</h2>
+            <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+              Your expertise deserves more than referrals and random outreach. We connect the work
+              that turns buyer interest into sales conversations.
+            </p>
+            <ul className="mt-7 space-y-3.5 text-sm">
+              {enginePillars.map((pillar) => (
+                <li key={pillar.number} className="flex gap-2.5">
+                  <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+                  <span className="text-muted-foreground">
+                    <strong className="font-semibold text-foreground">{pillar.title}.</strong>{" "}
+                    {pillar.text}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </Reveal>
+        <Reveal delay={150}>
+          <article
+            id="commitment"
+            className="rounded-2xl border border-border bg-card p-7 text-center shadow-soft sm:p-10"
+          >
+            <ShieldCheck className="mx-auto size-10 text-primary" />
+            <h3 className="mt-5 font-display text-xl font-bold">
+              10 Qualified Appointments Per Quarter
+            </h3>
+            <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+              Our Consulting Rev Engine™ commitment: if we haven’t hit the agreed 10 qualified
+              appointments, the ops fee is paused until we do. We agree qualification criteria
+              before launch. This applies to the core offer, not a promise of closed revenue.
+            </p>
+            <Button
+              asChild
+              className="mt-7 h-11 w-full rounded-full text-sm font-semibold shadow-soft"
+            >
+              <a href="#strategy-call">Book a Strategy Call</a>
+            </Button>
+          </article>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function FaqSection() {
+  return (
+    <section id="faq" className="section-space bg-background">
+      <div className="page-container grid max-w-[1040px] gap-10 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] lg:gap-16">
+        <Reveal>
+          <div>
+            <h2 className="section-title">Everything You Need To Know</h2>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
               Core offer, optional top-ups, pricing and commitment — explained clearly.
             </p>
           </div>
         </Reveal>
         <Reveal delay={150}>
-          <div className="divide-y divide-border border-y border-border">
+          <div className="space-y-3">
             {faqs.map((item) => (
-              <details key={item.question} className="group py-6">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display font-semibold">
+              <details
+                key={item.question}
+                className="group rounded-2xl border border-border bg-soft px-5 py-4 transition-colors open:bg-card hover:border-primary/40"
+              >
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-sm font-semibold">
                   <span>{item.question}</span>
-                  <ChevronDown className="h-5 w-5 shrink-0 text-primary transition-transform group-open:rotate-180" />
+                  <ChevronDown className="size-4 shrink-0 text-foreground transition-transform group-open:rotate-180" />
                 </summary>
-                <p className="max-w-2xl pt-4 text-sm leading-relaxed text-muted-foreground">
-                  {item.answer}
-                </p>
+                <p className="pt-3 text-sm leading-relaxed text-muted-foreground">{item.answer}</p>
               </details>
             ))}
           </div>
@@ -2119,33 +2222,58 @@ function FaqSection() {
 }
 
 function FinalCta() {
+  const previewRows = techIntegrations[0]?.tools ?? [];
   return (
-    <section id="strategy-call" className="dark-grid py-20 text-primary-foreground">
-      <div className="page-container text-center">
-        <Reveal>
-          <CalendarCheck className="mx-auto h-11 w-11 text-brand-light" />
-          <p className="mt-6 font-display text-xs font-bold uppercase tracking-widest text-brand-light">
-            Stop Chasing. Start Closing.
-          </p>
-          <h2 className="mx-auto mt-4 max-w-3xl font-display text-3xl font-bold leading-tight sm:text-5xl">
-            Let’s Build Your Consulting Pipeline.
-          </h2>
-          <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-ink-muted sm:text-base">
-            Map your US consulting ICP and core engine with Shivanshu Kumar. Add email or
-            retargeting only when it makes sense.
-          </p>
-          <div className="mt-8 flex flex-col items-center gap-3">
-            <CtaButton href="https://www.brndgurumedia.com/widget/bookings/brndguru">
-              Book Your Strategy Call
-            </CtaButton>
-            <div className="flex items-center gap-4 text-xs text-ink-muted">
-              <span className="flex items-center gap-1.5">
-                <Check className="size-3.5 text-primary" /> 30 Min Strategy Call
-              </span>
-              <span className="text-ink-border">•</span>
-              <span className="flex items-center gap-1.5">
-                <Check className="size-3.5 text-primary" /> No Obligation
-              </span>
+    <section id="strategy-call" className="bg-background pb-20 pt-4 md:pb-28">
+      <div className="page-container max-w-[1040px]">
+        <Reveal scale>
+          <div className="relative overflow-hidden rounded-3xl border border-border bg-soft p-8 sm:p-12 lg:min-h-[440px]">
+            <div className="relative z-10 max-w-xl">
+              <p className="font-display text-xs font-bold uppercase tracking-widest text-primary">
+                Stop Chasing. Start Closing.
+              </p>
+              <h2 className="section-title mt-4">Let’s Build Your Consulting Pipeline.</h2>
+              <p className="mt-5 max-w-md text-sm leading-relaxed text-muted-foreground">
+                Map your US consulting ICP and core engine with Shivanshu Kumar. Add email or
+                retargeting only when it makes sense.
+              </p>
+              <div className="mt-7 flex flex-col items-start gap-3">
+                <CtaButton href="https://www.brndgurumedia.com/widget/bookings/brndguru">
+                  Book Your Strategy Call
+                </CtaButton>
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+                  <span className="flex items-center gap-1.5">
+                    <Check className="size-3.5 text-primary" /> 30 Min Strategy Call
+                  </span>
+                  <span className="flex items-center gap-1.5">
+                    <Check className="size-3.5 text-primary" /> No Obligation
+                  </span>
+                </div>
+              </div>
+            </div>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-16 -right-24 hidden w-[560px] -rotate-6 rounded-2xl border border-border bg-card p-5 shadow-card lg:block"
+            >
+              <p className="font-display text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                Consulting Rev Engine™ · Pipeline
+              </p>
+              <div className="mt-4 space-y-2.5">
+                {previewRows.map((tool) => (
+                  <div
+                    key={tool.name}
+                    className="flex items-center justify-between gap-3 rounded-xl border border-border bg-soft p-3"
+                  >
+                    <div>
+                      <strong className="block font-display text-sm font-bold">{tool.name}</strong>
+                      <span className="text-[11px] text-muted-foreground">{tool.role}</span>
+                    </div>
+                    <span className="rounded-full bg-primary-soft px-2.5 py-0.5 text-[10px] font-semibold text-primary">
+                      {tool.badge}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </Reveal>
@@ -2155,44 +2283,74 @@ function FinalCta() {
 }
 
 function Footer() {
+  const columns = [
+    {
+      title: "Navigation",
+      links: [
+        ["Ecosystem", "#ecosystem"],
+        ["What’s Included", "#included"],
+        ["90-Day Plan", "#roadmap"],
+        ["FAQ", "#faq"],
+      ],
+    },
+    {
+      title: "Offers",
+      links: [
+        ["Investment", "#investment"],
+        ["Infrastructure", "#variable-costs"],
+        ["Commitment", "#commitment"],
+      ],
+    },
+  ] as const;
   return (
-    <footer className="border-t border-ink-border bg-ink py-10 text-primary-foreground">
-      <div className="page-container flex flex-col justify-between gap-7 sm:flex-row sm:items-center">
-        <div>
-          <Logo inverse />
-          <p className="mt-3 text-xs text-ink-muted">Consulting Rev Engine™ • BRND GURU (UK)</p>
+    <footer className="bg-background pb-10">
+      <div className="page-container">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
+          <div>
+            <Logo />
+            <p className="mt-4 text-sm text-muted-foreground">
+              Consulting Rev Engine™ • BRND GURU (UK)
+            </p>
+          </div>
+          {columns.map((column) => (
+            <nav key={column.title} aria-label={column.title}>
+              <h3 className="font-display text-base font-bold">{column.title}</h3>
+              <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
+                {column.links.map(([label, href]) => (
+                  <li key={label}>
+                    <a href={href} className="hover:text-primary">
+                      {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+          <nav aria-label="Resources">
+            <h3 className="font-display text-base font-bold">Resources</h3>
+            <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
+              <li>
+                <Link to="/deck" className="hover:text-primary">
+                  Sales Deck
+                </Link>
+              </li>
+              <li>
+                <a
+                  href="https://www.brndgurumedia.com/widget/bookings/brndguru"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 font-semibold text-primary"
+                >
+                  Book a call <ArrowUpRight className="size-3.5" />
+                </a>
+              </li>
+            </ul>
+          </nav>
         </div>
-        <div className="flex flex-wrap gap-6 text-xs text-ink-muted">
-          <a href="#ecosystem" className="hover:text-primary-foreground">
-            Ecosystem
-          </a>
-          <a href="#included" className="hover:text-primary-foreground">
-            What’s Included
-          </a>
-          <a href="#roadmap" className="hover:text-primary-foreground">
-            90-Day Plan
-          </a>
-          <a href="#variable-costs" className="hover:text-primary-foreground">
-            Infrastructure
-          </a>
-          <a href="#investment" className="hover:text-primary-foreground">
-            Investment
-          </a>
-          <a href="#faq" className="hover:text-primary-foreground">
-            FAQ
-          </a>
-          <a href="/deck" className="hover:text-primary-foreground">
-            Sales Deck
-          </a>
-          <a
-            href="https://www.brndgurumedia.com/widget/bookings/brndguru"
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1 text-brand-light"
-          >
-            Book a call <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
-        </div>
+        <p className="mt-10 border-t border-border pt-6 text-xs text-muted-foreground">
+          © BRND GURU. All product trademarks, names, logos, and brands are property of their
+          respective owners.
+        </p>
       </div>
     </footer>
   );
@@ -2204,15 +2362,16 @@ function HomePage() {
       <ScrollProgress />
       <Header />
       <Hero />
-      <EcosystemSection />
-      <IncludedSection />
-      <EnginePillarsSection />
-      <TechStackSection />
-      <OldWaySection />
-      <RoadmapSection />
-      <VariableCostsSection />
       <InvestmentSection />
       <ConsultingFitSection />
+      <VariableCostsSection />
+      <EcosystemSection />
+      <OldWaySection />
+      <TechStackSection />
+      <IncludedSection />
+      <RoadmapSection />
+      <BuiltForSection />
+      <EnginePillarsSection />
       <FaqSection />
       <FinalCta />
       <Footer />
