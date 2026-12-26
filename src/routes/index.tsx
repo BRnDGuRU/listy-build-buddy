@@ -833,6 +833,14 @@ function Hero() {
               •
             </span>
             <span>Complimentary GHL CRM</span>
+            <div className="flex basis-full items-center justify-center gap-1.5">
+              <div className="flex text-amber-500" aria-hidden="true">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="size-3.5 fill-amber-500 text-amber-500" />
+                ))}
+              </div>
+              <span className="font-bold">Top Rated GTM Engine – 4.9/5</span>
+            </div>
           </div>
         </Reveal>
         {/* ListKit-Style Interactive Showcase Window */}
