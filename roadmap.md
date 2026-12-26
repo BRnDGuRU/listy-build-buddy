@@ -1,6 +1,6 @@
 # Roadmap
 
-- [x] Rewrite the homepage for US B2B consulting firms with Consulting Rev Engine™ as the core offer
-- [x] Separate Cold Email GTM and Paid Ads Retargeting pricing, benefits, and terms
-- [x] Align preview tabs and add subtle, reduced-motion-safe hero hover effects
-- [x] Verify desktop/mobile copy, pricing, tabs, slider, navigation, and browser errors
+- [x] Identify the approved earlier layout and recover its presentation
+- [x] Restore the opening section and detailed interactive showcase while retaining consulting copy
+- [x] Restore the original white/dark pricing presentation for all three approved offers
+- [x] Verify desktop/mobile layout, tabs, headline animation, slider, navigation and browser errors

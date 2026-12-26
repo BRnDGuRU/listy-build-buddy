@@ -591,7 +591,22 @@ function Header() {
 }
 
 function Hero() {
-  const [activeTab, setActiveTab] = useState<"outreach" | "replies" | "crm">("outreach");
+  const rotatingWords = ["7–14 Days", "7–14 Days"];
+  const [playing, setPlaying] = useState(false);
+  useEffect(() => {
+    setPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+  const [rotIndex, setRotIndex] = useState(0);
+  const [activeTab, setActiveTab] = useState<"scraping" | "replies" | "infra">("scraping");
+
+  useEffect(() => {
+    if (!playing) return;
+    const interval = setInterval(() => {
+      setRotIndex((prev) => (prev + 1) % rotatingWords.length);
+    }, 2800);
+    return () => clearInterval(interval);
+  }, [playing, rotatingWords.length]);
+
   return (
     <section
       id="top"
@@ -599,56 +614,94 @@ function Hero() {
       className="hero-consulting relative overflow-hidden px-5 pb-16 pt-12 text-foreground sm:px-8 md:py-20"
     >
       <div className="relative z-10 mx-auto flex max-w-[1040px] flex-col items-center gap-10 sm:gap-12">
+        {/* Top Header Group (ListKit Style) */}
         <div className="flex w-full flex-col items-center gap-6">
-          <Reveal>
-            <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-center text-[13px] font-semibold text-primary sm:text-sm">
-              <Sparkles className="size-3.5 shrink-0" /> Built For US B2B Consulting Firms
-            </span>
-          </Reveal>
-          <Reveal delay={100}>
-            <h1
-              id="hero-heading"
-              className="font-hero text-balance text-center text-[34px] font-bold leading-[1.04] tracking-[-0.05em] text-foreground sm:text-[52px] md:text-[72px]"
-            >
-              Deploy Your <span className="hero-keyword text-primary">Consulting Rev Engine™</span>{" "}
-              In 7–14 Days.
-            </h1>
-          </Reveal>
+          <div className="flex w-full flex-col items-center gap-4">
+            {/* Clean Pill Eyebrow */}
+            <Reveal>
+              <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-center text-[13px] font-semibold tracking-[-0.15px] text-primary sm:text-sm">
+                <Sparkles className="size-3.5 text-primary" /> For US B2B Consulting Firms • Launch
+                Fast. Optimize. Scale.
+              </span>
+            </Reveal>
+
+            {/* Giant Clean Headline with Animated Rotator */}
+            <Reveal delay={100}>
+              <h1
+                id="hero-heading"
+                className="text-balance text-center text-[34px] font-bold leading-[1.04] tracking-[-0.05em] text-foreground sm:text-[52px] md:text-[72px]"
+              >
+                <span className="block">
+                  Launch your{" "}
+                  <span className="hero-keyword text-primary">Consulting Rev Engine™</span> in{" "}
+                  <span className="relative inline-block align-baseline font-[inherit] leading-[inherit] tabular-nums text-primary">
+                    <span className="invisible px-1">{rotatingWords[rotIndex] ?? "7–14 Days"}</span>
+                    <span
+                      key={rotIndex}
+                      className="animate-rotnum-in absolute inset-0 text-center font-bold text-primary underline decoration-primary decoration-[3.5px] underline-offset-8"
+                    >
+                      {rotatingWords[rotIndex] ?? "7–14 Days"}
+                    </span>
+                  </span>
+                  .
+                </span>
+              </h1>
+            </Reveal>
+          </div>
+
+          {/* Clean Subtitle Paragraph (ListKit Style with Underline & Highlight Box) */}
           <Reveal delay={200}>
-            <p className="max-w-3xl text-center text-base font-medium leading-snug tracking-tight text-muted-foreground sm:text-xl md:text-2xl">
-              LinkedIn outreach. AI replies. Complimentary GHL CRM.
-              <br className="hidden sm:block" /> One partner builds and runs your pipeline — so you
-              can focus on closing.
+            <p className="max-w-3xl text-center text-base font-medium leading-[1.38] tracking-[-0.025em] text-muted-foreground sm:text-xl md:text-2xl">
+              LinkedIn outreach, AI replies, founder content and complimentary GHL CRM — built for
+              US consulting firms.{" "}
+              <span className="underline decoration-primary decoration-[3px] underline-offset-4 font-semibold text-foreground">
+                One partner builds, manages and scales your pipeline.
+              </span>{" "}
+              <span className="box-decoration-clone rounded-[6px] bg-primary/15 px-2 py-0.5 text-foreground font-semibold">
+                10 qualified appointments per quarter. Ops fee paused until hit.
+              </span>
             </p>
           </Reveal>
+
+          {/* Dual Pill CTA Buttons & Fast Direct Apply (ListKit Style) */}
           <Reveal delay={250}>
             <div className="flex flex-col items-center gap-4">
-              <div className="flex flex-wrap justify-center gap-3">
-                <CtaButton>Book a Strategy Call</CtaButton>
-                <a href="#investment" className="button-secondary rounded-full">
-                  Explore The Three Offers
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <a
+                  href="#strategy-call"
+                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-primary bg-primary px-8 py-4 text-base font-semibold leading-none tracking-[-0.03em] text-primary-foreground shadow-soft transition-all duration-150 hover:bg-primary/90 hover:scale-[1.02] sm:text-lg"
+                >
+                  Book a Strategy Call <ArrowRight className="size-4" />
+                </a>
+                <a
+                  href="#roadmap"
+                  className="inline-flex cursor-pointer items-center justify-center rounded-full border border-border bg-card px-8 py-4 text-base font-semibold leading-none tracking-[-0.03em] text-foreground shadow-sm transition-colors duration-150 hover:border-primary/40 hover:bg-muted sm:text-lg"
+                >
+                  Explore 90-Day Blueprint
                 </a>
               </div>
-              <p className="text-center text-sm text-muted-foreground">
-                For founders, managing partners and directors in Management, IT/Tech, GTM, HR &amp;
-                Ops.
+
+              <p className="text-center text-[14px] font-medium tracking-[-0.02em] text-muted-foreground sm:text-[15px]">
+                Your engine goes live in 7–14 days. You focus on consulting and closing.
               </p>
+
               <a
-                href="#commitment"
-                className="hero-commitment rounded-2xl border border-success/40 bg-success/10 px-6 py-4 text-center"
+                href="#investment"
+                className="mt-1 inline-flex cursor-pointer flex-col items-center gap-1 rounded-full border border-primary/30 bg-card px-7 py-3 text-center shadow-soft transition-all duration-150 hover:bg-primary-soft/30 hover:border-primary/60"
               >
-                <strong className="block font-display text-base font-bold text-foreground sm:text-lg">
-                  10 Qualified Appointments Per Quarter
-                </strong>
-                <span className="mt-1 block text-xs text-muted-foreground sm:text-sm">
-                  Our ops fee is paused until the commitment is hit.
+                <span className="inline-flex items-center gap-2 text-[16px] font-bold tracking-[-0.03em] text-primary sm:text-[17px]">
+                  Or Apply Directly For Your Consulting Engine <ArrowRight className="size-4" />
+                </span>
+                <span className="text-[12px] font-medium tracking-[-0.02em] text-muted-foreground sm:text-[13px]">
+                  skip the discovery call, start your 7–14 day launch sprint
                 </span>
               </a>
             </div>
           </Reveal>
         </div>
+
         <Reveal delay={300}>
-          <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs font-semibold text-foreground sm:text-sm">
+          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs font-semibold tracking-[-0.02em] text-foreground sm:text-sm">
             <span>10+ LinkedIn Accounts</span>
             <span aria-hidden="true" className="text-muted-foreground">
               •
@@ -664,205 +717,335 @@ function Hero() {
             <span>Complimentary GHL CRM</span>
           </div>
         </Reveal>
+        {/* ListKit-Style Interactive Showcase Window */}
         <Reveal scale delay={350} className="w-full">
-          <div
-            className="hero-preview overflow-hidden rounded-3xl border border-border bg-card shadow-card"
-            onPointerMove={(event) => {
-              if (event.pointerType !== "mouse") return;
-              const bounds = event.currentTarget.getBoundingClientRect();
-              event.currentTarget.style.setProperty(
-                "--pointer-x",
-                `${event.clientX - bounds.left}px`,
-              );
-              event.currentTarget.style.setProperty(
-                "--pointer-y",
-                `${event.clientY - bounds.top}px`,
-              );
-            }}
-          >
+          <div className="hero-preview overflow-hidden rounded-3xl border border-border bg-card shadow-card">
+            {/* Window Titlebar with Tab Switchers */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-muted/50 px-5 py-3.5">
               <div className="flex items-center gap-2">
                 <span className="size-3 rounded-full bg-destructive/80" />
                 <span className="size-3 rounded-full bg-warning/80" />
                 <span className="size-3 rounded-full bg-success/80" />
-                <span className="ml-2 text-[11px] text-muted-foreground">
-                  Consulting Rev Engine™
+                <span className="ml-2 rounded-lg border border-border bg-background px-3 py-1 font-mono text-[11px] text-muted-foreground">
+                  Consulting Rev Engine™ / preview
                 </span>
               </div>
-              <span className="rounded-full border border-primary/20 bg-primary-soft px-3 py-1 text-xs font-semibold text-primary">
-                Illustrative Preview
-              </span>
-            </div>
-            <div
-              role="tablist"
-              aria-label="Consulting engine preview"
-              onKeyDown={(event) => {
-                const ids = ["outreach", "replies", "crm"] as const;
-                const index = ids.indexOf(activeTab);
-                const next =
-                  event.key === "ArrowRight"
-                    ? ids[(index + 1) % ids.length]
-                    : event.key === "ArrowLeft"
-                      ? ids[(index + ids.length - 1) % ids.length]
-                      : event.key === "Home"
-                        ? ids[0]
-                        : event.key === "End"
-                          ? ids[2]
-                          : undefined;
-                if (!next) return;
-                event.preventDefault();
-                setActiveTab(next);
-                event.currentTarget.querySelector<HTMLButtonElement>(`#tab-${next}`)?.focus();
-              }}
-              className="grid grid-cols-3 border-b border-border text-center text-[11px] font-bold sm:text-sm"
-            >
-              {(
-                [
-                  { id: "outreach", label: "LinkedIn Outreach", icon: Users },
-                  { id: "replies", label: "AI Reply Agent", icon: MessageSquareText },
-                  { id: "crm", label: "Complimentary GHL CRM", icon: Layers },
-                ] as const
-              ).map((tab) => (
+              <div className="flex items-center gap-2">
                 <button
-                  key={tab.id}
-                  id={`tab-${tab.id}`}
                   type="button"
-                  role="tab"
-                  tabIndex={activeTab === tab.id ? 0 : -1}
-                  aria-selected={activeTab === tab.id}
-                  aria-controls="engine-preview-panel"
-                  onClick={() => setActiveTab(tab.id)}
-                  className={`flex min-h-16 items-center justify-center gap-2 border-b-2 px-2 py-3.5 transition-colors ${activeTab === tab.id ? "border-primary bg-primary-soft/30 text-primary" : "border-transparent text-muted-foreground hover:bg-soft hover:text-foreground"}`}
+                  onClick={() => setPlaying((value) => !value)}
+                  className="rounded-full border border-border px-2.5 py-1 text-xs font-semibold text-muted-foreground hover:text-primary"
                 >
-                  <tab.icon className="hidden size-4 shrink-0 sm:block" />
-                  {tab.label}
+                  {playing ? "Pause headline animation" : "Play headline animation"}
                 </button>
-              ))}
+                <span className="flex items-center gap-1.5 rounded-full border border-success/30 bg-success/10 px-2.5 py-1 text-xs font-semibold text-success">
+                  <span className="size-2 rounded-full bg-success animate-pulse" /> Interactive
+                  Preview
+                </span>
+              </div>
             </div>
-            <div
-              id="engine-preview-panel"
-              role="tabpanel"
-              aria-labelledby={`tab-${activeTab}`}
-              className="relative p-5 sm:p-8"
-              key={activeTab}
-            >
-              {activeTab === "outreach" && (
-                <div className="hero-tab-content grid gap-6 lg:grid-cols-3">
-                  <div className="space-y-3 lg:col-span-2">
-                    <p className="font-display text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                      Your Consulting Buyer Pipeline
-                    </p>
-                    {[
-                      {
-                        role: "Managing Partner",
-                        firm: "Management Consulting",
-                        stage: "ICP Matched",
-                      },
-                      { role: "Founder", firm: "IT / Tech Consulting", stage: "Outreach Ready" },
-                      {
-                        role: "Director",
-                        firm: "HR & Operations Consulting",
-                        stage: "Follow-Up Queued",
-                      },
-                    ].map((lead) => (
-                      <div
-                        key={lead.role}
-                        className="hero-preview-row flex items-center justify-between gap-3 rounded-xl border border-border bg-soft p-4"
-                      >
-                        <div className="min-w-0">
-                          <strong className="block text-sm">{lead.role}</strong>
-                          <span className="text-xs text-muted-foreground">{lead.firm} · US</span>
-                        </div>
-                        <span className="shrink-0 rounded-full bg-primary-soft px-2 py-1 text-[10px] font-bold text-primary">
-                          {lead.stage}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="rounded-2xl border border-primary/20 bg-primary-soft/30 p-6">
-                    <Users className="size-6 text-primary" />
-                    <strong className="mt-4 block font-display text-3xl text-primary">10+</strong>
-                    <p className="mt-1 text-sm font-semibold">LinkedIn Accounts</p>
-                    <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-                      ICP prospecting, personalized outreach and founder content. Built around your
-                      consulting expertise.
-                    </p>
-                  </div>
-                </div>
-              )}
-              {activeTab === "replies" && (
-                <div className="hero-tab-content grid gap-6 lg:grid-cols-3">
-                  <div className="space-y-4 lg:col-span-2">
-                    <p className="font-display text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                      From Buyer Interest To Next Step
-                    </p>
-                    <div className="rounded-xl border border-border bg-soft p-5">
-                      <span className="text-xs font-bold text-muted-foreground">
-                        Example buyer reply
+
+            {/* Interactive Tab Controls */}
+            <div className="grid grid-cols-3 border-b border-border bg-card text-center text-xs font-bold sm:text-sm">
+              <button
+                type="button"
+                onClick={() => setActiveTab("scraping")}
+                className={`flex items-center justify-center gap-2 border-b-2 py-3.5 transition-all ${
+                  activeTab === "scraping"
+                    ? "border-primary bg-primary-soft/30 text-primary font-bold"
+                    : "border-transparent text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Bot className="size-4 text-primary" />
+                <span className="hidden sm:inline">01</span> LinkedIn Outreach
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab("replies")}
+                className={`flex items-center justify-center gap-2 border-b-2 py-3.5 transition-all ${
+                  activeTab === "replies"
+                    ? "border-primary bg-primary-soft/30 text-primary font-bold"
+                    : "border-transparent text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <MessageSquareText className="size-4 text-primary" />
+                <span className="hidden sm:inline">02</span> AI Reply Agent
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveTab("infra")}
+                className={`flex items-center justify-center gap-2 border-b-2 py-3.5 transition-all ${
+                  activeTab === "infra"
+                    ? "border-primary bg-primary-soft/30 text-primary font-bold"
+                    : "border-transparent text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <ShieldCheck className="size-4 text-primary" />
+                <span className="hidden sm:inline">03</span> Complimentary GHL CRM
+              </button>
+            </div>
+
+            {/* Tab 1: AI Scraping & Lead Enrichment */}
+            {activeTab === "scraping" && (
+              <div className="p-6 sm:p-8 animate-in fade-in duration-300">
+                <div className="grid gap-6 lg:grid-cols-3">
+                  <div className="lg:col-span-2 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground font-display">
+                        US Consulting Buyer Outreach
                       </span>
-                      <p className="mt-2 text-sm">
-                        “We’re reviewing our operations strategy. Can you share how your consulting
-                        team works?”
-                      </p>
+                      <span className="rounded-md border border-primary/30 bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary font-display">
+                        ICP Matched
+                      </span>
                     </div>
-                    <div className="rounded-xl border border-primary/20 bg-primary-soft/30 p-5">
-                      <span className="text-xs font-bold text-primary">AI-assisted next step</span>
-                      <p className="mt-2 text-sm">
-                        Classify intent → respond with relevant context → route to your calendar.
-                      </p>
+
+                    <div className="space-y-2.5">
+                      {[
+                        {
+                          name: "Alex Vance",
+                          title: "Managing Partner",
+                          company: "Management Consulting (US)",
+                          email: "Sample consulting buyer",
+                          tech: "LinkedIn • ICP Prospecting",
+                          badge: "ICP Matched",
+                        },
+                        {
+                          name: "Elena Rostova",
+                          title: "Founder",
+                          company: "IT / Tech Consulting (US)",
+                          email: "Sample technology buyer",
+                          tech: "LinkedIn • Founder Content",
+                          badge: "Outreach Ready",
+                        },
+                        {
+                          name: "David Sterling",
+                          title: "Director",
+                          company: "HR & Operations Consulting (US)",
+                          email: "Sample operations buyer",
+                          tech: "LinkedIn • Follow-Up",
+                          badge: "ICP Matched",
+                        },
+                      ].map((lead) => (
+                        <div
+                          key={lead.email}
+                          className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-border bg-soft p-3.5 transition-all hover:border-primary/40 hover:bg-card"
+                        >
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-2">
+                              <strong className="text-sm font-bold text-foreground font-display">
+                                {lead.name}
+                              </strong>
+                              <span className="text-xs text-muted-foreground">· {lead.title}</span>
+                            </div>
+                            <p className="text-xs text-muted-foreground truncate">
+                              {lead.company} · {lead.email}
+                            </p>
+                            <span className="mt-1 inline-block text-[10px] text-primary font-medium font-mono">
+                              {lead.tech}
+                            </span>
+                          </div>
+                          <span className="shrink-0 rounded-full border border-success/30 bg-success/10 px-2.5 py-0.5 text-[11px] font-bold text-success">
+                            ✓ {lead.badge}
+                          </span>
+                        </div>
+                      ))}
                     </div>
                   </div>
-                  <div className="rounded-2xl border border-border bg-soft p-6">
-                    <Bot className="size-6 text-primary" />
-                    <h3 className="mt-4 font-display text-xl font-bold">No Reply Left Unmanaged</h3>
-                    <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-                      Intent classification, follow-ups and meeting routing — connected to your GHL
-                      pipeline.
-                    </p>
-                  </div>
-                </div>
-              )}
-              {activeTab === "crm" && (
-                <div className="hero-tab-content">
-                  <p className="font-display text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                    Complimentary GHL CRM · One Connected Pipeline
-                  </p>
-                  <div className="mt-5 grid gap-3 sm:grid-cols-3">
-                    {[
-                      {
-                        stage: "New Conversations",
-                        detail: "LinkedIn outreach",
-                        text: "Matched US consulting buyers",
-                      },
-                      {
-                        stage: "Qualified Opportunities",
-                        detail: "AI reply agent",
-                        text: "Buyer intent and follow-ups",
-                      },
-                      {
-                        stage: "Appointments",
-                        detail: "Calendar routing",
-                        text: "Ready for your sales team",
-                      },
-                    ].map((column) => (
-                      <div
-                        key={column.stage}
-                        className="hero-preview-row rounded-xl border border-border bg-soft p-4"
-                      >
-                        <h3 className="font-display text-sm font-bold">{column.stage}</h3>
-                        <div className="mt-4 rounded-lg border border-border bg-card p-4">
-                          <span className="text-xs font-bold text-primary">{column.detail}</span>
-                          <p className="mt-2 text-xs text-muted-foreground">{column.text}</p>
+
+                  <div className="rounded-2xl border border-border bg-soft p-5 flex flex-col justify-between">
+                    <div>
+                      <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground font-display">
+                        Outreach Engine
+                      </span>
+                      <strong className="mt-2 block font-display text-3xl font-black text-primary">
+                        10+ Accounts
+                      </strong>
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        ICP prospecting and founder content for your US consulting niche.
+                      </p>
+
+                      <div className="mt-4 space-y-2 border-t border-border pt-3 text-xs">
+                        <div className="flex justify-between">
+                          <span className="text-muted-foreground">Buyer Targeting:</span>
+                          <strong className="text-foreground">US Consulting ICP</strong>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-muted-foreground">Founder Content:</span>
+                          <strong className="text-foreground">Included</strong>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-muted-foreground">GHL CRM:</span>
+                          <strong className="text-success">Complimentary</strong>
                         </div>
                       </div>
-                    ))}
+                    </div>
+                    <div className="mt-4 rounded-xl border border-primary/30 bg-primary/10 p-3 text-center">
+                      <span className="text-[11px] font-bold text-primary">
+                        LinkedIn Outreach + AI Replies + GHL CRM
+                      </span>
+                    </div>
                   </div>
-                  <p className="mt-5 text-xs text-muted-foreground">
-                    Optional Cold Email GTM and Paid Ads Retargeting feed into the same CRM.
-                  </p>
                 </div>
-              )}
-            </div>
+              </div>
+            )}
+
+            {/* Tab 2: AI Reply Agent */}
+            {activeTab === "replies" && (
+              <div className="p-6 sm:p-8 animate-in fade-in duration-300">
+                <div className="grid gap-6 lg:grid-cols-3">
+                  <div className="lg:col-span-2 space-y-3">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground font-display">
+                        Example Buyer Replies &amp; AI Classification
+                      </span>
+                      <span className="size-2 rounded-full bg-success animate-pulse" />
+                    </div>
+
+                    <div className="space-y-3">
+                      <div className="rounded-xl border border-border bg-soft p-4">
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs font-bold text-foreground">
+                            Sample Buyer · Managing Partner
+                          </span>
+                          <span className="rounded bg-success/20 px-2 py-0.5 text-[10px] font-bold text-success font-display">
+                            BOOKED DEMO
+                          </span>
+                        </div>
+                        <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                          &ldquo;We’re exploring support for our operations strategy. Let’s discuss
+                          how your consulting team can help.&rdquo;
+                        </p>
+                        <div className="mt-2.5 flex items-center gap-2 text-[11px] font-semibold text-primary">
+                          <Check className="size-3.5" /> AI reply workflow routes qualified interest
+                          to your calendar and GHL CRM.
+                        </div>
+                      </div>
+
+                      <div className="rounded-xl border border-border bg-soft p-4">
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs font-bold text-foreground">
+                            Sample Buyer · Consulting Founder
+                          </span>
+                          <span className="rounded bg-primary/20 px-2 py-0.5 text-[10px] font-bold text-primary font-display">
+                            INTERESTED
+                          </span>
+                        </div>
+                        <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                          &ldquo;Can you share more about your consulting approach and next
+                          steps?&rdquo;
+                        </p>
+                        <div className="mt-2.5 flex items-center gap-2 text-[11px] font-semibold text-primary">
+                          <Bot className="size-3.5" /> AI reply workflow supports relevant responses
+                          and follow-ups.
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="rounded-2xl border border-border bg-soft p-5 flex flex-col justify-between">
+                    <div>
+                      <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground font-display">
+                        Reply Workflow
+                      </span>
+                      <strong className="mt-2 block font-display text-3xl font-black text-primary">
+                        24/7
+                      </strong>
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        Instant classification, objection handling &amp; routing.
+                      </p>
+
+                      <div className="mt-4 space-y-2 border-t border-border pt-3 text-xs">
+                        <div className="flex justify-between">
+                          <span className="text-muted-foreground">Intent Classification:</span>
+                          <strong className="text-foreground">AI Assisted</strong>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-muted-foreground">Follow-Up:</span>
+                          <strong className="text-success">Connected</strong>
+                        </div>
+                        <div className="flex justify-between">
+                          <span className="text-muted-foreground">Appointment Workflow:</span>
+                          <strong className="text-foreground">GHL CRM</strong>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="mt-4 rounded-xl border border-success/30 bg-success/10 p-3 text-center">
+                      <span className="text-[11px] font-bold text-success">
+                        Buyer Interest → Qualified Next Step
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {activeTab === "infra" && (
+              <div className="p-6 sm:p-8 animate-in fade-in duration-300">
+                <div className="grid gap-6 lg:grid-cols-3">
+                  <div className="lg:col-span-2 space-y-4">
+                    <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground font-display">
+                      Complimentary GHL CRM · Example Pipeline
+                    </span>
+                    <div className="grid gap-3 sm:grid-cols-3">
+                      {[
+                        { stage: "New Conversations", detail: "LinkedIn Outreach" },
+                        { stage: "Qualified Opportunities", detail: "AI Reply Agent" },
+                        { stage: "Appointments", detail: "Calendar Routing" },
+                      ].map((column) => (
+                        <div
+                          key={column.stage}
+                          className="hero-preview-row rounded-xl border border-border bg-soft p-4"
+                        >
+                          <h3 className="font-display text-sm font-bold">{column.stage}</h3>
+                          <div className="mt-4 rounded-lg border border-border bg-card p-3">
+                            <span className="text-xs font-bold text-primary">{column.detail}</span>
+                            <p className="mt-2 text-xs text-muted-foreground">
+                              US consulting buyer
+                            </p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="rounded-xl border border-border bg-soft p-3.5 text-xs text-muted-foreground flex items-center gap-3">
+                      <Layers className="size-5 text-primary shrink-0" />
+                      <span>Contacts, follow-ups and opportunities connected in one pipeline.</span>
+                    </div>
+                  </div>
+                  <div className="rounded-2xl border border-border bg-soft p-5 flex flex-col justify-between">
+                    <div>
+                      <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground font-display">
+                        Your Connected CRM
+                      </span>
+                      <strong className="mt-2 block font-display text-3xl font-black text-primary">
+                        GHL CRM
+                      </strong>
+                      <p className="mt-1 text-xs text-muted-foreground">
+                        Complimentary with Consulting Rev Engine™.
+                      </p>
+                      <div className="mt-4 space-y-2 border-t border-border pt-3 text-xs">
+                        <div className="flex justify-between">
+                          <span>Pipeline Tracking:</span>
+                          <strong>Connected</strong>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Dashboard:</span>
+                          <strong>Real-Time</strong>
+                        </div>
+                        <div className="flex justify-between">
+                          <span>Optional Channels:</span>
+                          <strong>Email &amp; Ads</strong>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="mt-4 rounded-xl border border-primary/30 bg-primary/10 p-3 text-center">
+                      <span className="text-[11px] font-bold text-primary">
+                        One CRM. No Disconnected Leads.
+                      </span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
           </div>
         </Reveal>
       </div>
@@ -1378,206 +1561,249 @@ function InvestmentSection() {
             </p>
           </div>
         </Reveal>
-        <Reveal scale delay={150}>
-          <article
-            aria-label="Consulting Rev Engine pricing"
-            className="mt-12 grid overflow-hidden rounded-3xl border border-border bg-card shadow-card lg:grid-cols-[1.1fr_.9fr]"
-          >
-            <div className="p-7 sm:p-10">
-              <span className="font-display text-xs font-bold uppercase tracking-wider text-primary">
-                Core Offer · US B2B Consulting Firms
-              </span>
-              <h3 className="mt-2 font-display text-2xl font-bold">Consulting Rev Engine™</h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                Built and deployed in 7–14 days. We run the outreach engine; you focus on consulting
-                and closing.
-              </p>
-              <div className="mt-8 space-y-4">
-                {[
-                  "10+ LinkedIn accounts & ICP prospecting",
-                  "AI reply agent & founder content",
-                  "Real-time dashboard & complimentary GHL CRM",
-                ].map((item) => (
-                  <div
-                    key={item}
-                    className="flex items-center gap-3 rounded-xl border border-border bg-soft p-4"
-                  >
-                    <Check className="size-5 shrink-0 text-primary" />
-                    <strong className="font-display text-sm">{item}</strong>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="dark-grid p-7 text-primary-foreground sm:p-10">
-              <div className="border-b border-ink-border pb-4">
-                <span className="text-xs font-bold uppercase text-ink-muted">One-Time Setup</span>
-                <p className="mt-1">
-                  <strong className="font-display text-4xl text-primary">$1,199</strong>
-                  <span className="ml-2 text-sm text-ink-muted">one-time</span>
-                </p>
-              </div>
-              <div className="mt-4 border-b border-ink-border pb-4">
-                <span className="text-xs font-bold uppercase text-ink-muted">Ongoing Ops</span>
-                <p className="mt-1">
-                  <strong className="font-display text-4xl text-primary">$319</strong>
-                  <span className="ml-2 text-sm text-ink-muted">/ month</span>
-                </p>
-              </div>
-              <div className="mt-4">
-                <span className="text-xs font-bold uppercase text-ink-muted">
-                  Plus One Account Option
-                </span>
-                <p className="mt-2 text-sm">
-                  <strong className="font-display text-2xl text-brand-light">$390/mo</strong> with
-                  client accounts
-                </p>
-                <p className="mt-2 text-sm">
-                  <span className="text-ink-muted">OR </span>
-                  <strong className="font-display text-2xl text-brand-light">$999/mo</strong> with
-                  managed accounts
-                </p>
-                <p className="mt-3 text-xs text-ink-muted">
-                  Account costs are separate from the $319/month ops fee. Choose one option, not
-                  both.
-                </p>
-              </div>
-              <div className="mt-7">
-                <CtaButton>Build My Consulting Engine</CtaButton>
-              </div>
-            </div>
-          </article>
-        </Reveal>
-        <div className="mt-6 grid gap-6 lg:grid-cols-2">
-          <Reveal delay={200}>
+        {[
+          {
+            label: "Consulting Rev Engine pricing",
+            badge: "Core Offer · US B2B Consulting Firms",
+            title: "Consulting Rev Engine™",
+            description:
+              "Built and deployed in 7–14 days. We run the outreach engine; you focus on consulting and closing.",
+            steps: [
+              {
+                icon: Rocket,
+                title: "7–14 Day Launch Sprint",
+                text: "10+ LinkedIn accounts, ICP prospecting and founder content.",
+              },
+              {
+                icon: Activity,
+                title: "Connected Pipeline & Ongoing Ops",
+                text: "AI reply agent, real-time dashboard and complimentary GHL CRM.",
+              },
+            ],
+            prices: [
+              {
+                name: "One-Time Setup",
+                amount: "$1,199",
+                unit: "one-time",
+                detail: "Consulting Rev Engine™ setup and deployment",
+              },
+              {
+                name: "Ongoing Ops",
+                amount: "$319",
+                unit: "/ month",
+                detail: "Outreach management and continuous optimization",
+              },
+            ],
+            accountOptions: true,
+            note: "10 qualified appointments / quarter · Ops fee paused until hit",
+            benefits: [
+              "10+ LinkedIn accounts & ICP prospecting",
+              "AI reply agent & founder content",
+              "Real-time dashboard & complimentary GHL CRM",
+            ],
+            cta: "Build My Consulting Engine",
+          },
+          {
+            label: "Cold Email GTM pricing",
+            badge: "Optional Top-Up #1",
+            title: "Cold Email GTM",
+            description:
+              "Extend your consulting outreach beyond LinkedIn with managed email, AI scraping and reply agents.",
+            steps: [
+              {
+                icon: Rocket,
+                title: "14-Day Email Launch Sprint",
+                text: "Campaign and sender setup, AI reply agent setup and AI scraping agent setup.",
+              },
+              {
+                icon: Database,
+                title: "Complimentary With The Email Offer",
+                text: "8M+ triple-verified B2B leads, 50K Agency Owners and 20K ManyReach credits.",
+              },
+            ],
+            prices: [
+              {
+                name: "One-Time Activation",
+                amount: "$650",
+                unit: "one-time",
+                detail: "Campaign & sender setup, AI reply agent setup, AI scraping agent setup",
+              },
+              {
+                name: "Service Retainer",
+                amount: "$347",
+                unit: "/ month",
+                detail: "Strategy, implementation, optimization & training",
+              },
+              {
+                name: "Infrastructure",
+                amount: "$750",
+                unit: "/ month",
+                detail: "Infrastructure, senders, lead scraping costs and all related tools",
+              },
+            ],
+            accountOptions: false,
+            note: "14-day launch sprint · 90-day minimum implementation commitment",
+            benefits: [
+              "AI scraping & reply agents",
+              "8M+ B2B leads + 50K Agency Owners — complimentary",
+              "20K ManyReach credits — complimentary",
+            ],
+            cta: "Discuss Email GTM",
+          },
+          {
+            label: "Paid Ads Retargeting pricing",
+            badge: "Optional Top-Up #2",
+            title: "Paid Ads Retargeting",
+            description:
+              "Bring interested buyers back to your consulting offer and into the same connected pipeline.",
+            steps: [
+              {
+                icon: Target,
+                title: "Google, Meta & LinkedIn",
+                text: "One core retargeting campaign per platform.",
+              },
+              {
+                icon: Layers,
+                title: "Connected To Your GHL CRM",
+                text: "Lead forms flow into your complimentary CRM. No disconnected leads.",
+              },
+            ],
+            prices: [
+              {
+                name: "Management",
+                amount: "+$159",
+                unit: "/ month",
+                detail: "Retargeting campaign management",
+              },
+            ],
+            accountOptions: false,
+            note: "Plus ad spend, paid directly by you",
+            benefits: [
+              "Google, Meta & LinkedIn retargeting",
+              "One core campaign per platform",
+              "Lead forms routed to complimentary GHL CRM",
+              "Connected to your consulting pipeline",
+            ],
+            cta: "Discuss Retargeting",
+          },
+        ].map((offer, index) => (
+          <Reveal scale delay={150 + index * 50} key={offer.label}>
             <article
-              aria-label="Cold Email GTM pricing"
-              className="flex h-full flex-col rounded-3xl border border-border bg-card p-7 shadow-soft sm:p-9"
+              aria-label={offer.label}
+              className="mt-12 grid overflow-hidden rounded-3xl border border-border bg-card shadow-card lg:grid-cols-[1.1fr_.9fr]"
             >
-              <span className="eyebrow self-start">Optional Top-Up #1</span>
-              <h3 className="mt-4 font-display text-2xl font-bold">Cold Email GTM</h3>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Extend your consulting outreach beyond LinkedIn.
-              </p>
-              <div className="mt-6 divide-y divide-border">
-                <div className="py-4">
-                  <span className="text-xs font-bold uppercase text-muted-foreground">
-                    Activation
-                  </span>
-                  <p className="mt-1">
-                    <strong className="font-display text-3xl text-primary">$650</strong>
-                    <span className="ml-2 text-sm text-muted-foreground">one-time</span>
-                  </p>
-                  <p className="mt-2 text-xs text-muted-foreground">
-                    Campaign &amp; sender setup, AI reply agent setup and AI scraping agent setup.
-                  </p>
-                </div>
-                <div className="py-4">
-                  <span className="text-xs font-bold uppercase text-muted-foreground">
-                    Service Retainer
-                  </span>
-                  <p className="mt-1">
-                    <strong className="font-display text-3xl text-primary">$347</strong>
-                    <span className="ml-2 text-sm text-muted-foreground">/ month</span>
-                  </p>
-                </div>
-                <div className="py-4">
-                  <span className="text-xs font-bold uppercase text-muted-foreground">
-                    Infrastructure
-                  </span>
-                  <p className="mt-1">
-                    <strong className="font-display text-3xl text-primary">$750</strong>
-                    <span className="ml-2 text-sm text-muted-foreground">/ month</span>
-                  </p>
-                  <p className="mt-2 text-xs text-muted-foreground">
-                    Senders, lead scraping and related tools. Client-funded; final scope confirmed
-                    before launch.
-                  </p>
-                </div>
-              </div>
-              <p className="mt-2 text-xs font-semibold text-primary">
-                14-day launch sprint · 90-day minimum
-              </p>
-              <div className="mt-5 rounded-xl border border-primary/20 bg-primary-soft/40 p-4">
-                <strong className="font-display text-sm">Complimentary With The Email Offer</strong>
-                <ul className="mt-3 space-y-2 text-xs text-muted-foreground">
-                  {[
-                    "8M+ triple-verified B2B leads",
-                    "50K Agency Owners — supplementary dataset",
-                    "20K ManyReach credits",
-                    "AI scraping & reply agents",
-                  ].map((item) => (
-                    <li key={item} className="flex gap-2">
-                      <Check className="size-3.5 shrink-0 text-primary" />
-                      {item}
-                    </li>
+              <div className="p-7 sm:p-10">
+                <span className="font-display text-xs font-bold uppercase tracking-wider text-primary">
+                  {offer.badge}
+                </span>
+                <h3 className="mt-2 font-display text-2xl font-bold text-foreground">
+                  {offer.title}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  {offer.description}
+                </p>
+                <div className="mt-8 space-y-4">
+                  {offer.steps.map((step) => (
+                    <div
+                      key={step.title}
+                      className="flex items-start gap-4 rounded-xl border border-border bg-soft p-4"
+                    >
+                      <step.icon className="mt-0.5 size-5 shrink-0 text-primary" />
+                      <div>
+                        <strong className="block font-display text-sm font-bold text-foreground">
+                          {step.title}
+                        </strong>
+                        <span className="text-xs text-muted-foreground">{step.text}</span>
+                      </div>
+                    </div>
                   ))}
-                </ul>
+                </div>
+                {offer.title === "Cold Email GTM" && (
+                  <>
+                    <p className="mt-6 text-xs text-muted-foreground">
+                      Deliverability target: 99.4%, not a guaranteed result. Actual results depend
+                      on infrastructure and campaign conditions.
+                    </p>
+                    <a
+                      href="#variable-costs"
+                      className="mt-4 inline-block text-sm font-semibold text-primary underline underline-offset-4"
+                    >
+                      Explore the $150–$2,000+ scale slider →
+                    </a>
+                    <p className="mt-2 text-xs text-muted-foreground">
+                      The slider illustrates scope, not an additional charge. Final infrastructure
+                      scope is confirmed before launch.
+                    </p>
+                  </>
+                )}
               </div>
-              <p className="mt-4 text-xs text-muted-foreground">
-                Deliverability target: 99.4%, not a guaranteed result. Actual results depend on
-                infrastructure and campaign conditions.
-              </p>
-              <a
-                href="#variable-costs"
-                className="mt-4 text-sm font-semibold text-primary underline underline-offset-4"
-              >
-                Explore the $150–$2,000+ scale slider →
-              </a>
-              <div className="mt-auto pt-7">
-                <CtaButton>Discuss Email GTM</CtaButton>
+              <div className="dark-grid flex flex-col justify-between p-7 text-primary-foreground sm:p-10">
+                <div>
+                  <div className="space-y-4">
+                    {offer.prices.map((price, priceIndex) => (
+                      <div
+                        key={price.name}
+                        className={
+                          priceIndex < offer.prices.length - 1
+                            ? "border-b border-ink-border pb-4"
+                            : ""
+                        }
+                      >
+                        <span className="text-xs font-bold uppercase text-ink-muted">
+                          {price.name}
+                        </span>
+                        <div className="mt-1 flex flex-wrap items-baseline gap-2">
+                          <strong className="font-display text-3xl font-bold text-primary sm:text-4xl">
+                            {price.amount}
+                          </strong>
+                          <span className="text-sm font-semibold text-ink-muted">{price.unit}</span>
+                        </div>
+                        <p className="mt-1 text-xs text-ink-muted">{price.detail}</p>
+                      </div>
+                    ))}
+                  </div>
+                  {offer.accountOptions && (
+                    <div className="mt-4 border-t border-ink-border pt-4">
+                      <span className="text-xs font-bold uppercase text-ink-muted">
+                        Plus One Account Option
+                      </span>
+                      <p className="mt-2 text-sm">
+                        <strong className="font-display text-2xl font-bold text-brand-light">
+                          $390/mo
+                        </strong>{" "}
+                        with client accounts
+                      </p>
+                      <p className="mt-2 text-sm">
+                        <span className="text-ink-muted">OR </span>
+                        <strong className="font-display text-2xl font-bold text-brand-light">
+                          $999/mo
+                        </strong>{" "}
+                        with managed accounts
+                      </p>
+                      <p className="mt-3 text-xs text-ink-muted">
+                        Account costs are separate from the $319/month ops fee. Choose one option,
+                        not both.
+                      </p>
+                    </div>
+                  )}
+                  <p className="mt-4 text-xs font-semibold text-brand-light">{offer.note}</p>
+                  <div className="my-6 border-t border-ink-border" />
+                  <ul className="space-y-2.5 text-xs text-ink-muted">
+                    {offer.benefits.map((benefit) => (
+                      <li key={benefit} className="flex items-center gap-2">
+                        <Check className="size-4 shrink-0 text-primary" />
+                        {benefit}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="mt-8">
+                  <CtaButton>{offer.cta}</CtaButton>
+                </div>
               </div>
             </article>
           </Reveal>
-          <Reveal delay={250}>
-            <article
-              aria-label="Paid Ads Retargeting pricing"
-              className="flex h-full flex-col rounded-3xl border border-border bg-card p-7 shadow-soft sm:p-9"
-            >
-              <span className="eyebrow self-start">Optional Top-Up #2</span>
-              <h3 className="mt-4 font-display text-2xl font-bold">Paid Ads Retargeting</h3>
-              <p className="mt-2 text-sm text-muted-foreground">
-                Bring interested buyers back to your consulting offer.
-              </p>
-              <div className="mt-6 border-y border-border py-5">
-                <span className="text-xs font-bold uppercase text-muted-foreground">
-                  Management
-                </span>
-                <p className="mt-2">
-                  <strong className="font-display text-4xl text-primary">+$159</strong>
-                  <span className="ml-2 text-sm text-muted-foreground">/ month</span>
-                </p>
-                <p className="mt-3 text-xs font-semibold text-muted-foreground">
-                  Plus ad spend, paid directly by you.
-                </p>
-              </div>
-              <ul className="mt-7 space-y-4 text-sm">
-                {[
-                  "Google, Meta & LinkedIn retargeting",
-                  "One core campaign per platform",
-                  "Lead forms routed to complimentary GHL CRM",
-                  "Connected to your existing consulting pipeline",
-                ].map((item) => (
-                  <li key={item} className="flex gap-3">
-                    <Check className="size-4 shrink-0 text-primary" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <div className="mt-7 rounded-xl border border-border bg-soft p-5">
-                <h4 className="font-display text-sm font-bold">
-                  No Separate CRM. No Disconnected Leads.
-                </h4>
-                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                  Retargeting supports the core engine. Your team follows every opportunity in the
-                  same GHL CRM.
-                </p>
-              </div>
-              <div className="mt-auto pt-7">
-                <CtaButton>Discuss Retargeting</CtaButton>
-              </div>
-            </article>
-          </Reveal>
-        </div>
+        ))}
         <Reveal delay={250}>
           <div
             id="commitment"
