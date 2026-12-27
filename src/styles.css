@@ -716,3 +716,19 @@ section[id],
     display: none;
   }
 }
+
+/* Anchor destinations remain visible beneath the two-row navigation. */
+.landing-page section[id] {
+  scroll-margin-top: 9rem;
+}
+.landing-page .range-input {
+  height: 44px;
+  background: linear-gradient(var(--primary-soft), var(--primary-soft)) center / 100% 8px no-repeat;
+}
+.landing-page .range-input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+.landing-page .hero-preview {
+  min-width: 0;
+}

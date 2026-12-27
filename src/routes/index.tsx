@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useHydrated } from "@tanstack/react-router";
 import {
   Activity,
   ArrowRight,
@@ -10,7 +10,6 @@ import {
   CalendarCheck,
   Check,
   ChevronDown,
-  CircleCheck,
   Database,
   Layers,
   Mail,
@@ -32,12 +31,14 @@ import {
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
+const BOOKING_URL = "https://www.brndgurumedia.com/widget/bookings/brndguru";
+
 import brndGuruLogo from "@/assets/brndguru-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Consulting Rev Engine™ for US Consulting Firms | BrndGuru" },
+      { title: "Consulting Rev Engine™ for US Consulting Firms | Brnd Guru" },
       {
         name: "description",
         content:
@@ -45,12 +46,12 @@ export const Route = createFileRoute("/")({
       },
       {
         property: "og:title",
-        content: "Consulting Rev Engine™ for US Consulting Firms | BrndGuru",
+        content: "Consulting Rev Engine™ for US Consulting Firms | Brnd Guru",
       },
       {
         property: "og:description",
         content:
-          "One consulting pipeline. Three connected offers. Consulting Rev Engine™, Cold Email GTM and Paid Ads Retargeting by BrndGuru.",
+          "One consulting pipeline. Three connected offers. Consulting Rev Engine™, Cold Email GTM and Paid Ads Retargeting by Brnd Guru.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -126,57 +127,6 @@ function Reveal({
     </div>
   );
 }
-
-const inclusions = [
-  {
-    icon: Users,
-    title: "10+ LinkedIn Accounts",
-    badge: "Core",
-    text: "A coordinated outreach engine built around your ideal US consulting buyers.",
-  },
-  {
-    icon: Target,
-    title: "ICP Prospecting",
-    badge: "Core",
-    text: "Reach founders, managing partners and directors who fit your consulting offer.",
-  },
-  {
-    icon: MessageSquareText,
-    title: "AI Reply Agent",
-    badge: "Core",
-    text: "Classify intent, support follow-ups and route qualified conversations to your calendar.",
-  },
-  {
-    icon: Sparkles,
-    title: "Founder Content",
-    badge: "Core",
-    text: "Position your expertise with content that supports meaningful sales conversations.",
-  },
-  {
-    icon: Activity,
-    title: "Real-Time Dashboard",
-    badge: "Core",
-    text: "Track outreach, replies and appointments in one clear view.",
-  },
-  {
-    icon: Layers,
-    title: "Complimentary GHL CRM",
-    badge: "Complimentary",
-    text: "Keep contacts, follow-ups and opportunities in one connected pipeline.",
-  },
-  {
-    icon: Mail,
-    title: "Cold Email GTM",
-    badge: "Optional",
-    text: "Add email reach, AI scraping and reply agents, plus complimentary lead assets.",
-  },
-  {
-    icon: Target,
-    title: "Paid Ads Retargeting",
-    badge: "Optional",
-    text: "Re-engage buyers on Google, Meta and LinkedIn. Lead forms flow into GHL CRM.",
-  },
-];
 
 const ecosystemSteps = [
   {
@@ -291,45 +241,6 @@ const roadmap = [
   },
 ];
 
-const variableFactors = [
-  {
-    name: "Outreach Volume",
-    desc: "Scale from 5k to 100k+ emails per month based on target goals",
-  },
-  { name: "Number of Prospects", desc: "Total market size and list expansion requirements" },
-  { name: "Target Market", desc: "Enterprise, mid-market, SMB, or niche B2B segments" },
-  { name: "Email Senders & Inboxes", desc: "Number of warmed sender accounts allocated" },
-  { name: "Domains Setup", desc: "Dedicated secondary domains configured with SPF/DKIM/DMARC" },
-  { name: "Email Validation", desc: "Triple-layer zero-bounce scrubbing and verification" },
-  {
-    name: "Enrichment Requirements",
-    desc: "Custom data points (tech stack, hiring triggers, revenue)",
-  },
-  {
-    name: "Automation & Tool Usage",
-    desc: "API usage for CRM sync, webhook triggers, and AI agents",
-  },
-  {
-    name: "Campaign Complexity",
-    desc: "Multi-touch branch logic, personalized video/assets, and routing",
-  },
-];
-
-const outcomes = [
-  "US Consulting ICP",
-  "Clear Offer Positioning",
-  "10+ LinkedIn Accounts",
-  "Personalized Outreach",
-  "Founder Content",
-  "AI Reply Agent",
-  "Calendar Routing",
-  "Complimentary GHL CRM",
-  "Real-Time Dashboard",
-  "Ongoing Optimization",
-  "Optional Cold Email GTM",
-  "Optional Paid Retargeting",
-];
-
 const volumeTiers = [
   {
     volume: "25,000",
@@ -387,7 +298,7 @@ const faqs = [
   {
     question: "How does core pricing work?",
     answer:
-      "$1,199 one-time setup + $319/month ops. Account costs are separate: choose $390/month with client accounts or $999/month with managed accounts. Choose one account option, not both.",
+      "$1,199 one-time setup + $319/month ops. Account costs are separate: choose $390/month with client accounts or $999/month with managed accounts. Monthly total: $709 with client accounts or $1,318 with managed accounts. Choose one option, not both; setup is $1,199 once.",
   },
   {
     question: "What is the appointment commitment?",
@@ -407,7 +318,7 @@ const faqs = [
   {
     question: "Why show $750/month and a scale slider for email?",
     answer:
-      "The $750/month infrastructure line covers senders, lead scraping and related tools at the quoted scope. The $150–$2,000+ slider illustrates variable infrastructure requirements as email volume changes; it is not an extra fee to add on top. We confirm your actual scope and costs before launch.",
+      "The $750/month infrastructure line covers senders, lead scraping and related tools at the quoted scope; no specific sending volume is promised for that price. The $150–$2,000+ slider illustrates variable infrastructure requirements as email volume changes; it is not an extra fee to add on top. We confirm your actual scope and costs before launch.",
   },
   {
     question: "What does Paid Ads Retargeting include?",
@@ -419,7 +330,7 @@ const faqs = [
 function CtaButton({
   children = "Book Strategy Call",
   inverse = false,
-  href = "#strategy-call",
+  href = BOOKING_URL,
 }: {
   children?: ReactNode;
   inverse?: boolean;
@@ -459,11 +370,11 @@ function Logo({ inverse = false }: { inverse?: boolean }) {
         <p className="truncate font-display text-sm font-extrabold leading-tight tracking-tight sm:text-base md:text-lg">
           Brnd Guru{" "}
           <span className={`hidden sm:inline ${inverse ? "text-brand-light" : "text-primary"}`}>
-            AI GTM
+            Consulting
           </span>
         </p>
         <p
-          className={`hidden truncate text-[9px] tracking-wide ${inverse ? "text-ink-muted" : "text-muted-foreground"} sm:block`}
+          className={`hidden truncate text-xs tracking-wide ${inverse ? "text-ink-muted" : "text-muted-foreground"} sm:block`}
         >
           Consulting Rev Engine™
         </p>
@@ -478,7 +389,7 @@ function Header() {
     <div className="sticky top-0 z-50 w-full transition-colors duration-200">
       {/* ListKit-style Top Announcement Bar */}
       <a
-        href="#strategy-call"
+        href={BOOKING_URL} target="_blank" rel="noreferrer"
         className="block w-full bg-primary px-4 py-2 text-center text-[12px] font-semibold leading-snug tracking-[-0.2px] text-primary-foreground transition-colors hover:bg-primary/90 sm:text-[13px]"
       >
         <span aria-hidden="true" className="mr-1.5">
@@ -491,43 +402,16 @@ function Header() {
       <header className="border-b border-border/80 bg-background/90 backdrop-blur-xl transition-all duration-300">
         <div className="page-container flex h-[66px] items-center justify-between gap-6 py-2">
           <Logo />
-          <nav className="hidden items-center gap-7 lg:flex" aria-label="Main navigation">
-            <a
-              className="text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground"
-              href="#ecosystem"
-            >
-              Ecosystem
-            </a>
-            <a
-              className="text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground"
-              href="#included"
-            >
-              What’s Included
-            </a>
-            <a
-              className="text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground"
-              href="#roadmap"
-            >
-              90-Day Plan
-            </a>
-            <a
-              className="text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground"
-              href="#variable-costs"
-            >
-              Infrastructure
-            </a>
-            <a
-              className="text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground"
-              href="#investment"
-            >
-              Investment
-            </a>
-            <a
-              className="text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground"
-              href="#faq"
-            >
-              FAQ
-            </a>
+          <nav className="hidden items-center gap-5 lg:flex" aria-label="Main navigation">
+            {[
+              ["Pricing", "#investment"],
+              ["Email Scale", "#variable-costs"],
+              ["How It Works", "#ecosystem"],
+              ["90-Day Plan", "#roadmap"],
+              ["FAQ", "#faq"],
+            ].map(([label, href]) => (
+              <a key={label} className="inline-flex min-h-11 items-center text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground" href={href}>{label}</a>
+            ))}
           </nav>
           <div className="flex shrink-0 items-center gap-3">
             <Button
@@ -535,13 +419,13 @@ function Header() {
               size="sm"
               className="hidden rounded-full bg-primary px-5 py-2.5 text-xs font-semibold text-primary-foreground shadow-soft transition-transform duration-200 hover:scale-[1.03] sm:inline-flex sm:text-sm"
             >
-              <a href="#strategy-call">Book a Strategy Call →</a>
+              <a href={BOOKING_URL} target="_blank" rel="noreferrer">Book a Strategy Call →</a>
             </Button>
             <Button
               type="button"
               variant="outline"
               size="icon"
-              className="size-9 rounded-lg border-border bg-card text-foreground hover:bg-muted hover:text-foreground lg:hidden"
+              className="size-11 rounded-lg border-border bg-card text-foreground hover:bg-muted hover:text-foreground lg:hidden"
               onClick={() => setOpen((value) => !value)}
               aria-expanded={open}
               aria-label="Toggle navigation"
@@ -557,16 +441,15 @@ function Header() {
           >
             <div className="flex flex-col gap-4">
               {[
-                ["Ecosystem", "#ecosystem"],
-                ["What’s Included", "#included"],
+                ["Pricing", "#investment"],
+                ["Email Scale", "#variable-costs"],
+                ["How It Works", "#ecosystem"],
                 ["90-Day Plan", "#roadmap"],
-                ["Infrastructure", "#variable-costs"],
-                ["Investment", "#investment"],
                 ["FAQ", "#faq"],
               ].map(([label, href]) => (
                 <a
                   key={label}
-                  className="text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground"
+                  className="inline-flex min-h-11 items-center text-sm font-semibold text-muted-foreground transition-colors hover:text-foreground"
                   href={href}
                   onClick={() => setOpen(false)}
                 >
@@ -579,7 +462,7 @@ function Header() {
                   size="lg"
                   className="w-full rounded-full bg-primary font-semibold text-primary-foreground shadow-soft"
                 >
-                  <a href="#strategy-call" onClick={() => setOpen(false)}>
+                  <a href={BOOKING_URL} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
                     Book a Strategy Call →
                   </a>
                 </Button>
@@ -728,14 +611,14 @@ function Hero() {
         <div className="flex w-full flex-col items-center gap-4 md:gap-5">
           <div className="flex w-full flex-col items-center gap-3.5 md:gap-4">
             {/* Clean Pill Eyebrow */}
-            <Reveal>
+            <div>
               <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-center text-[13px] font-medium tracking-[-0.15px] text-primary sm:px-5 sm:text-sm">
                 The Rev Engine for US B2B Consulting Firms
               </span>
-            </Reveal>
+            </div>
 
             {/* Giant Clean Headline with Animated Rotator */}
-            <Reveal delay={100}>
+            <div>
               <h1
                 id="hero-heading"
                 className="hero-reference-heading text-center font-hero font-bold text-foreground"
@@ -770,13 +653,13 @@ function Hero() {
                   <span className="hero-keyword">Consulting Rev Engine™</span>.
                 </span>
               </h1>
-            </Reveal>
+            </div>
           </div>
 
           {/* Clean Subtitle Paragraph (ListKit Style with Underline & Highlight Box) */}
-          <Reveal delay={200}>
+          <div>
             <p className="max-w-[960px] text-center text-base font-normal leading-[1.5] tracking-[-0.02em] text-muted-foreground sm:text-lg md:text-[21px]">
-              With BrndGuru, deploy LinkedIn outreach, AI replies, founder content and a complimentary GHL CRM — all built for US consulting firms.{" "}
+              With Brnd Guru, deploy LinkedIn outreach, AI replies, founder content and a complimentary GHL CRM — all built for US consulting firms.{" "}
               <span className="underline decoration-primary decoration-[3px] underline-offset-4 font-semibold text-foreground">
                 One partner builds, manages and scales your pipeline.
               </span>{" "}
@@ -784,14 +667,14 @@ function Hero() {
                 10 qualified appointments per quarter. Ops fee paused until hit.
               </span>
             </p>
-          </Reveal>
+          </div>
 
           {/* Dual Pill CTA Buttons & Fast Direct Apply (ListKit Style) */}
-          <Reveal delay={250}>
+          <div>
             <div className="flex flex-col items-center gap-2.5">
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <a
-                  href="#strategy-call"
+                  href={BOOKING_URL} target="_blank" rel="noreferrer"
                   className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-primary bg-primary px-7 py-3.5 text-sm font-semibold leading-none tracking-[-0.03em] text-primary-foreground hero-glow-strong transition-all duration-150 hover:bg-primary/90 hover:scale-[1.02] sm:text-base"
                 >
                   Book a Strategy Call <ArrowRight className="size-4" />
@@ -813,17 +696,17 @@ function Hero() {
                 className="mt-0.5 inline-flex cursor-pointer flex-col items-center gap-0.5 rounded-full border border-primary/30 bg-card px-6 py-2.5 text-center hero-glow-soft transition-all duration-150 hover:bg-primary-soft/30 hover:border-primary/60"
               >
                 <span className="inline-flex items-center gap-2 text-[15px] font-bold tracking-[-0.03em] text-primary sm:text-[16px]">
-                  Or Apply Directly For Your Consulting Engine <ArrowRight className="size-4" />
+                  View Consulting Engine Pricing <ArrowRight className="size-4" />
                 </span>
                 <span className="text-[12px] font-medium tracking-[-0.02em] text-muted-foreground">
-                  skip the discovery call, start your 7–14 day launch sprint
+                  compare the core engine and optional top-ups
                 </span>
               </a>
             </div>
-          </Reveal>
+          </div>
         </div>
 
-        <Reveal delay={300}>
+        <div>
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs font-semibold tracking-[-0.02em] text-foreground sm:text-sm">
             <span>10+ LinkedIn Accounts</span>
             <span aria-hidden="true" className="font-normal text-muted-foreground">
@@ -848,12 +731,12 @@ function Hero() {
                   <Star key={i} className="size-3.5 fill-amber-500 text-amber-500" />
                 ))}
               </div>
-              <span className="font-bold">Top Rated GTM Engine – 4.9/5</span>
+              <span className="font-bold">Top Rated Consulting Rev Engine™ – 4.9/5</span>
             </div>
           </div>
-        </Reveal>
+        </div>
         {/* ListKit-Style Interactive Showcase Window */}
-        <Reveal scale delay={350} className="w-full max-w-[1040px]">
+        <div className="w-full max-w-[1040px]">
           <div
             ref={previewRef}
             className="hero-preview overflow-hidden rounded-3xl border border-border bg-card shadow-card"
@@ -870,15 +753,15 @@ function Hero() {
           >
             {/* Window Titlebar with Tab Switchers */}
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-muted/50 px-5 py-3.5">
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <span className="size-3 rounded-full bg-destructive/80" />
                 <span className="size-3 rounded-full bg-warning/80" />
                 <span className="size-3 rounded-full bg-success/80" />
-                <span className="ml-2 rounded-lg border border-border bg-background px-3 py-1 font-mono text-[11px] text-muted-foreground">
+                <span className="ml-2 rounded-lg border border-border bg-background px-3 py-1 font-mono text-xs text-muted-foreground">
                   Consulting Rev Engine™ / preview
                 </span>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   aria-label={playing ? "Pause animations" : "Play animations"}
@@ -886,7 +769,7 @@ function Hero() {
                     setUserPicked(false);
                     setPlaying((value) => !value);
                   }}
-                  className="grid size-7 place-items-center rounded-full border border-border bg-background text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
+                  className="grid size-11 place-items-center rounded-full border border-border bg-background text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
                 >
                   {playing ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
                 </button>
@@ -902,39 +785,39 @@ function Hero() {
               <button
                 type="button"
                 onClick={() => pickTab("scraping")}
-                className={`relative flex items-center justify-center gap-2 border-b-2 py-3.5 transition-all ${
+                className={`relative flex min-w-0 flex-col items-center justify-center gap-1 border-b-2 px-1 py-3.5 sm:flex-row sm:gap-2 transition-all ${
                   activeTab === "scraping"
                     ? "border-primary bg-primary-soft/30 text-primary font-bold"
                     : "border-transparent text-muted-foreground hover:text-foreground"
                 }`}
               >
-                <Bot className="size-4 text-primary" />
+                <Bot className="size-4 shrink-0 text-primary" />
                 <span className="hidden sm:inline">01</span> LinkedIn Outreach
                 {tabProgress("scraping")}
               </button>
               <button
                 type="button"
                 onClick={() => pickTab("replies")}
-                className={`relative flex items-center justify-center gap-2 border-b-2 py-3.5 transition-all ${
+                className={`relative flex min-w-0 flex-col items-center justify-center gap-1 border-b-2 px-1 py-3.5 sm:flex-row sm:gap-2 transition-all ${
                   activeTab === "replies"
                     ? "border-primary bg-primary-soft/30 text-primary font-bold"
                     : "border-transparent text-muted-foreground hover:text-foreground"
                 }`}
               >
-                <MessageSquareText className="size-4 text-primary" />
+                <MessageSquareText className="size-4 shrink-0 text-primary" />
                 <span className="hidden sm:inline">02</span> AI Reply Agent
                 {tabProgress("replies")}
               </button>
               <button
                 type="button"
                 onClick={() => pickTab("infra")}
-                className={`relative flex items-center justify-center gap-2 border-b-2 py-3.5 transition-all ${
+                className={`relative flex min-w-0 flex-col items-center justify-center gap-1 border-b-2 px-1 py-3.5 sm:flex-row sm:gap-2 transition-all ${
                   activeTab === "infra"
                     ? "border-primary bg-primary-soft/30 text-primary font-bold"
                     : "border-transparent text-muted-foreground hover:text-foreground"
                 }`}
               >
-                <ShieldCheck className="size-4 text-primary" />
+                <ShieldCheck className="size-4 shrink-0 text-primary" />
                 <span className="hidden sm:inline">03</span> Complimentary GHL CRM
                 {tabProgress("infra")}
               </button>
@@ -942,14 +825,14 @@ function Hero() {
 
             {/* Tab 1: AI Scraping & Lead Enrichment */}
             {activeTab === "scraping" && (
-              <div key={contentKey} className="p-6 sm:p-8 animate-in fade-in duration-300">
-                <div className="grid gap-6 lg:grid-cols-3">
-                  <div className="lg:col-span-2 space-y-3">
-                    <div className="flex items-center justify-between">
+              <div key={contentKey} className="min-w-0 p-4 sm:p-8 animate-in fade-in duration-300">
+                <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)]">
+                  <div className="min-w-0 lg:col-span-2 space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground font-display">
                         US Consulting Buyer Outreach
                       </span>
-                      <span className="rounded-md border border-primary/30 bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary font-display">
+                      <span className="rounded-md border border-primary/30 bg-primary/10 px-2 py-0.5 text-xs font-bold text-primary font-display">
                         ICP Matched
                       </span>
                     </div>
@@ -987,20 +870,20 @@ function Hero() {
                           className="hero-row-in flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-border bg-soft p-3.5 transition-all hover:border-primary/40 hover:bg-card"
                         >
                           <div className="min-w-0">
-                            <div className="flex items-center gap-2">
+                            <div className="flex flex-wrap items-center gap-2">
                               <strong className="text-sm font-bold text-foreground font-display">
                                 {lead.name}
                               </strong>
                               <span className="text-xs text-muted-foreground">· {lead.title}</span>
                             </div>
-                            <p className="text-xs text-muted-foreground truncate">
+                            <p className="text-xs text-muted-foreground break-words">
                               {lead.company} · {lead.email}
                             </p>
-                            <span className="mt-1 inline-block text-[10px] text-primary font-medium font-mono">
+                            <span className="mt-1 inline-block text-xs text-primary font-medium font-mono">
                               {lead.tech}
                             </span>
                           </div>
-                          <span className="shrink-0 rounded-full border border-success/30 bg-success/10 px-2.5 py-0.5 text-[11px] font-bold text-success">
+                          <span className="shrink-0 rounded-full border border-success/30 bg-success/10 px-2.5 py-0.5 text-xs font-bold text-success">
                             ✓ {lead.badge}
                           </span>
                         </div>
@@ -1008,7 +891,7 @@ function Hero() {
                     </div>
                   </div>
 
-                  <div className="rounded-2xl border border-border bg-soft p-5 flex flex-col justify-between">
+                  <div className="min-w-0 rounded-2xl border border-border bg-soft p-5 flex flex-col justify-between">
                     <div>
                       <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground font-display">
                         Outreach Engine
@@ -1021,22 +904,22 @@ function Hero() {
                       </p>
 
                       <div className="mt-4 space-y-2 border-t border-border pt-3 text-xs">
-                        <div className="flex justify-between">
+                        <div className="flex flex-wrap justify-between gap-x-2 gap-y-1">
                           <span className="text-muted-foreground">Buyer Targeting:</span>
                           <strong className="text-foreground">US Consulting ICP</strong>
                         </div>
-                        <div className="flex justify-between">
+                        <div className="flex flex-wrap justify-between gap-x-2 gap-y-1">
                           <span className="text-muted-foreground">Founder Content:</span>
                           <strong className="text-foreground">Included</strong>
                         </div>
-                        <div className="flex justify-between">
+                        <div className="flex flex-wrap justify-between gap-x-2 gap-y-1">
                           <span className="text-muted-foreground">GHL CRM:</span>
                           <strong className="text-success">Complimentary</strong>
                         </div>
                       </div>
                     </div>
                     <div className="mt-4 rounded-xl border border-primary/30 bg-primary/10 p-3 text-center">
-                      <span className="text-[11px] font-bold text-primary">
+                      <span className="text-xs font-bold text-primary">
                         LinkedIn Outreach + AI Replies + GHL CRM
                       </span>
                     </div>
@@ -1047,10 +930,10 @@ function Hero() {
 
             {/* Tab 2: AI Reply Agent */}
             {activeTab === "replies" && (
-              <div key={contentKey} className="p-6 sm:p-8 animate-in fade-in duration-300">
-                <div className="grid gap-6 lg:grid-cols-3">
-                  <div className="lg:col-span-2 space-y-3">
-                    <div className="flex items-center justify-between">
+              <div key={contentKey} className="min-w-0 p-4 sm:p-8 animate-in fade-in duration-300">
+                <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)]">
+                  <div className="min-w-0 lg:col-span-2 space-y-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground font-display">
                         Example Buyer Replies &amp; AI Classification
                       </span>
@@ -1062,11 +945,11 @@ function Hero() {
                         style={rowDelay(0)}
                         className="hero-row-in rounded-xl border border-border bg-soft p-4"
                       >
-                        <div className="flex items-center justify-between">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
                           <span className="text-xs font-bold text-foreground">
                             Sample Buyer · Managing Partner
                           </span>
-                          <span className="rounded bg-success/20 px-2 py-0.5 text-[10px] font-bold text-success font-display">
+                          <span className="shrink-0 whitespace-nowrap rounded bg-success/20 px-2 py-0.5 text-xs font-bold text-success font-display">
                             BOOKED DEMO
                           </span>
                         </div>
@@ -1075,7 +958,7 @@ function Hero() {
                           how your consulting team can help.&rdquo;
                         </p>
                         <div className="mt-2.5 rounded-lg border border-primary/20 bg-primary/5 p-2.5 text-xs leading-relaxed text-foreground">
-                          <span className="mb-1 flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-primary">
+                          <span className="mb-1 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary">
                             <Bot className="size-3.5" /> AI Reply Agent · Sample Reply
                           </span>
                           <TypedText
@@ -1083,7 +966,7 @@ function Hero() {
                             text="Thanks for reaching out. Happy to walk you through it — here is a link to pick a time that suits you this week."
                           />
                         </div>
-                        <div className="mt-2.5 flex items-center gap-2 text-[11px] font-semibold text-primary">
+                        <div className="mt-2.5 flex items-center gap-2 text-xs font-semibold text-primary">
                           <Check className="size-3.5" /> AI reply workflow routes qualified interest
                           to your calendar and GHL CRM.
                         </div>
@@ -1093,11 +976,11 @@ function Hero() {
                         style={rowDelay(1)}
                         className="hero-row-in rounded-xl border border-border bg-soft p-4"
                       >
-                        <div className="flex items-center justify-between">
+                        <div className="flex flex-wrap items-center justify-between gap-2">
                           <span className="text-xs font-bold text-foreground">
                             Sample Buyer · Consulting Founder
                           </span>
-                          <span className="rounded bg-primary/20 px-2 py-0.5 text-[10px] font-bold text-primary font-display">
+                          <span className="shrink-0 whitespace-nowrap rounded bg-primary/20 px-2 py-0.5 text-xs font-bold text-primary font-display">
                             INTERESTED
                           </span>
                         </div>
@@ -1105,7 +988,7 @@ function Hero() {
                           &ldquo;Can you share more about your consulting approach and next
                           steps?&rdquo;
                         </p>
-                        <div className="mt-2.5 flex items-center gap-2 text-[11px] font-semibold text-primary">
+                        <div className="mt-2.5 flex items-center gap-2 text-xs font-semibold text-primary">
                           <Bot className="size-3.5" /> AI reply workflow supports relevant responses
                           and follow-ups.
                         </div>
@@ -1113,7 +996,7 @@ function Hero() {
                     </div>
                   </div>
 
-                  <div className="rounded-2xl border border-border bg-soft p-5 flex flex-col justify-between">
+                  <div className="min-w-0 rounded-2xl border border-border bg-soft p-5 flex flex-col justify-between">
                     <div>
                       <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground font-display">
                         Reply Workflow
@@ -1126,22 +1009,22 @@ function Hero() {
                       </p>
 
                       <div className="mt-4 space-y-2 border-t border-border pt-3 text-xs">
-                        <div className="flex justify-between">
+                        <div className="flex flex-wrap justify-between gap-x-2 gap-y-1">
                           <span className="text-muted-foreground">Intent Classification:</span>
                           <strong className="text-foreground">AI Assisted</strong>
                         </div>
-                        <div className="flex justify-between">
+                        <div className="flex flex-wrap justify-between gap-x-2 gap-y-1">
                           <span className="text-muted-foreground">Follow-Up:</span>
                           <strong className="text-success">Connected</strong>
                         </div>
-                        <div className="flex justify-between">
+                        <div className="flex flex-wrap justify-between gap-x-2 gap-y-1">
                           <span className="text-muted-foreground">Appointment Workflow:</span>
                           <strong className="text-foreground">GHL CRM</strong>
                         </div>
                       </div>
                     </div>
                     <div className="mt-4 rounded-xl border border-success/30 bg-success/10 p-3 text-center">
-                      <span className="text-[11px] font-bold text-success">
+                      <span className="text-xs font-bold text-success">
                         Buyer Interest → Qualified Next Step
                       </span>
                     </div>
@@ -1152,14 +1035,14 @@ function Hero() {
 
             {/* Tab 3: Complimentary GHL CRM */}
             {activeTab === "infra" && (
-              <div key={contentKey} className="p-6 sm:p-8 animate-in fade-in duration-300">
-                <div className="grid gap-6 lg:grid-cols-3">
+              <div key={contentKey} className="min-w-0 p-4 sm:p-8 animate-in fade-in duration-300">
+                <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)]">
                   <div className="lg:col-span-2 space-y-4">
                     <div className="flex items-center justify-between gap-3">
                       <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground font-display">
                         Complimentary GHL CRM · Example Pipeline
                       </span>
-                      <span className="shrink-0 rounded-md border border-success/30 bg-success/10 px-2 py-0.5 text-[10px] font-bold text-success font-display">
+                      <span className="shrink-0 rounded-md border border-success/30 bg-success/10 px-2 py-0.5 text-xs font-bold text-success font-display">
                         Included Free
                       </span>
                     </div>
@@ -1183,13 +1066,13 @@ function Hero() {
                           className="hero-row-in hero-preview-row min-w-0 rounded-xl border border-border bg-soft p-3 text-xs"
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="truncate font-mono text-[11px] font-semibold text-foreground">
+                            <span className="min-w-0 font-mono text-xs font-semibold text-foreground">
                               {card.stage}
                             </span>
                             <span className="size-1.5 shrink-0 rounded-full bg-success animate-pulse" />
                           </div>
-                          <div className="mt-2 flex justify-between gap-2 text-[10px] text-muted-foreground">
-                            <span className="truncate">{card.source}</span>
+                          <div className="mt-2 flex flex-wrap justify-between gap-2 text-xs text-muted-foreground">
+                            <span>{card.source}</span>
                             <span className="shrink-0 font-bold text-success">{card.status}</span>
                           </div>
                         </div>
@@ -1205,7 +1088,7 @@ function Hero() {
                     </div>
                   </div>
 
-                  <div className="rounded-2xl border border-border bg-soft p-5 flex flex-col justify-between">
+                  <div className="min-w-0 rounded-2xl border border-border bg-soft p-5 flex flex-col justify-between">
                     <div>
                       <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground font-display">
                         Quarterly Commitment
@@ -1218,22 +1101,22 @@ function Hero() {
                       </p>
 
                       <div className="mt-4 space-y-2 border-t border-border pt-3 text-xs">
-                        <div className="flex justify-between">
+                        <div className="flex flex-wrap justify-between gap-x-2 gap-y-1">
                           <span className="text-muted-foreground">Pipeline Tracking:</span>
                           <strong className="text-foreground">Connected</strong>
                         </div>
-                        <div className="flex justify-between">
+                        <div className="flex flex-wrap justify-between gap-x-2 gap-y-1">
                           <span className="text-muted-foreground">Dashboard:</span>
                           <strong className="text-success">Real-Time</strong>
                         </div>
-                        <div className="flex justify-between">
+                        <div className="flex flex-wrap justify-between gap-x-2 gap-y-1">
                           <span className="text-muted-foreground">Optional Channels:</span>
                           <strong className="text-foreground">Email &amp; Ads</strong>
                         </div>
                       </div>
                     </div>
                     <div className="mt-4 rounded-xl border border-primary/30 bg-primary/10 p-3 text-center">
-                      <span className="text-[11px] font-bold text-primary">
+                      <span className="text-xs font-bold text-primary">
                         One CRM. No Disconnected Leads.
                       </span>
                     </div>
@@ -1242,7 +1125,7 @@ function Hero() {
               </div>
             )}
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );
@@ -1479,9 +1362,14 @@ function InvestmentSection() {
                         </strong>{" "}
                         with managed accounts
                       </p>
+                      <div className="mt-4 rounded-xl border border-ink-border bg-ink/20 p-3 text-sm">
+                        <p className="font-semibold text-brand-light">Monthly total</p>
+                        <p className="mt-1"><strong>$709/month</strong> · client accounts</p>
+                        <p className="mt-1"><strong>$1,318/month</strong> · managed accounts</p>
+                        <p className="mt-2 text-xs text-ink-muted">Plus $1,199 one-time setup.</p>
+                      </div>
                       <p className="mt-3 text-xs text-ink-muted">
-                        Account costs are separate from the $319/month ops fee. Choose one option,
-                        not both.
+                        Choose one account option, not both. Monthly totals include the $319 ops fee.
                       </p>
                     </div>
                   )}
@@ -1503,23 +1391,6 @@ function InvestmentSection() {
             </article>
           </Reveal>
         ))}
-        <div className="mt-14">
-          <Reveal>
-            <div className="text-center">
-              <h3 className="font-display text-2xl font-bold">Everything Has A Clear Role.</h3>
-            </div>
-          </Reveal>
-          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {outcomes.map((outcome, idx) => (
-              <Reveal key={outcome} delay={40 * (idx + 1)}>
-                <div className="flex items-center gap-3 rounded-xl border border-border bg-soft p-4">
-                  <CircleCheck className="size-4 shrink-0 text-success" />
-                  <span className="font-display text-xs font-bold">{outcome}</span>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );
@@ -1531,7 +1402,7 @@ function SmallCta({ children = "Book a Strategy Call" }: { children?: ReactNode 
       asChild
       className="h-10 rounded-full px-5 text-sm font-semibold shadow-soft transition-transform duration-200 hover:-translate-y-0.5"
     >
-      <a href="#strategy-call">{children}</a>
+      <a href={BOOKING_URL} target="_blank" rel="noreferrer">{children}</a>
     </Button>
   );
 }
@@ -1566,19 +1437,6 @@ function SplitHead({ title, text, cta }: { title: string; text: string; cta?: st
         </div>
       </div>
     </Reveal>
-  );
-}
-
-function CheckList({ items }: { items: string[] }) {
-  return (
-    <ul className="space-y-3 text-sm text-muted-foreground">
-      {items.map((item) => (
-        <li key={item} className="flex gap-2.5">
-          <Check className="mt-0.5 size-4 shrink-0 text-primary" />
-          <span>{item}</span>
-        </li>
-      ))}
-    </ul>
   );
 }
 
@@ -1654,7 +1512,7 @@ function VariableCostsSection() {
   const tiles = [
     { label: "Dedicated Inboxes", value: String(currentTier.inboxes), note: "Warmed & Rotated" },
     { label: "Verified Prospects", value: currentTier.leads, note: "Illustrative Lead Capacity" },
-    { label: "Est. Infrastructure", value: currentTier.estInfra, note: "Illustrative / month" },
+    { label: "Scale Cost Example", value: currentTier.estInfra, note: "Not a quote · / month" },
     { label: "Management", value: "100%", note: "Fully Done For You" },
   ];
 
@@ -1687,17 +1545,19 @@ function VariableCostsSection() {
                 step="1"
                 value={tierIndex}
                 onChange={(e) => setTierIndex(Number(e.target.value))}
-                className="range-input mt-4"
+                style={{ touchAction: "pan-y" }}
+                className="range-input mt-4 min-h-11"
                 aria-label="Monthly outreach scale slider"
               />
 
-              <div className="mt-3 flex justify-between font-display text-xs font-medium text-muted-foreground">
+              <div className="mt-3 grid grid-cols-5 gap-1 font-display text-xs font-medium text-muted-foreground">
                 {volumeTiers.map((t, idx) => (
                   <button
                     key={t.label}
                     type="button"
                     onClick={() => setTierIndex(idx)}
-                    className={`cursor-pointer transition-colors ${idx === tierIndex ? "font-bold text-primary" : "hover:text-foreground"}`}
+                    aria-pressed={idx === tierIndex}
+                    className={`min-h-11 cursor-pointer rounded-lg transition-colors ${idx === tierIndex ? "font-bold text-primary" : "hover:text-foreground"}`}
                   >
                     {t.label}
                   </button>
@@ -1718,13 +1578,12 @@ function VariableCostsSection() {
                 <strong className="text-foreground">
                   $650 activation + $347/month retainer + $750/month infrastructure.
                 </strong>{" "}
-                The scale slider illustrates changing requirements, not an additional charge. Your
-                actual scope is confirmed before launch.
+                The $750/month is the offer’s starting quote, not a price for the selected slider volume. Included sending volume is agreed before launch. If your scope needs a revised infrastructure quote, it replaces $750 — it is never added on top.
               </div>
             </div>
 
             <div className="border-t border-border bg-soft p-6 sm:p-8 lg:border-l lg:border-t-0">
-              <h3 className="font-display text-base font-bold">Illustrative Monthly Scope</h3>
+              <h3 className="font-display text-base font-bold">Scale Examples — Not Your Quote</h3>
               <div className="mt-5 grid grid-cols-2 gap-3">
                 {tiles.map((tile) => (
                   <div key={tile.label} className="rounded-xl border border-border bg-card p-4">
@@ -1732,12 +1591,12 @@ function VariableCostsSection() {
                     <strong className="mt-1 block font-display text-xl font-bold tabular-nums text-foreground sm:text-2xl">
                       {tile.value}
                     </strong>
-                    <span className="text-[11px] text-muted-foreground">{tile.note}</span>
+                    <span className="text-xs text-muted-foreground">{tile.note}</span>
                   </div>
                 ))}
               </div>
               <div className="mt-6 flex items-center justify-between border-t border-border pt-5">
-                <span className="text-sm text-muted-foreground">Quoted infrastructure</span>
+                <span className="text-sm text-muted-foreground">Email offer infrastructure</span>
                 <strong className="font-display text-2xl font-bold text-foreground">
                   $750<span className="text-sm font-semibold text-muted-foreground"> / month</span>
                 </strong>
@@ -1746,38 +1605,16 @@ function VariableCostsSection() {
                 asChild
                 className="mt-6 h-11 w-full rounded-full text-sm font-semibold shadow-soft"
               >
-                <a href="#strategy-call">Discuss Email GTM</a>
+                <a href={BOOKING_URL} target="_blank" rel="noreferrer">Discuss Email GTM</a>
               </Button>
             </div>
           </div>
         </Reveal>
 
-        <div className="mt-14">
-          <Reveal>
-            <h3 className="text-center font-display text-xl font-bold">
-              What Shapes Your Email Infrastructure Cost?
-            </h3>
-            <p className="mx-auto mt-2 max-w-xl text-center text-xs leading-relaxed text-muted-foreground">
-              Domains, inboxes, data and usage depend on your email scope. Infrastructure is
-              client-funded; we agree the costs before launch.
-            </p>
-          </Reveal>
-          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {variableFactors.map((factor, idx) => (
-              <Reveal key={factor.name} delay={40 * (idx + 1)}>
-                <div className="h-full rounded-xl border border-border bg-soft p-5">
-                  <div className="flex items-center gap-2">
-                    <CircleCheck className="size-4 shrink-0 text-primary" />
-                    <strong className="font-display text-sm font-bold">{factor.name}</strong>
-                  </div>
-                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                    {factor.desc}
-                  </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
+        <p className="mx-auto mt-6 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground">
+          Domains, inboxes, lead data and usage shape your infrastructure costs. We agree your
+          sending scope and costs before launch.
+        </p>
       </div>
     </section>
   );
@@ -1872,7 +1709,7 @@ function OldWaySection() {
                 className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 border-t border-border px-5 py-4 text-sm text-foreground sm:px-8"
               >
                 <span className="min-w-0">{row}</span>
-                <span className="shrink-0 rounded-full border border-primary/20 bg-primary-soft px-3 py-1 text-[11px] font-semibold text-primary">
+                <span className="shrink-0 rounded-full border border-primary/20 bg-primary-soft px-3 py-1 text-xs font-semibold text-primary">
                   Included
                 </span>
               </div>
@@ -1953,7 +1790,7 @@ function TechStackSection() {
     <section className="section-space bg-background">
       <div className="page-container max-w-[1040px]">
         <SplitHead
-          title="Three Offers. One Connected Stack."
+          title="Your Channels. Connected To One CRM."
           text="Core LinkedIn outreach, optional email and optional retargeting — all connected to your complimentary GHL CRM."
           cta="Book a Strategy Call"
         />
@@ -1975,9 +1812,7 @@ function TechStackSection() {
                   <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
                     {group.description}
                   </p>
-                  <div className="mt-5">
-                    <CheckList items={group.points} />
-                  </div>
+
                 </div>
                 <div className="rounded-2xl border border-border bg-soft p-4 sm:p-6">
                   <div className="space-y-3">
@@ -1990,9 +1825,9 @@ function TechStackSection() {
                           <strong className="block font-display text-sm font-bold">
                             {tool.name}
                           </strong>
-                          <span className="text-[11px] text-muted-foreground">{tool.role}</span>
+                          <span className="text-xs text-muted-foreground">{tool.role}</span>
                         </div>
-                        <span className="shrink-0 rounded-full border border-primary/20 bg-primary-soft px-2.5 py-0.5 font-display text-[10px] font-semibold text-primary">
+                        <span className="shrink-0 rounded-full border border-primary/20 bg-primary-soft px-2.5 py-0.5 font-display text-xs font-semibold text-primary">
                           {tool.badge}
                         </span>
                       </div>
@@ -2000,43 +1835,6 @@ function TechStackSection() {
                   </div>
                 </div>
               </div>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function IncludedSection() {
-  return (
-    <section id="included" className="section-space bg-background">
-      <div className="page-container grid max-w-[1040px] gap-10 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] lg:gap-16">
-        <Reveal>
-          <div className="lg:sticky lg:top-36">
-            <h2 className="section-title">Your Core Engine. Two Optional Top-Ups.</h2>
-            <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-              Start with Consulting Rev Engine™. Add email reach or paid retargeting when you need
-              it — without rebuilding your pipeline.
-            </p>
-            <div className="mt-6">
-              <SmallCta />
-            </div>
-          </div>
-        </Reveal>
-        <div className="grid gap-4 sm:grid-cols-2">
-          {inclusions.map((item, idx) => (
-            <Reveal key={item.title} delay={40 * (idx + 1)}>
-              <article className="h-full rounded-2xl border border-border bg-soft p-5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40">
-                <div className="flex items-center justify-between gap-3">
-                  <item.icon className="size-5 text-primary" />
-                  <span className="rounded-full border border-primary/20 bg-primary-soft px-2.5 py-0.5 font-display text-[10px] font-semibold text-primary">
-                    {item.badge}
-                  </span>
-                </div>
-                <h3 className="mt-4 font-display text-base font-bold">{item.title}</h3>
-                <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{item.text}</p>
-              </article>
             </Reveal>
           ))}
         </div>
@@ -2084,7 +1882,7 @@ function RoadmapSection() {
 
                 <div className="flex items-center justify-between rounded-xl border border-border bg-card px-4 py-3 lg:w-1/4">
                   <div>
-                    <span className="block text-[10px] uppercase tracking-wider text-muted-foreground font-display">
+                    <span className="block text-xs uppercase tracking-wider text-muted-foreground font-display">
                       Phase Deliverable
                     </span>
                     <strong className="text-xs font-bold text-primary font-display">
@@ -2188,7 +1986,7 @@ function EnginePillarsSection() {
               asChild
               className="mt-7 h-11 w-full rounded-full text-sm font-semibold shadow-soft"
             >
-              <a href="#strategy-call">Book a Strategy Call</a>
+              <a href={BOOKING_URL} target="_blank" rel="noreferrer">Book a Strategy Call</a>
             </Button>
           </article>
         </Reveal>
@@ -2243,11 +2041,11 @@ function FinalCta() {
               </p>
               <h2 className="section-title mt-4">Let’s Build Your Consulting Pipeline.</h2>
               <p className="mt-5 max-w-md text-sm leading-relaxed text-muted-foreground">
-                Map your US consulting ICP and core engine with Shivanshu Kumar. Add email or
+                Map your US consulting ICP with Shivanshu Kumar, PM Consultant at Brnd Guru (UK). Add email or
                 retargeting only when it makes sense.
               </p>
               <div className="mt-7 flex flex-col items-start gap-3">
-                <CtaButton href="https://www.brndgurumedia.com/widget/bookings/brndguru">
+                <CtaButton href={BOOKING_URL}>
                   Book Your Strategy Call
                 </CtaButton>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
@@ -2275,9 +2073,9 @@ function FinalCta() {
                   >
                     <div>
                       <strong className="block font-display text-sm font-bold">{tool.name}</strong>
-                      <span className="text-[11px] text-muted-foreground">{tool.role}</span>
+                      <span className="text-xs text-muted-foreground">{tool.role}</span>
                     </div>
-                    <span className="rounded-full bg-primary-soft px-2.5 py-0.5 text-[10px] font-semibold text-primary">
+                    <span className="rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-semibold text-primary">
                       {tool.badge}
                     </span>
                   </div>
@@ -2296,8 +2094,7 @@ function Footer() {
     {
       title: "Navigation",
       links: [
-        ["Ecosystem", "#ecosystem"],
-        ["What’s Included", "#included"],
+        ["How It Works", "#ecosystem"],
         ["90-Day Plan", "#roadmap"],
         ["FAQ", "#faq"],
       ],
@@ -2305,8 +2102,8 @@ function Footer() {
     {
       title: "Offers",
       links: [
-        ["Investment", "#investment"],
-        ["Infrastructure", "#variable-costs"],
+        ["Pricing", "#investment"],
+        ["Email Scale", "#variable-costs"],
         ["Commitment", "#commitment"],
       ],
     },
@@ -2318,7 +2115,7 @@ function Footer() {
           <div>
             <Logo />
             <p className="mt-4 text-sm text-muted-foreground">
-              Consulting Rev Engine™ • BRND GURU (UK)
+              Brnd Guru (UK) · Serving US B2B consulting firms
             </p>
           </div>
           {columns.map((column) => (
@@ -2327,7 +2124,7 @@ function Footer() {
               <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
                 {column.links.map(([label, href]) => (
                   <li key={label}>
-                    <a href={href} className="hover:text-primary">
+                    <a href={href} className="inline-flex min-h-11 items-center hover:text-primary">
                       {label}
                     </a>
                   </li>
@@ -2339,13 +2136,13 @@ function Footer() {
             <h3 className="font-display text-base font-bold">Resources</h3>
             <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
               <li>
-                <Link to="/deck" className="hover:text-primary">
+                <Link to="/deck" className="inline-flex min-h-11 items-center hover:text-primary">
                   Sales Deck
                 </Link>
               </li>
               <li>
                 <a
-                  href="https://www.brndgurumedia.com/widget/bookings/brndguru"
+                  href={BOOKING_URL}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 font-semibold text-primary"
@@ -2357,7 +2154,7 @@ function Footer() {
           </nav>
         </div>
         <p className="mt-10 border-t border-border pt-6 text-xs text-muted-foreground">
-          © BRND GURU. All product trademarks, names, logos, and brands are property of their
+          © 2026 Brnd Guru. All product trademarks, names, logos, and brands are property of their
           respective owners.
         </p>
       </div>
@@ -2366,8 +2163,9 @@ function Footer() {
 }
 
 function HomePage() {
+  const hydrated = useHydrated();
   return (
-    <main className="min-h-screen overflow-x-hidden">
+    <main data-testid={hydrated ? "landing-page-ready" : undefined} className="landing-page min-h-screen overflow-x-clip">
       <ScrollProgress />
       <Header />
       <Hero />
@@ -2377,7 +2175,6 @@ function HomePage() {
       <EcosystemSection />
       <OldWaySection />
       <TechStackSection />
-      <IncludedSection />
       <RoadmapSection />
       <BuiltForSection />
       <EnginePillarsSection />
