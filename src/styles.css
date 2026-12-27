@@ -548,8 +548,8 @@
     var(--background);
 }
 .hero-reference-heading {
-  font-size: clamp(2.45rem, 6.8vw, 5.65rem);
-  line-height: 1.08;
+  font-size: clamp(2.2rem, 5.6vw, 4.75rem);
+  line-height: 1.04;
   letter-spacing: -0.025em;
   text-wrap: balance;
 }
@@ -562,8 +562,8 @@
 }
 @media (max-width: 639px) {
   .hero-reference-heading {
-    font-size: clamp(2.25rem, 9.6vw, 3.5rem);
-    line-height: 1.1;
+    font-size: clamp(2.05rem, 8.8vw, 3.1rem);
+    line-height: 1.08;
     letter-spacing: -0.02em;
   }
 }

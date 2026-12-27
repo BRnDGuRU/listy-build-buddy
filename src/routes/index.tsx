@@ -721,15 +721,15 @@ function Hero() {
     <section
       id="top"
       aria-labelledby="hero-heading"
-      className="hero-consulting relative overflow-hidden px-5 pb-16 pt-10 text-foreground sm:px-8 md:pb-20 md:pt-12"
+      className="hero-consulting relative overflow-hidden px-5 pb-10 pt-5 text-foreground sm:px-8 md:pb-14 md:pt-7"
     >
-      <div className="relative z-10 mx-auto flex max-w-[1240px] flex-col items-center gap-10 sm:gap-12">
+      <div className="relative z-10 mx-auto flex max-w-[1240px] flex-col items-center gap-5 sm:gap-6">
         {/* Top Header Group (ListKit Style) */}
-        <div className="flex w-full flex-col items-center gap-7 md:gap-9">
-          <div className="flex w-full flex-col items-center gap-7">
+        <div className="flex w-full flex-col items-center gap-4 md:gap-5">
+          <div className="flex w-full flex-col items-center gap-3.5 md:gap-4">
             {/* Clean Pill Eyebrow */}
             <Reveal>
-              <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-5 py-2 text-center text-[13px] font-medium tracking-[-0.15px] text-primary sm:px-6 sm:py-2.5 sm:text-base">
+              <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-center text-[13px] font-medium tracking-[-0.15px] text-primary sm:px-5 sm:text-sm">
                 The Rev Engine for US B2B Consulting Firms
               </span>
             </Reveal>
@@ -775,7 +775,7 @@ function Hero() {
 
           {/* Clean Subtitle Paragraph (ListKit Style with Underline & Highlight Box) */}
           <Reveal delay={200}>
-            <p className="max-w-[980px] text-center text-lg font-normal leading-[1.55] tracking-[-0.02em] text-muted-foreground sm:text-xl md:text-[24px]">
+            <p className="max-w-[960px] text-center text-base font-normal leading-[1.5] tracking-[-0.02em] text-muted-foreground sm:text-lg md:text-[21px]">
               With BrndGuru, deploy LinkedIn outreach, AI replies, founder content and a complimentary GHL CRM — all built for US consulting firms.{" "}
               <span className="underline decoration-primary decoration-[3px] underline-offset-4 font-semibold text-foreground">
                 One partner builds, manages and scales your pipeline.
@@ -788,34 +788,34 @@ function Hero() {
 
           {/* Dual Pill CTA Buttons & Fast Direct Apply (ListKit Style) */}
           <Reveal delay={250}>
-            <div className="flex flex-col items-center gap-4">
+            <div className="flex flex-col items-center gap-2.5">
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <a
                   href="#strategy-call"
-                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-primary bg-primary px-8 py-4 text-base font-semibold leading-none tracking-[-0.03em] text-primary-foreground hero-glow-strong transition-all duration-150 hover:bg-primary/90 hover:scale-[1.02] sm:text-lg"
+                  className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-primary bg-primary px-7 py-3.5 text-sm font-semibold leading-none tracking-[-0.03em] text-primary-foreground hero-glow-strong transition-all duration-150 hover:bg-primary/90 hover:scale-[1.02] sm:text-base"
                 >
                   Book a Strategy Call <ArrowRight className="size-4" />
                 </a>
                 <a
                   href="#roadmap"
-                  className="inline-flex cursor-pointer items-center justify-center rounded-full border border-border bg-card px-8 py-4 text-base font-semibold leading-none tracking-[-0.03em] text-foreground shadow-sm transition-colors duration-150 hover:border-primary/40 hover:bg-muted sm:text-lg"
+                  className="inline-flex cursor-pointer items-center justify-center rounded-full border border-border bg-card px-7 py-3.5 text-sm font-semibold leading-none tracking-[-0.03em] text-foreground shadow-sm transition-colors duration-150 hover:border-primary/40 hover:bg-muted sm:text-base"
                 >
                   Explore 90-Day Blueprint
                 </a>
               </div>
 
-              <p className="text-center text-[14px] font-medium tracking-[-0.02em] text-muted-foreground sm:text-[15px]">
+              <p className="text-center text-[13px] font-medium tracking-[-0.02em] text-muted-foreground sm:text-[14px]">
                 Your engine goes live in 7–14 days. You focus on consulting and closing.
               </p>
 
               <a
                 href="#investment"
-                className="mt-1 inline-flex cursor-pointer flex-col items-center gap-1 rounded-full border border-primary/30 bg-card px-7 py-3 text-center hero-glow-soft transition-all duration-150 hover:bg-primary-soft/30 hover:border-primary/60"
+                className="mt-0.5 inline-flex cursor-pointer flex-col items-center gap-0.5 rounded-full border border-primary/30 bg-card px-6 py-2.5 text-center hero-glow-soft transition-all duration-150 hover:bg-primary-soft/30 hover:border-primary/60"
               >
-                <span className="inline-flex items-center gap-2 text-[16px] font-bold tracking-[-0.03em] text-primary sm:text-[17px]">
+                <span className="inline-flex items-center gap-2 text-[15px] font-bold tracking-[-0.03em] text-primary sm:text-[16px]">
                   Or Apply Directly For Your Consulting Engine <ArrowRight className="size-4" />
                 </span>
-                <span className="text-[12px] font-medium tracking-[-0.02em] text-muted-foreground sm:text-[13px]">
+                <span className="text-[12px] font-medium tracking-[-0.02em] text-muted-foreground">
                   skip the discovery call, start your 7–14 day launch sprint
                 </span>
               </a>
