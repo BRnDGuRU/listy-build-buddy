@@ -10,6 +10,7 @@ import {
   CalendarCheck,
   Check,
   ChevronDown,
+  CircleCheck,
   Database,
   Layers,
   Mail,
@@ -127,6 +128,96 @@ function Reveal({
     </div>
   );
 }
+
+const inclusions = [
+  {
+    icon: Users,
+    title: "10+ LinkedIn Accounts",
+    badge: "Core",
+    text: "A coordinated outreach engine built around your ideal US consulting buyers.",
+  },
+  {
+    icon: Target,
+    title: "ICP Prospecting",
+    badge: "Core",
+    text: "Reach founders, managing partners and directors who fit your consulting offer.",
+  },
+  {
+    icon: MessageSquareText,
+    title: "AI Reply Agent",
+    badge: "Core",
+    text: "Classify intent, support follow-ups and route qualified conversations to your calendar.",
+  },
+  {
+    icon: Sparkles,
+    title: "Founder Content",
+    badge: "Core",
+    text: "Position your expertise with content that supports meaningful sales conversations.",
+  },
+  {
+    icon: Activity,
+    title: "Real-Time Dashboard",
+    badge: "Core",
+    text: "Track outreach, replies and appointments in one clear view.",
+  },
+  {
+    icon: Layers,
+    title: "Complimentary GHL CRM",
+    badge: "Complimentary",
+    text: "Keep contacts, follow-ups and opportunities in one connected pipeline.",
+  },
+  {
+    icon: Mail,
+    title: "Cold Email GTM",
+    badge: "Optional",
+    text: "Add email reach, AI scraping and reply agents, plus complimentary lead assets.",
+  },
+  {
+    icon: Target,
+    title: "Paid Ads Retargeting",
+    badge: "Optional",
+    text: "Re-engage buyers on Google, Meta and LinkedIn. Lead forms flow into GHL CRM.",
+  },
+];
+
+const variableFactors = [
+  {
+    name: "Outreach Volume",
+    desc: "Sending volume agreed around your target goals and campaign scope",
+  },
+  { name: "Number of Prospects", desc: "Total market size and list expansion requirements" },
+  { name: "Target Market", desc: "Enterprise, mid-market, SMB, or niche B2B segments" },
+  { name: "Email Senders & Inboxes", desc: "Number of warmed sender accounts allocated" },
+  { name: "Domains Setup", desc: "Dedicated secondary domains configured with SPF/DKIM/DMARC" },
+  { name: "Email Validation", desc: "Triple-layer zero-bounce scrubbing and verification" },
+  {
+    name: "Enrichment Requirements",
+    desc: "Custom data points (tech stack, hiring triggers, revenue)",
+  },
+  {
+    name: "Automation & Tool Usage",
+    desc: "API usage for CRM sync, webhook triggers, and AI agents",
+  },
+  {
+    name: "Campaign Complexity",
+    desc: "Multi-touch branch logic, personalized video/assets, and routing",
+  },
+];
+
+const outcomes = [
+  "US Consulting ICP",
+  "Clear Offer Positioning",
+  "10+ LinkedIn Accounts",
+  "Personalized Outreach",
+  "Founder Content",
+  "AI Reply Agent",
+  "Calendar Routing",
+  "Complimentary GHL CRM",
+  "Real-Time Dashboard",
+  "Ongoing Optimization",
+  "Optional Cold Email GTM",
+  "Optional Paid Retargeting",
+];
 
 const ecosystemSteps = [
   {
@@ -1391,6 +1482,23 @@ function InvestmentSection() {
             </article>
           </Reveal>
         ))}
+        <div className="mt-14">
+          <Reveal>
+            <div className="text-center">
+              <h3 className="font-display text-2xl font-bold">Everything Has A Clear Role.</h3>
+            </div>
+          </Reveal>
+          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {outcomes.map((outcome, idx) => (
+              <Reveal key={outcome} delay={40 * (idx + 1)}>
+                <div className="flex items-center gap-3 rounded-xl border border-border bg-soft p-4">
+                  <CircleCheck className="size-4 shrink-0 text-success" />
+                  <span className="font-display text-xs font-bold">{outcome}</span>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -1437,6 +1545,19 @@ function SplitHead({ title, text, cta }: { title: string; text: string; cta?: st
         </div>
       </div>
     </Reveal>
+  );
+}
+
+function CheckList({ items }: { items: string[] }) {
+  return (
+    <ul className="space-y-3 text-sm text-muted-foreground">
+      {items.map((item) => (
+        <li key={item} className="flex gap-2.5">
+          <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -1611,10 +1732,32 @@ function VariableCostsSection() {
           </div>
         </Reveal>
 
-        <p className="mx-auto mt-6 max-w-2xl text-center text-sm leading-relaxed text-muted-foreground">
-          Domains, inboxes, lead data and usage shape your infrastructure costs. We agree your
-          sending scope and costs before launch.
-        </p>
+        <div className="mt-14">
+          <Reveal>
+            <h3 className="text-center font-display text-xl font-bold">
+              What Shapes Your Email Infrastructure Cost?
+            </h3>
+            <p className="mx-auto mt-2 max-w-xl text-center text-xs leading-relaxed text-muted-foreground">
+              Domains, inboxes, data and usage depend on your email scope. Infrastructure is
+              client-funded; we agree the costs before launch.
+            </p>
+          </Reveal>
+          <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {variableFactors.map((factor, idx) => (
+              <Reveal key={factor.name} delay={40 * (idx + 1)}>
+                <div className="h-full rounded-xl border border-border bg-soft p-5">
+                  <div className="flex items-center gap-2">
+                    <CircleCheck className="size-4 shrink-0 text-primary" />
+                    <strong className="font-display text-sm font-bold">{factor.name}</strong>
+                  </div>
+                  <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                    {factor.desc}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -1812,7 +1955,9 @@ function TechStackSection() {
                   <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
                     {group.description}
                   </p>
-
+                  <div className="mt-5">
+                    <CheckList items={group.points} />
+                  </div>
                 </div>
                 <div className="rounded-2xl border border-border bg-soft p-4 sm:p-6">
                   <div className="space-y-3">
@@ -1835,6 +1980,43 @@ function TechStackSection() {
                   </div>
                 </div>
               </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function IncludedSection() {
+  return (
+    <section id="included" className="section-space bg-background">
+      <div className="page-container grid max-w-[1040px] gap-10 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] lg:gap-16">
+        <Reveal>
+          <div className="lg:sticky lg:top-36">
+            <h2 className="section-title">Your Core Engine. Two Optional Top-Ups.</h2>
+            <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+              Start with Consulting Rev Engine™. Add email reach or paid retargeting when you need
+              it — without rebuilding your pipeline.
+            </p>
+            <div className="mt-6">
+              <SmallCta />
+            </div>
+          </div>
+        </Reveal>
+        <div className="grid gap-4 sm:grid-cols-2">
+          {inclusions.map((item, idx) => (
+            <Reveal key={item.title} delay={40 * (idx + 1)}>
+              <article className="h-full rounded-2xl border border-border bg-soft p-5 transition-all duration-300 hover:-translate-y-1 hover:border-primary/40">
+                <div className="flex items-center justify-between gap-3">
+                  <item.icon className="size-5 text-primary" />
+                  <span className="rounded-full border border-primary/20 bg-primary-soft px-2.5 py-0.5 font-display text-xs font-semibold text-primary">
+                    {item.badge}
+                  </span>
+                </div>
+                <h3 className="mt-4 font-display text-base font-bold">{item.title}</h3>
+                <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground">{item.text}</p>
+              </article>
             </Reveal>
           ))}
         </div>
@@ -2175,6 +2357,7 @@ function HomePage() {
       <EcosystemSection />
       <OldWaySection />
       <TechStackSection />
+      <IncludedSection />
       <RoadmapSection />
       <BuiltForSection />
       <EnginePillarsSection />
