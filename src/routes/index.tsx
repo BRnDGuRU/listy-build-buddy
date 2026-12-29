@@ -35,7 +35,7 @@ import { Button } from "@/components/ui/button";
 const BOOKING_URL = "https://www.brndgurumedia.com/widget/bookings/brndguru";
 
 import brndGuruLogo from "@/assets/brndguru-logo.png.asset.json";
-import { ClutchLogo, GoogleLogo, TrustpilotLogo } from "@/components/TrustLogos";
+import { TrustShowcase } from "@/components/TrustLogos";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -803,7 +803,7 @@ function Hero() {
           </div>
         </div>
 
-        <div>
+        <div className="w-full max-w-[980px]">
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs font-semibold tracking-[-0.02em] text-foreground sm:text-sm">
             <span>10+ LinkedIn Accounts</span>
             <span aria-hidden="true" className="font-normal text-muted-foreground">
@@ -822,10 +822,8 @@ function Hero() {
               •
             </span>
             <span>Complimentary GHL CRM</span>
-            <div className="flex basis-full flex-wrap items-center justify-center gap-x-8 gap-y-3">
-              <GoogleLogo />
-              <TrustpilotLogo />
-              <ClutchLogo />
+            <div className="mt-5 flex w-full min-w-0 basis-full justify-center">
+              <TrustShowcase />
             </div>
           </div>
         </div>

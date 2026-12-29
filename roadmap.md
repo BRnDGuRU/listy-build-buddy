@@ -18,5 +18,6 @@
 - [x] Remove non-consulting client proof without changing the opening section or offers
 - [ ] Consulting-firm proof (waiting on owner; no substitute client results displayed)
 - [x] Unsourced 4.9/5 rating removed; trust line now shows Google, Trustpilot and Clutch logos
+- [x] Opening trust showcase expanded with a pausable platform logo slider and self-backed trust badges
 - [x] Privacy Policy and Terms pages built with marked placeholders, linked in the footer
 - [x] Legal pages rewritten to match the owner's existing brndguru.com terms and privacy pages; placeholders, draft note and noindex removed

@@ -469,6 +469,49 @@
   }
 }
 
+.trust-logo-slider {
+  width: 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.trust-logo-track {
+  display: flex;
+  width: max-content;
+  animation: trust-logo-scroll 28s linear infinite;
+}
+
+.trust-logo-group {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  padding-right: 2.5rem;
+}
+
+.trust-logo-item {
+  display: flex;
+  min-width: 128px;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes trust-logo-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 640px) {
+  .trust-logo-group {
+    gap: 1.75rem;
+    padding-right: 1.75rem;
+  }
+
+  .trust-logo-item {
+    min-width: 112px;
+  }
+}
+
 @keyframes floatSlow {
   0%,
   100% {

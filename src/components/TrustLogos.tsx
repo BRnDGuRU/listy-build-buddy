@@ -1,3 +1,6 @@
+import { BadgeCheck, Clock3, Pause, Play, ShieldCheck } from "lucide-react";
+import { useEffect, useState } from "react";
+
 const WORDMARK = "font-display font-bold tracking-[-0.04em] text-foreground";
 
 export function GoogleLogo() {
@@ -52,5 +55,142 @@ export function ClutchLogo() {
     <span role="img" aria-label="Clutch" className={`${WORDMARK} text-[19px] leading-none lowercase`}>
       clutch
     </span>
+  );
+}
+
+function GoHighLevelLogo() {
+  return (
+    <span role="img" aria-label="GoHighLevel" className="inline-flex items-center gap-2">
+      <span className="grid size-6 shrink-0 place-items-center rounded-md bg-foreground text-[8px] font-bold tracking-[-0.04em] text-background">
+        GHL
+      </span>
+      <span className={`${WORDMARK} text-[16px] leading-none`}>GoHighLevel</span>
+    </span>
+  );
+}
+
+function HubSpotLogo() {
+  return (
+    <span role="img" aria-label="HubSpot" className="inline-flex items-center gap-1.5">
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="h-[21px] w-[21px] shrink-0">
+        <g fill="none" stroke="#FF7A59" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.8">
+          <path d="M8.5 10.5 5.7 7.7M10.8 8.2V4.5M9.2 12.2l-4.6 4.6M12.4 13.8l3.3 3.3" />
+          <circle cx="12.2" cy="11.1" r="4.1" fill="white" />
+          <circle cx="10.8" cy="3.2" r="1.3" fill="#FF7A59" stroke="none" />
+          <circle cx="4.7" cy="6.7" r="1.3" fill="#FF7A59" stroke="none" />
+          <circle cx="16.8" cy="18.2" r="1.3" fill="#FF7A59" stroke="none" />
+        </g>
+      </svg>
+      <span className={`${WORDMARK} text-[18px] leading-none`}>HubSpot</span>
+    </span>
+  );
+}
+
+function GoogleAdsLogo() {
+  return (
+    <span role="img" aria-label="Google Ads" className="inline-flex items-end gap-1.5">
+      <GoogleLogo />
+      <span className={`${WORDMARK} pb-px text-[15px] leading-none`}>Ads</span>
+    </span>
+  );
+}
+
+function MetaLogo() {
+  return (
+    <span role="img" aria-label="Meta" className="inline-flex items-center gap-1.5">
+      <svg viewBox="0 0 38 22" aria-hidden="true" className="h-[19px] w-[32px] shrink-0">
+        <path
+          d="M3 16.5C6.6 5.8 11.1 3.4 15.2 10.2l3.6 6.1c4.4 7.3 9.2 5.2 15.2-5.1M3 16.5c3.4 6.2 7.9 5.4 11.8-1.4l4.1-7c3.9-6.8 8.4-4.7 15.1 3.3"
+          fill="none"
+          stroke="#0082FB"
+          strokeLinecap="round"
+          strokeWidth="2.6"
+        />
+      </svg>
+      <span className={`${WORDMARK} text-[18px] leading-none`}>Meta</span>
+    </span>
+  );
+}
+
+const PLATFORM_LOGOS = [
+  { name: "GoHighLevel", logo: <GoHighLevelLogo /> },
+  { name: "HubSpot", logo: <HubSpotLogo /> },
+  { name: "Google Ads", logo: <GoogleAdsLogo /> },
+  { name: "Meta", logo: <MetaLogo /> },
+];
+
+function PlatformSlider() {
+  const [playing, setPlaying] = useState(false);
+  const [hovered, setHovered] = useState(false);
+
+  useEffect(() => {
+    setPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }, []);
+
+  return (
+    <div className="w-full min-w-0 max-w-[760px]">
+      <div className="mb-2.5 flex items-center justify-center gap-3">
+        <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+          Platforms we work with
+        </span>
+        <button
+          type="button"
+          aria-label={playing ? "Pause platform logo slider" : "Play platform logo slider"}
+          onClick={() => setPlaying((value) => !value)}
+          className="inline-flex min-h-7 items-center gap-1.5 rounded-full border border-border bg-card px-2.5 text-[10px] font-semibold text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+        >
+          {playing ? <Pause className="size-3" aria-hidden="true" /> : <Play className="size-3" aria-hidden="true" />}
+          {playing ? "Pause" : "Play"}
+        </button>
+      </div>
+      <div
+        className="trust-logo-slider"
+        onMouseEnter={() => setHovered(true)}
+        onMouseLeave={() => setHovered(false)}
+      >
+        <div
+          className="trust-logo-track"
+          data-testid="platform-logo-track"
+          style={{ animationPlayState: playing && !hovered ? "running" : "paused" }}
+        >
+          {[0, 1].map((group) => (
+            <div key={group} className="trust-logo-group" aria-hidden={group === 1}>
+              {PLATFORM_LOGOS.map((platform) => (
+                <div key={`${group}-${platform.name}`} className="trust-logo-item">
+                  {platform.logo}
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export function TrustShowcase() {
+  return (
+    <div data-testid="trust-showcase" className="flex w-full min-w-0 flex-col items-center gap-4">
+      <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
+        <GoogleLogo />
+        <TrustpilotLogo />
+        <ClutchLogo />
+      </div>
+      <PlatformSlider />
+      <div className="flex flex-wrap items-center justify-center gap-2.5">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-[11px] font-semibold text-muted-foreground shadow-xs">
+          <BadgeCheck className="size-3.5 text-primary" aria-hidden="true" />
+          UK Registered Agency
+        </span>
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-[11px] font-semibold text-muted-foreground shadow-xs">
+          <ShieldCheck className="size-3.5 text-primary" aria-hidden="true" />
+          CAN-SPAM &amp; GDPR Conscious
+        </span>
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-[11px] font-semibold text-muted-foreground shadow-xs">
+          <Clock3 className="size-3.5 text-primary" aria-hidden="true" />
+          US Business Hours Support
+        </span>
+      </div>
+    </div>
   );
 }
