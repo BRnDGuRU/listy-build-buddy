@@ -2333,6 +2333,12 @@ function Footer() {
             <p className="mt-4 text-sm text-muted-foreground">
               Brnd Guru (UK) · Serving US B2B consulting firms
             </p>
+            <a
+              href="mailto:admin@brndguru.com"
+              className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-primary hover:underline"
+            >
+              admin@brndguru.com
+            </a>
           </div>
           {columns.map((column) => (
             <nav key={column.title} aria-label={column.title}>
