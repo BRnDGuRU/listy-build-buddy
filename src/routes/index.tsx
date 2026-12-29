@@ -13,6 +13,7 @@ import {
   CircleCheck,
   Database,
   Layers,
+  Linkedin,
   Mail,
   Menu,
   MessageSquareText,
@@ -395,6 +396,11 @@ const faqs = [
     question: "What is the appointment commitment?",
     answer:
       "10 qualified appointments per quarter for Consulting Rev Engine™. If the commitment is not met, the ops fee is paused until it is hit. Qualification criteria are agreed before launch; this is not a guarantee of closed revenue.",
+  },
+  {
+    question: "What do I keep if I pause or stop?",
+    answer:
+      "You keep the GHL CRM pipeline, your lead data, and the LinkedIn accounts. Nothing is held back when you pause or stop.",
   },
   {
     question: "Are Cold Email GTM and retargeting required?",
@@ -2338,6 +2344,15 @@ function Footer() {
               className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-primary hover:underline"
             >
               admin@brndguru.com
+            </a>
+            <a
+              href="https://www.linkedin.com/company/brndguru"
+              target="_blank"
+              rel="noreferrer"
+              className="mt-1 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-primary hover:underline"
+            >
+              <Linkedin className="size-4" />
+              linkedin.com/company/brndguru
             </a>
           </div>
           {columns.map((column) => (
