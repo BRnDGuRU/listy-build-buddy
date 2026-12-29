@@ -39,7 +39,7 @@ export function GoogleLogo() {
       alt="Google"
       width={272}
       height={92}
-      className="h-[19px]"
+      className="h-[22px]"
     />
   );
 }
@@ -75,7 +75,7 @@ function HighLevelLogo() {
       alt="HighLevel"
       width={3472}
       height={781}
-      className="h-[25px]"
+      className="h-[28px]"
     />
   );
 }
@@ -87,7 +87,7 @@ function HubSpotLogo() {
       alt="HubSpot"
       width={106}
       height={31}
-      className="h-[24px]"
+      className="h-[28px]"
     />
   );
 }
@@ -103,7 +103,7 @@ function GoogleAdsLogo() {
         loading="eager"
         fetchPriority="low"
         decoding="async"
-        className="block h-[25px] w-auto shrink-0 object-contain"
+        className="block h-[28px] w-auto shrink-0 object-contain"
       />
       <span aria-hidden="true" className="text-[15px] font-semibold tracking-[-0.03em] text-foreground">
         Google Ads
@@ -119,7 +119,7 @@ function MetaLogo() {
       alt="Meta"
       width={948}
       height={191}
-      className="h-[22px]"
+      className="h-[26px]"
     />
   );
 }
@@ -140,16 +140,16 @@ function PlatformSlider() {
   }, []);
 
   return (
-    <div className="w-full min-w-0 max-w-[760px]">
-      <div className="mb-2.5 flex items-center justify-center gap-3">
-        <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-muted-foreground">
+    <div className="w-full min-w-0">
+      <div className="mb-4 flex items-center justify-between gap-3 px-5 sm:px-7">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
           Platforms we work with
         </span>
         <button
           type="button"
           aria-label={playing ? "Pause platform logo slider" : "Play platform logo slider"}
           onClick={() => setPlaying((value) => !value)}
-          className="inline-flex min-h-7 items-center gap-1.5 rounded-full border border-border bg-card px-2.5 text-[10px] font-semibold text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+          className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-[11px] font-semibold text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           {playing ? <Pause className="size-3" aria-hidden="true" /> : <Play className="size-3" aria-hidden="true" />}
           {playing ? "Pause" : "Play"}
@@ -157,8 +157,11 @@ function PlatformSlider() {
       </div>
       <div
         className="trust-logo-slider"
+        data-testid="platform-logo-slider"
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
+        onFocusCapture={() => setHovered(true)}
+        onBlurCapture={() => setHovered(false)}
       >
         <div
           className="trust-logo-track"
@@ -182,24 +185,40 @@ function PlatformSlider() {
 
 export function TrustShowcase() {
   return (
-    <div data-testid="trust-showcase" className="flex w-full min-w-0 flex-col items-center gap-4">
-      <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3">
-        <GoogleLogo />
-        <TrustpilotLogo />
-        <ClutchLogo />
+    <div data-testid="trust-showcase" className="trust-showcase w-full min-w-0 overflow-hidden rounded-3xl border border-border bg-card">
+      <div className="flex flex-col items-center justify-between gap-5 px-5 pb-5 pt-6 sm:flex-row sm:items-start sm:px-7 sm:pt-7">
+        <div className="text-center sm:text-left">
+          <span className="mb-2 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">
+            <span aria-hidden="true" className="h-px w-5 bg-primary" />
+            Built for your pipeline
+          </span>
+          <p className="font-display text-xl font-semibold tracking-[-0.04em] text-foreground sm:text-2xl">
+            One connected platform stack.
+          </p>
+        </div>
+        <div className="flex flex-col items-center gap-3 sm:items-end">
+          <span className="text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground">Review platforms</span>
+          <div className="flex items-center gap-6">
+            <GoogleLogo />
+            <TrustpilotLogo />
+            <ClutchLogo />
+          </div>
+        </div>
       </div>
-      <PlatformSlider />
-      <div className="flex flex-wrap items-center justify-center gap-2.5">
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-[11px] font-semibold text-muted-foreground shadow-xs">
-          <BadgeCheck className="size-3.5 text-primary" aria-hidden="true" />
+      <div className="pb-6 pt-2">
+        <PlatformSlider />
+      </div>
+      <div className="grid gap-3 border-t border-border bg-muted/40 px-5 py-4 sm:grid-cols-3 sm:gap-5 sm:px-7">
+        <span className="inline-flex items-center justify-center gap-2 text-[11px] font-semibold text-muted-foreground sm:justify-start">
+          <BadgeCheck className="size-4 shrink-0 text-primary" aria-hidden="true" />
           UK Registered Agency
         </span>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-[11px] font-semibold text-muted-foreground shadow-xs">
-          <ShieldCheck className="size-3.5 text-primary" aria-hidden="true" />
+        <span className="inline-flex items-center justify-center gap-2 text-[11px] font-semibold text-muted-foreground">
+          <ShieldCheck className="size-4 shrink-0 text-primary" aria-hidden="true" />
           CAN-SPAM &amp; GDPR Conscious
         </span>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1.5 text-[11px] font-semibold text-muted-foreground shadow-xs">
-          <Clock3 className="size-3.5 text-primary" aria-hidden="true" />
+        <span className="inline-flex items-center justify-center gap-2 text-[11px] font-semibold text-muted-foreground sm:justify-end">
+          <Clock3 className="size-4 shrink-0 text-primary" aria-hidden="true" />
           US Business Hours Support
         </span>
       </div>

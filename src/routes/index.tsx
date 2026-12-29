@@ -804,25 +804,14 @@ function Hero() {
         </div>
 
         <div className="w-full max-w-[980px]">
-          <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-xs font-semibold tracking-[-0.02em] text-foreground sm:text-sm">
-            <span>10+ LinkedIn Accounts</span>
-            <span aria-hidden="true" className="font-normal text-muted-foreground">
-              •
-            </span>
-            <span>AI Reply Agent</span>
-            <span aria-hidden="true" className="font-normal text-muted-foreground">
-              •
-            </span>
-            <span>Founder Content</span>
-            <span aria-hidden="true" className="font-normal text-muted-foreground">
-              •
-            </span>
-            <span>Real-Time Dashboard</span>
-            <span aria-hidden="true" className="font-normal text-muted-foreground">
-              •
-            </span>
-            <span>Complimentary GHL CRM</span>
-            <div className="mt-5 flex w-full min-w-0 basis-full justify-center">
+          <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-semibold tracking-[-0.02em] text-foreground">
+            {["10+ LinkedIn Accounts", "AI Reply Agent", "Founder Content", "Real-Time Dashboard", "Complimentary GHL CRM"].map((benefit) => (
+              <span key={benefit} className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card/80 px-3 py-2">
+                <Check className="size-3.5 shrink-0 text-primary" aria-hidden="true" />
+                {benefit}
+              </span>
+            ))}
+            <div className="mt-4 flex w-full min-w-0 basis-full justify-center">
               <TrustShowcase />
             </div>
           </div>

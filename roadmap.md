@@ -21,3 +21,6 @@
 - [x] Opening trust showcase uses official brand assets, a pausable platform logo slider and self-backed trust badges
 - [x] Privacy Policy and Terms pages built with marked placeholders, linked in the footer
 - [x] Legal pages rewritten to match the owner's existing brndguru.com terms and privacy pages; placeholders, draft note and noindex removed
+
+- [x] Polish opening trust area and verify slow logo scrolling on desktop and phone
+- [ ] Add more official platform logos (waiting on owner to confirm platforms)
