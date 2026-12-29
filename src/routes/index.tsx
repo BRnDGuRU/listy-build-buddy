@@ -760,12 +760,12 @@ function Hero() {
           {/* Clean Subtitle Paragraph (ListKit Style with Underline & Highlight Box) */}
           <div>
             <p className="max-w-[960px] text-center text-base font-normal leading-[1.5] tracking-[-0.02em] text-muted-foreground sm:text-lg md:text-[21px]">
-              With Brnd Guru, deploy LinkedIn outreach, AI replies, founder content and a complimentary GHL CRM — all built for US consulting firms.{" "}
+              Turn your expertise into qualified sales conversations. LinkedIn outreach, AI replies, founder content and a complimentary GHL CRM, built for US consulting firms.{" "}
               <span className="underline decoration-primary decoration-[3px] underline-offset-4 font-semibold text-foreground">
-                One partner builds, manages and scales your pipeline.
+                We run your pipeline. You focus on your clients.
               </span>{" "}
               <span className="box-decoration-clone rounded-[6px] bg-primary/15 px-2 py-0.5 text-foreground font-semibold">
-                10 qualified appointments per quarter. Ops fee paused until hit.
+                10 qualified appointments per quarter. Your $319 ops fee pauses if we miss the target.
               </span>
             </p>
           </div>
