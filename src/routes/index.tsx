@@ -395,7 +395,12 @@ const faqs = [
   {
     question: "What is the appointment commitment?",
     answer:
-      "10 qualified appointments per quarter for Consulting Rev Engine™. If the commitment is not met, the ops fee is paused until it is hit. Qualification criteria are agreed before launch; this is not a guarantee of closed revenue.",
+      "10 qualified appointments per quarter for Consulting Rev Engine™. If the commitment is not met, the $319/month ops fee is paused until it is hit; the monthly tool and account fees ($390 with client accounts or $999 with managed accounts) continue. Qualification criteria are agreed before launch; this is not a guarantee of closed revenue.",
+  },
+  {
+    question: "Which US hours do you cover?",
+    answer:
+      "Full US business hours: 9am–5pm Eastern, Monday to Friday, for calls and replies.",
   },
   {
     question: "What do I keep if I pause or stop?",
@@ -2195,8 +2200,9 @@ function EnginePillarsSection() {
             </h3>
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               Our Consulting Rev Engine™ commitment: if we haven’t hit the agreed 10 qualified
-              appointments, the ops fee is paused until we do. We agree qualification criteria
-              before launch. This applies to the core offer, not a promise of closed revenue.
+              appointments, the ops fee is paused until we do. Monthly tool and account fees
+              continue. We agree qualification criteria before launch. This applies to the core
+              offer, not a promise of closed revenue.
             </p>
             <Button
               asChild
@@ -2277,6 +2283,9 @@ function FinalCta() {
                   <span className="flex items-center gap-1.5">
                     <Check className="size-3.5 text-primary" /> No Obligation
                   </span>
+                  <span className="flex items-center gap-1.5">
+                    <Check className="size-3.5 text-primary" /> 5 Firms Onboarded Per Month
+                  </span>
                 </div>
               </div>
             </div>
@@ -2338,6 +2347,9 @@ function Footer() {
             <Logo />
             <p className="mt-4 text-sm text-muted-foreground">
               Brnd Guru (UK) · Serving US B2B consulting firms
+            </p>
+            <p className="mt-1 text-sm text-muted-foreground">
+              US business hours: 9am–5pm ET, Monday to Friday
             </p>
             <a
               href="mailto:admin@brndguru.com"

@@ -12,6 +12,9 @@
 - [x] Conversion pass: clearer inclusion heading, "Not a fit if…" list, sales-deck option, section links, phone booking bar, calmer email wording
 - [x] Footer contact email and LinkedIn link
 - [x] FAQ answer: what clients keep when they pause or stop
-- [ ] New FAQ answers: missed-target account fee, US hours (waiting on owner's answers)
-- [ ] Client proof, onboarding limit and rating source (waiting on owner's inputs)
+- [x] FAQ answer: missed-target account fee (ops fee pauses, tool/account fees continue)
+- [x] US business hours stated in the FAQ and footer (9am–5pm ET, Mon–Fri)
+- [x] Capacity line: 5 firms onboarded per month
+- [ ] Add a client proof section once the owner sends real results, reviews or screenshots
+- [ ] Rating source for the 4.9/5 claim (waiting on owner)
 - [ ] Privacy Policy and Terms pages (need the company's legal and contact details)
