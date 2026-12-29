@@ -158,7 +158,6 @@ const PLATFORM_LOGOS = [
 
 function PlatformSlider() {
   const [playing, setPlaying] = useState(false);
-  const [hovered, setHovered] = useState(false);
 
   useEffect(() => {
     setPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -177,21 +176,18 @@ function PlatformSlider() {
           className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-[11px] font-semibold text-muted-foreground transition-colors hover:bg-primary-soft hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           {playing ? <Pause className="size-3" aria-hidden="true" /> : <Play className="size-3" aria-hidden="true" />}
-          {playing ? "Pause" : "Play"}
+          {playing ? "Pause" : "Play logos"}
         </button>
       </div>
       <div
         className="trust-logo-slider"
         data-testid="platform-logo-slider"
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
-        onFocusCapture={() => setHovered(true)}
-        onBlurCapture={() => setHovered(false)}
       >
         <div
           className="trust-logo-track"
           data-testid="platform-logo-track"
-          style={{ animationPlayState: playing && !hovered ? "running" : "paused" }}
+          data-playing={playing}
+          style={{ animationPlayState: playing ? "running" : "paused" }}
         >
           {[0, 1].map((group) => (
             <div key={group} className="trust-logo-group" aria-hidden={group === 1}>
@@ -211,7 +207,7 @@ function PlatformSlider() {
 export function TrustShowcase() {
   return (
     <div data-testid="trust-showcase" className="w-full min-w-0">
-      <div role="group" aria-label="Review platforms" className="flex flex-col items-center gap-3 pb-5 pt-2">
+      <div role="group" aria-label="Review platforms" className="flex flex-col items-center gap-3 pb-7">
         <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">Review platforms</span>
         <div className="flex items-center justify-center gap-6 sm:gap-9">
           <GoogleLogo />
@@ -219,10 +215,10 @@ export function TrustShowcase() {
           <ClutchLogo />
         </div>
       </div>
-      <div className="border-y border-border/70 py-3">
+      <div className="border-y border-border/70 py-4">
         <PlatformSlider />
       </div>
-      <div role="group" aria-label="Agency trust details" className="grid gap-5 px-2 py-5 sm:grid-cols-3 sm:gap-4 sm:px-4">
+      <div role="group" aria-label="Agency trust details" className="grid gap-6 px-2 pt-7 md:grid-cols-3 md:gap-6 sm:px-4">
         {[
           { Icon: BadgeCheck, title: "UK Registered Agency", detail: "Brnd Guru · United Kingdom" },
           { Icon: ShieldCheck, title: "CAN-SPAM & GDPR Conscious", detail: "Responsible B2B outreach" },
@@ -233,8 +229,8 @@ export function TrustShowcase() {
               <Icon className="size-[18px]" aria-hidden="true" />
             </span>
             <div className="min-w-0">
-              <p className="text-[11px] font-semibold leading-5 tracking-normal text-foreground">{title}</p>
-              <p className="text-[11px] font-normal leading-5 tracking-normal text-muted-foreground">{detail}</p>
+              <p className="text-xs font-semibold leading-5 tracking-normal text-foreground">{title}</p>
+              <p className="text-xs font-normal leading-5 tracking-normal text-muted-foreground">{detail}</p>
             </div>
           </div>
         ))}

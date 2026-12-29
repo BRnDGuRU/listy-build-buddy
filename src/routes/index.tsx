@@ -811,9 +811,6 @@ function Hero() {
                 {benefit}
               </span>
             ))}
-            <div className="mt-4 flex w-full min-w-0 basis-full justify-center">
-              <TrustShowcase />
-            </div>
           </div>
         </div>
         {/* ListKit-Style Interactive Showcase Window */}
@@ -2443,6 +2440,11 @@ function HomePage() {
       <ScrollProgress />
       <Header />
       <Hero />
+      <section aria-label="Platforms and agency trust" className="border-y border-border/70 bg-card px-5 py-8 sm:px-8 sm:py-10">
+        <div className="mx-auto max-w-[1040px]">
+          <TrustShowcase />
+        </div>
+      </section>
       <InvestmentSection />
       <ConsultingFitSection />
       <VariableCostsSection />

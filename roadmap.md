@@ -26,3 +26,5 @@
 - [x] Add official LinkedIn, ManyReach, OpenAI and Zapier assets and verify the expanded slow slider
 - [x] Simplify trust area: separate review logos, unboxed slow platform slider, icons and details for all three trust badges
 - [x] Verify clean layout and slider controls on desktop, preview size and phone
+
+- [x] Relocate trust area below the opening preview and verify visible slow motion, pause/resume and reduced-motion playback

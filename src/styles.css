@@ -478,7 +478,7 @@
 .trust-logo-track {
   display: flex;
   width: max-content;
-  animation: trust-logo-scroll 150s linear infinite;
+  animation: trust-logo-scroll 90s linear infinite;
 }
 
 .trust-logo-group {
@@ -768,6 +768,10 @@ section[id],
   }
   .hero-preview::before {
     display: none;
+  }
+  /* Only explicit playback opts this slider back into motion. */
+  .trust-logo-track[data-playing="true"] {
+    animation-duration: 90s !important;
   }
 }
 
