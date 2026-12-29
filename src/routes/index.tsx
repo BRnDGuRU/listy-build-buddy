@@ -1567,113 +1567,6 @@ function CheckList({ items }: { items: string[] }) {
   );
 }
 
-const proofStats = [
-  { value: "300+", label: "Brands Served" },
-  { value: "18+", label: "Industries" },
-  { value: "2020", label: "Running Since" },
-];
-
-const proofCases = [
-  {
-    channel: "LinkedIn + Email Outreach",
-    client: "Event Horizon Dynamics",
-    about: "Outreach & fundraising firm · Dublin, Ohio",
-    metrics: [
-      ["100K", "Clicks"],
-      ["3.0%", "CTR"],
-      ["19K", "Conversions"],
-    ],
-    result: "Client retention improved and conversations became more frequent and personal.",
-  },
-  {
-    channel: "Cold Email Outreach",
-    client: "Crystal Clear Cleaning",
-    about: "Family-owned cleaning company · Savannah, Georgia",
-    metrics: [
-      ["8K", "People Targeted"],
-      ["2K", "Connections"],
-      ["500+", "Leads"],
-    ],
-    result:
-      "A steady increase in qualified leads and direct inquiries from property managers and business owners.",
-  },
-] as const;
-
-function ProofSection() {
-  return (
-    <section id="proof" className="section-space bg-soft">
-      <div className="page-container max-w-[1120px]">
-        <CenterHead
-          title="B2B Outreach. Real Numbers."
-          text="Two B2B client campaigns run on the same channels as your engine: LinkedIn and cold email."
-        />
-        <Reveal delay={80}>
-          <div className="mt-10 overflow-hidden rounded-[28px] border border-border bg-card shadow-card">
-            <dl className="grid grid-cols-3 divide-x divide-border border-b border-border bg-primary/5">
-              {proofStats.map((stat) => (
-                <div key={stat.label} className="px-3 py-5 text-center md:py-7">
-                  <dd className="font-display text-3xl font-bold tracking-tight text-primary md:text-5xl">
-                    {stat.value}
-                  </dd>
-                  <dt className="mt-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground md:text-sm">
-                    {stat.label}
-                  </dt>
-                </div>
-              ))}
-            </dl>
-            <div className="divide-y divide-border">
-              {proofCases.map((item, idx) => (
-                <article
-                  key={item.client}
-                  data-testid="proof-case"
-                  className="group grid gap-6 p-6 transition-colors duration-300 hover:bg-primary/5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center md:gap-10 md:p-9"
-                >
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-3">
-                      <span className="font-display text-sm font-bold text-primary">
-                        {String(idx + 1).padStart(2, "0")}
-                      </span>
-                      <span className="rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
-                        {item.channel}
-                      </span>
-                    </div>
-                    <h3 className="mt-4 font-display text-2xl font-bold tracking-tight md:text-3xl">
-                      {item.client}
-                    </h3>
-                    <p className="mt-1 text-sm text-muted-foreground">{item.about}</p>
-                    <p className="mt-4 border-l-[3px] border-primary pl-4 text-base leading-relaxed text-foreground">
-                      {item.result}
-                    </p>
-                  </div>
-                  <dl className="grid grid-cols-3 divide-x divide-border rounded-2xl border border-border bg-background transition-shadow duration-300 group-hover:shadow-soft">
-                    {item.metrics.map(([value, label]) => (
-                      <div key={label} className="min-w-0 px-2 py-5 text-center md:py-7">
-                        <dd className="font-display text-2xl font-bold tracking-tight md:text-4xl">
-                          {value}
-                        </dd>
-                        <dt className="mt-1 text-xs font-medium leading-tight text-muted-foreground">
-                          {label}
-                        </dt>
-                      </div>
-                    ))}
-                  </dl>
-                </article>
-              ))}
-            </div>
-          </div>
-        </Reveal>
-        <p className="mx-auto mt-6 max-w-2xl text-center text-sm text-muted-foreground">
-          Figures come from individual client campaigns. Your results depend on your offer, market
-          and response speed.
-        </p>
-        <div className="mt-6 flex justify-center">
-          <SmallCta />
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function ConsultingFitSection() {
   const [active, setActive] = useState(0);
   const profiles = [
@@ -2566,7 +2459,6 @@ function HomePage() {
       <ScrollProgress />
       <Header />
       <Hero />
-      <ProofSection />
       <InvestmentSection />
       <ConsultingFitSection />
       <VariableCostsSection />
