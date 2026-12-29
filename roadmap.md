@@ -15,7 +15,7 @@
 - [x] FAQ answer: missed-target account fee (ops fee pauses, tool/account fees continue)
 - [x] US business hours stated in the FAQ and footer (9am–5pm ET, Mon–Fri)
 - [x] Capacity line: 5 firms onboarded per month
-- [ ] Add a client proof section once the owner sends real results, reviews or screenshots
+- [x] Client proof section built from the owner's Capabilities Presentation, placed under the opening section
 - [ ] Rating source for the 4.9/5 claim (waiting on owner)
 - [x] Privacy Policy and Terms pages built with marked placeholders, linked in the footer
 - [x] Legal pages rewritten to match the owner's existing brndguru.com terms and privacy pages; placeholders, draft note and noindex removed
