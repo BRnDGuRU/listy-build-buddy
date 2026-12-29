@@ -483,9 +483,6 @@ function Header() {
         href={BOOKING_URL} target="_blank" rel="noreferrer"
         className="block w-full bg-primary px-4 py-2 text-center text-[12px] font-semibold leading-snug tracking-[-0.2px] text-primary-foreground transition-colors hover:bg-primary/90 sm:text-[13px]"
       >
-        <span aria-hidden="true" className="mr-1.5">
-          🚀
-        </span>
         <strong>For US B2B Consulting Firms</strong> • Consulting Rev Engine™ in{" "}
         <strong>7–14 days</strong> • 10 qualified appointments / quarter →
       </a>
@@ -1291,7 +1288,7 @@ function InvestmentSection() {
               {
                 icon: Database,
                 title: "Complimentary With The Email Offer",
-                text: "8M+ triple-verified B2B leads, 50K Agency Owners and 20K ManyReach credits.",
+                text: "8M+ triple-verified B2B leads and 20K ManyReach credits, plus a 50K Agency Owners list as an optional extra pool beside your consulting ICP.",
               },
             ],
             prices: [
@@ -1394,8 +1391,8 @@ function InvestmentSection() {
                 {offer.title === "Cold Email GTM" && (
                   <>
                     <p className="mt-6 text-xs text-muted-foreground">
-                      Deliverability target: 99.4%, not a guaranteed result. Actual results depend
-                      on infrastructure and campaign conditions.
+                      Deliverability target: 99.4%. Results vary with infrastructure and campaign
+                      conditions.
                     </p>
                     <a
                       href="#variable-costs"
@@ -1582,7 +1579,7 @@ function ConsultingFitSection() {
   ];
   const current = profiles[active] ?? profiles[0]!;
   return (
-    <section className="section-space bg-background">
+    <section id="fit" className="section-space bg-background">
       <div className="page-container max-w-[1040px]">
         <CenterHead
           title="US Consulting Firms. Clear Buyer Fit."
@@ -1633,7 +1630,7 @@ function VariableCostsSection() {
   const tiles = [
     { label: "Dedicated Inboxes", value: String(currentTier.inboxes), note: "Warmed & Rotated" },
     { label: "Verified Prospects", value: currentTier.leads, note: "Illustrative Lead Capacity" },
-    { label: "Scale Cost Example", value: currentTier.estInfra, note: "Not a quote · / month" },
+    { label: "Scale Cost Example", value: currentTier.estInfra, note: "Example · / month" },
     { label: "Management", value: "100%", note: "Fully Done For You" },
   ];
 
@@ -1822,7 +1819,7 @@ const newWayRows = [
 
 function OldWaySection() {
   return (
-    <section className="section-space bg-background">
+    <section id="compare" className="section-space bg-background">
       <div className="page-container max-w-[1040px]">
         <CenterHead title="Scattered Effort vs. A Consulting Rev Engine" />
         <Reveal delay={100}>
@@ -1930,7 +1927,7 @@ const techIntegrations = [
 
 function TechStackSection() {
   return (
-    <section className="section-space bg-background">
+    <section id="channels" className="section-space bg-background">
       <div className="page-container max-w-[1040px]">
         <SplitHead
           title="Your Channels. Connected To One CRM."
@@ -1994,7 +1991,7 @@ function IncludedSection() {
       <div className="page-container grid max-w-[1040px] gap-10 lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] lg:gap-16">
         <Reveal>
           <div className="lg:sticky lg:top-36">
-            <h2 className="section-title">Your Core Engine. Two Optional Top-Ups.</h2>
+            <h2 className="section-title">Everything Inside Your Engine.</h2>
             <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
               Start with Consulting Rev Engine™. Add email reach or paid retargeting when you need
               it — without rebuilding your pipeline.
@@ -2090,9 +2087,17 @@ const builtFor = [
   "Firms ready to grow beyond referrals",
 ];
 
+const notFor = [
+  "Coaches, B2C businesses or firms outside B2B consulting",
+  "Firms not selling to US buyers",
+  "Firms still defining their consulting offer",
+  "Teams with no one available to take sales calls",
+  "Anyone expecting guaranteed closed revenue",
+];
+
 function BuiltForSection() {
   return (
-    <section className="section-space bg-background">
+    <section id="built-for" className="section-space bg-background">
       <div className="page-container max-w-[1040px]">
         <CenterHead title="Built For US Consulting Firms Ready To Grow Beyond Referrals." />
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
@@ -2110,14 +2115,37 @@ function BuiltForSection() {
             </article>
           </Reveal>
           <Reveal delay={200}>
-            <article className="flex h-full flex-col items-center justify-center rounded-2xl border border-border bg-soft p-7 text-center shadow-soft sm:p-10">
-              <h3 className="max-w-sm font-display text-lg font-bold leading-snug">
-                Not sure if Consulting Rev Engine™ is right for you? Book a 30-minute strategy call.
-              </h3>
-              <div className="mt-6">
-                <SmallCta />
+            <article className="h-full rounded-2xl border border-border bg-card p-7 sm:p-8">
+              <h3 className="font-display text-lg font-bold">Not a fit if…</h3>
+              <ul className="mt-6 space-y-4 text-sm text-muted-foreground">
+                {notFor.map((item) => (
+                  <li key={item} className="flex gap-3">
+                    <X className="size-5 shrink-0 text-muted-foreground" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          </Reveal>
+          <Reveal delay={300} className="lg:col-span-2">
+            <article className="flex flex-col items-center justify-between gap-5 rounded-2xl border border-border bg-soft p-7 text-center shadow-soft sm:p-8 lg:flex-row lg:text-left">
+              <div>
+                <h3 className="font-display text-lg font-bold leading-snug">
+                  Not sure if Consulting Rev Engine™ is right for you?
+                </h3>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  Book a 30-minute strategy call · No obligation
+                </p>
               </div>
-              <p className="mt-4 text-xs text-muted-foreground">30 min · No obligation</p>
+              <div className="flex shrink-0 flex-col items-center gap-3 sm:flex-row">
+                <SmallCta />
+                <Link
+                  to="/deck"
+                  className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4"
+                >
+                  View the sales deck
+                </Link>
+              </div>
             </article>
           </Reveal>
         </div>
@@ -2128,7 +2156,7 @@ function BuiltForSection() {
 
 function EnginePillarsSection() {
   return (
-    <section className="section-space bg-soft">
+    <section id="engine" className="section-space bg-soft">
       <div className="page-container grid max-w-[1040px] items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,.95fr)] lg:gap-16">
         <Reveal>
           <div>
@@ -2230,6 +2258,12 @@ function FinalCta() {
                 <CtaButton href={BOOKING_URL}>
                   Book Your Strategy Call
                 </CtaButton>
+                <Link
+                  to="/deck"
+                  className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4"
+                >
+                  Not ready to talk? View the sales deck
+                </Link>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
                   <span className="flex items-center gap-1.5">
                     <Check className="size-3.5 text-primary" /> 30 Min Strategy Call
@@ -2344,6 +2378,39 @@ function Footer() {
   );
 }
 
+function MobileBookingBar() {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const onScroll = () => {
+      const closing = document.getElementById("strategy-call");
+      const nearClosing = closing ? closing.getBoundingClientRect().top < window.innerHeight : false;
+      setVisible(window.scrollY > 700 && !nearClosing);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+  return (
+    <div
+      data-testid="mobile-booking-bar"
+      aria-hidden={!visible}
+      className={`fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 px-4 py-3 backdrop-blur-xl transition-transform duration-300 md:hidden ${
+        visible ? "translate-y-0" : "pointer-events-none translate-y-full"
+      }`}
+    >
+      <a
+        href={BOOKING_URL}
+        target="_blank"
+        rel="noreferrer"
+        tabIndex={visible ? 0 : -1}
+        className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-primary-foreground shadow-soft"
+      >
+        Book a Strategy Call <ArrowRight className="size-4" />
+      </a>
+    </div>
+  );
+}
+
 function HomePage() {
   const hydrated = useHydrated();
   return (
@@ -2364,6 +2431,7 @@ function HomePage() {
       <FaqSection />
       <FinalCta />
       <Footer />
+      <MobileBookingBar />
     </main>
   );
 }

@@ -8,3 +8,9 @@
 
 - [x] Restore selected benefit cards, inclusion section, infrastructure cards and channel checklists
 - [x] Verify restored sections and retained fixes on desktop, preview size and phone
+
+- [x] Conversion pass: clearer inclusion heading, "Not a fit if…" list, sales-deck option, section links, phone booking bar, calmer email wording
+- [ ] Footer contact email and LinkedIn link (waiting on owner's details)
+- [ ] New FAQ answers: what clients keep, missed-target account fee, US hours (waiting on owner's answers)
+- [ ] Client proof, onboarding limit and rating source (waiting on owner's inputs)
+- [ ] Privacy Policy and Terms pages (need the company's legal and contact details)
