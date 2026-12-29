@@ -626,7 +626,7 @@ function TypedText({ text, animate }: { text: string; animate: boolean }) {
 
 type HeroTab = "scraping" | "replies" | "infra";
 const heroTabOrder: HeroTab[] = ["scraping", "replies", "infra"];
-const rotatingSlots = ["AI-Powered", "10+ Account", "Done-For-You"];
+const rotatingSlots = ["done for you.", "built for you.", "fully managed."];
 
 function Hero() {
   const [playing, setPlaying] = useState(false);
@@ -712,7 +712,8 @@ function Hero() {
             {/* Clean Pill Eyebrow */}
             <div>
               <span className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-center text-[13px] font-medium tracking-[-0.15px] text-primary sm:px-5 sm:text-sm">
-                The Rev Engine for US B2B Consulting Firms
+                <Sparkles className="size-4 shrink-0" aria-hidden="true" />
+                For US B2B Consulting Firms • Launch Fast. Optimize. Scale.
               </span>
             </div>
 
@@ -724,7 +725,11 @@ function Hero() {
               >
                 <span className="block">
                   Launch your{" "}
-                  <span className="hero-slot sm:text-left">
+                  <span className="hero-keyword text-primary">Consulting Rev Engine™</span>
+                </span>
+                <span className="block">
+                  in <span className="hero-underline text-primary">7–14 Days</span>,{" "}
+                  <span className="hero-slot text-left">
                     {rotatingSlots.map((slot, index) => {
                       const isCurrent = index === rotState.current;
                       const isPrev = index === rotState.prev && rotState.prev !== rotState.current;
@@ -747,9 +752,6 @@ function Hero() {
                       );
                     })}
                   </span>
-                </span>
-                <span className="block">
-                  <span className="hero-keyword">Consulting Rev Engine™</span>.
                 </span>
               </h1>
             </div>
@@ -785,10 +787,6 @@ function Hero() {
                   Explore 90-Day Blueprint
                 </a>
               </div>
-
-              <p className="text-center text-[13px] font-medium tracking-[-0.02em] text-muted-foreground sm:text-[14px]">
-                Your engine goes live in 7–14 days. You focus on consulting and closing.
-              </p>
 
               <a
                 href="#investment"
@@ -1577,7 +1575,7 @@ const proofStats = [
 
 const proofCases = [
   {
-    channel: "LinkedIn + Email",
+    channel: "LinkedIn + Email Outreach",
     client: "Event Horizon Dynamics",
     about: "Outreach & fundraising firm · Dublin, Ohio",
     metrics: [
@@ -1588,7 +1586,7 @@ const proofCases = [
     result: "Client retention improved and conversations became more frequent and personal.",
   },
   {
-    channel: "Cold Email",
+    channel: "Cold Email Outreach",
     client: "Crystal Clear Cleaning",
     about: "Family-owned cleaning company · Savannah, Georgia",
     metrics: [
@@ -1596,51 +1594,8 @@ const proofCases = [
       ["2K", "Connections"],
       ["500+", "Leads"],
     ],
-    result: "A steady increase in qualified leads and direct inquiries from property managers and business owners.",
-  },
-  {
-    channel: "LinkedIn + Email",
-    client: "Turtlemint",
-    about: "Insurtech platform",
-    metrics: [
-      ["82%", "Open Rate"],
-      ["18%", "CTR"],
-      ["4.7%", "Conversion"],
-    ],
-    result: "Cost per acquisition reduced within a few months, with qualified leads from personalised follow-ups.",
-  },
-  {
-    channel: "LinkedIn Ads",
-    client: "Kotak Mutual Funds",
-    about: "Investment management firm",
-    metrics: [
-      ["200K", "Clicks"],
-      ["4.0%", "CTR"],
-      ["14K", "Conversions"],
-    ],
-    result: "Clicks up 321% and impressions up 314% with high-intent professionals and investors.",
-  },
-  {
-    channel: "LinkedIn Ads",
-    client: "BancoAgrícola",
-    about: "Financial institution",
-    metrics: [
-      ["101K", "Clicks"],
-      ["5%", "CTR"],
-      ["10K", "Conversions"],
-    ],
-    result: "More profile visits, higher engagement and deeper connections with potential and existing clients.",
-  },
-  {
-    channel: "Paid Ads",
-    client: "The Wine Factor",
-    about: "Wine merchant · London",
-    metrics: [
-      ["2.0M", "Reach"],
-      ["11K", "Clicks"],
-      ["1.0%", "CTR"],
-    ],
-    result: "Repeat orders increased and customer acquisition picked up.",
+    result:
+      "A steady increase in qualified leads and direct inquiries from property managers and business owners.",
   },
 ] as const;
 
@@ -1649,56 +1604,67 @@ function ProofSection() {
     <section id="proof" className="section-space bg-soft">
       <div className="page-container max-w-[1120px]">
         <CenterHead
-          title="Real Campaigns. Real Numbers."
-          text="Results from Brnd Guru client campaigns on the same channels your engine runs on: LinkedIn, email and paid ads."
+          title="B2B Outreach. Real Numbers."
+          text="Two B2B client campaigns run on the same channels as your engine: LinkedIn and cold email."
         />
         <Reveal delay={80}>
-          <dl className="mx-auto mt-10 grid max-w-[720px] grid-cols-3 gap-3">
-            {proofStats.map((stat) => (
-              <div
-                key={stat.label}
-                className="rounded-2xl border border-border bg-card px-3 py-5 text-center"
-              >
-                <dd className="font-display text-3xl font-bold text-primary md:text-4xl">
-                  {stat.value}
-                </dd>
-                <dt className="mt-1 text-xs font-semibold text-muted-foreground md:text-sm">
-                  {stat.label}
-                </dt>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
-        <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {proofCases.map((item, idx) => (
-            <Reveal key={item.client} delay={idx * 60}>
-              <article
-                data-testid="proof-case"
-                className="flex h-full flex-col rounded-2xl border border-border bg-card p-6 transition-all duration-300 hover:-translate-y-1 hover:border-primary/50 hover:shadow-lg"
-              >
-                <span className="self-start rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
-                  {item.channel}
-                </span>
-                <h3 className="mt-4 font-display text-xl font-bold">{item.client}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{item.about}</p>
-                <dl className="mt-5 grid grid-cols-3 gap-2 border-y border-border py-4">
-                  {item.metrics.map(([value, label]) => (
-                    <div key={label} className="min-w-0">
-                      <dd className="font-display text-xl font-bold md:text-2xl">{value}</dd>
-                      <dt className="mt-0.5 text-xs leading-tight text-muted-foreground">
-                        {label}
-                      </dt>
+          <div className="mt-10 overflow-hidden rounded-[28px] border border-border bg-card shadow-card">
+            <dl className="grid grid-cols-3 divide-x divide-border border-b border-border bg-primary/5">
+              {proofStats.map((stat) => (
+                <div key={stat.label} className="px-3 py-5 text-center md:py-7">
+                  <dd className="font-display text-3xl font-bold tracking-tight text-primary md:text-5xl">
+                    {stat.value}
+                  </dd>
+                  <dt className="mt-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground md:text-sm">
+                    {stat.label}
+                  </dt>
+                </div>
+              ))}
+            </dl>
+            <div className="divide-y divide-border">
+              {proofCases.map((item, idx) => (
+                <article
+                  key={item.client}
+                  data-testid="proof-case"
+                  className="group grid gap-6 p-6 transition-colors duration-300 hover:bg-primary/5 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-center md:gap-10 md:p-9"
+                >
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-3">
+                      <span className="font-display text-sm font-bold text-primary">
+                        {String(idx + 1).padStart(2, "0")}
+                      </span>
+                      <span className="rounded-full border border-primary/20 bg-primary/10 px-3 py-1 text-xs font-bold text-primary">
+                        {item.channel}
+                      </span>
                     </div>
-                  ))}
-                </dl>
-                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{item.result}</p>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-        <p className="mx-auto mt-8 max-w-2xl text-center text-sm text-muted-foreground">
-          Figures come from individual client campaigns across different industries. Your results
-          depend on your offer, market and response speed.
+                    <h3 className="mt-4 font-display text-2xl font-bold tracking-tight md:text-3xl">
+                      {item.client}
+                    </h3>
+                    <p className="mt-1 text-sm text-muted-foreground">{item.about}</p>
+                    <p className="mt-4 border-l-[3px] border-primary pl-4 text-base leading-relaxed text-foreground">
+                      {item.result}
+                    </p>
+                  </div>
+                  <dl className="grid grid-cols-3 divide-x divide-border rounded-2xl border border-border bg-background transition-shadow duration-300 group-hover:shadow-soft">
+                    {item.metrics.map(([value, label]) => (
+                      <div key={label} className="min-w-0 px-2 py-5 text-center md:py-7">
+                        <dd className="font-display text-2xl font-bold tracking-tight md:text-4xl">
+                          {value}
+                        </dd>
+                        <dt className="mt-1 text-xs font-medium leading-tight text-muted-foreground">
+                          {label}
+                        </dt>
+                      </div>
+                    ))}
+                  </dl>
+                </article>
+              ))}
+            </div>
+          </div>
+        </Reveal>
+        <p className="mx-auto mt-6 max-w-2xl text-center text-sm text-muted-foreground">
+          Figures come from individual client campaigns. Your results depend on your offer, market
+          and response speed.
         </p>
         <div className="mt-6 flex justify-center">
           <SmallCta />

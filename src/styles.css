@@ -548,9 +548,9 @@
     var(--background);
 }
 .hero-reference-heading {
-  font-size: clamp(2.2rem, 5.6vw, 4.75rem);
-  line-height: 1.04;
-  letter-spacing: -0.025em;
+  font-size: clamp(2.2rem, 5.4vw, 4.75rem);
+  line-height: 1.06;
+  letter-spacing: -0.045em;
   text-wrap: balance;
 }
 .hero-slot {
@@ -559,12 +559,20 @@
   vertical-align: bottom;
   padding-inline: 0.05em;
   margin-inline: -0.05em;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+.hero-underline {
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.12em;
+  white-space: nowrap;
 }
 @media (max-width: 639px) {
   .hero-reference-heading {
     font-size: clamp(2.05rem, 8.8vw, 3.1rem);
-    line-height: 1.08;
-    letter-spacing: -0.02em;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
   }
 }
 .hero-glow-strong {
