@@ -18,7 +18,7 @@ import {
   Menu,
   MessageSquareText,
   Pause,
-  Play,
+  RotateCcw,
   Rocket,
   ServerCog,
   Settings2,
@@ -817,6 +817,7 @@ function Hero() {
         <div className="w-full max-w-[1040px]">
           <div
             ref={previewRef}
+            data-testid="engine-preview"
             className="hero-preview overflow-hidden rounded-3xl border border-border bg-card shadow-card"
             onMouseEnter={() => setHovered(true)}
             onMouseLeave={() => setHovered(false)}
@@ -830,26 +831,25 @@ function Hero() {
             }}
           >
             {/* Window Titlebar with Tab Switchers */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-muted/50 px-5 py-3.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="size-3 rounded-full bg-destructive/80" />
-                <span className="size-3 rounded-full bg-warning/80" />
-                <span className="size-3 rounded-full bg-success/80" />
-                <span className="ml-2 rounded-lg border border-border bg-background px-3 py-1 font-mono text-xs text-muted-foreground">
-                  Consulting Rev Engine™ / preview
-                </span>
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-card px-5 py-5 sm:px-7">
+              <div className="flex min-w-0 items-center gap-3">
+                <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary"><Workflow className="size-5" aria-hidden="true" /></span>
+                <div className="min-w-0">
+                  <strong className="block font-display text-sm font-bold text-foreground sm:text-base">Consulting Rev Engine™</strong>
+                  <span className="text-xs text-muted-foreground">Interactive workflow · Illustrative examples</span>
+                </div>
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
-                  aria-label={playing ? "Pause animations" : "Play animations"}
+                  aria-label={playing ? "Pause animations" : "Resume animations"}
                   onClick={() => {
                     setUserPicked(false);
                     setPlaying((value) => !value);
                   }}
                   className="grid size-11 place-items-center rounded-full border border-border bg-background text-muted-foreground transition-colors hover:border-primary/40 hover:text-primary"
                 >
-                  {playing ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
+                  {playing ? <Pause className="size-3.5" /> : <RotateCcw className="size-3.5" />}
                 </button>
                 <span className="flex items-center gap-1.5 rounded-full border border-success/30 bg-success/10 px-2.5 py-1 text-xs font-semibold text-success">
                   <span className="size-2 rounded-full bg-success animate-pulse" /> Interactive
@@ -859,9 +859,11 @@ function Hero() {
             </div>
 
             {/* Interactive Tab Controls */}
-            <div className="grid grid-cols-3 border-b border-border bg-card text-center text-xs font-bold sm:text-sm">
+            <div role="tablist" aria-label="Engine workflow" className="grid grid-cols-3 border-b border-border bg-card text-center text-xs font-bold sm:text-sm">
               <button
                 type="button"
+                role="tab"
+                aria-selected={activeTab === "scraping"}
                 onClick={() => pickTab("scraping")}
                 className={`relative flex min-w-0 flex-col items-center justify-center gap-1 border-b-2 px-1 py-3.5 sm:flex-row sm:gap-2 transition-all ${
                   activeTab === "scraping"
@@ -869,12 +871,14 @@ function Hero() {
                     : "border-transparent text-muted-foreground hover:text-foreground"
                 }`}
               >
-                <Bot className="size-4 shrink-0 text-primary" />
+                <Linkedin className="size-5 shrink-0" aria-hidden="true" />
                 <span className="hidden sm:inline">01</span> LinkedIn Outreach
                 {tabProgress("scraping")}
               </button>
               <button
                 type="button"
+                role="tab"
+                aria-selected={activeTab === "replies"}
                 onClick={() => pickTab("replies")}
                 className={`relative flex min-w-0 flex-col items-center justify-center gap-1 border-b-2 px-1 py-3.5 sm:flex-row sm:gap-2 transition-all ${
                   activeTab === "replies"
@@ -882,12 +886,14 @@ function Hero() {
                     : "border-transparent text-muted-foreground hover:text-foreground"
                 }`}
               >
-                <MessageSquareText className="size-4 shrink-0 text-primary" />
+                <Bot className="size-5 shrink-0" aria-hidden="true" />
                 <span className="hidden sm:inline">02</span> AI Reply Agent
                 {tabProgress("replies")}
               </button>
               <button
                 type="button"
+                role="tab"
+                aria-selected={activeTab === "infra"}
                 onClick={() => pickTab("infra")}
                 className={`relative flex min-w-0 flex-col items-center justify-center gap-1 border-b-2 px-1 py-3.5 sm:flex-row sm:gap-2 transition-all ${
                   activeTab === "infra"
@@ -895,7 +901,7 @@ function Hero() {
                     : "border-transparent text-muted-foreground hover:text-foreground"
                 }`}
               >
-                <ShieldCheck className="size-4 shrink-0 text-primary" />
+                <Database className="size-5 shrink-0" aria-hidden="true" />
                 <span className="hidden sm:inline">03</span> Complimentary GHL CRM
                 {tabProgress("infra")}
               </button>
@@ -907,7 +913,7 @@ function Hero() {
                 <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)]">
                   <div className="min-w-0 lg:col-span-2 space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground font-display">
+                      <span className="text-sm font-bold text-foreground font-display">
                         US Consulting Buyer Outreach
                       </span>
                       <span className="rounded-md border border-primary/30 bg-primary/10 px-2 py-0.5 text-xs font-bold text-primary font-display">
@@ -945,43 +951,49 @@ function Hero() {
                         <div
                           key={lead.email}
                           style={rowDelay(index)}
-                          className="hero-row-in flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-border bg-soft p-3.5 transition-all hover:border-primary/40 hover:bg-card"
+                          className="hero-row-in hero-preview-row grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-start gap-3 rounded-2xl border border-border bg-card p-4 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center"
                         >
+                          <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-full bg-primary-soft font-display text-sm font-bold text-primary">
+                            {lead.name.split(" ").map((part) => part.charAt(0)).join("")}
+                          </span>
                           <div className="min-w-0">
-                            <div className="flex flex-wrap items-center gap-2">
+                            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                               <strong className="text-sm font-bold text-foreground font-display">
                                 {lead.name}
                               </strong>
-                              <span className="text-xs text-muted-foreground">· {lead.title}</span>
+                              <span className="text-xs text-muted-foreground">{lead.title}</span>
                             </div>
                             <p className="text-xs text-muted-foreground break-words">
-                              {lead.company} · {lead.email}
+                              {lead.company}
                             </p>
-                            <span className="mt-1 inline-block text-xs text-primary font-medium font-mono">
+                            <p className="text-[11px] text-muted-foreground">{lead.email}</p>
+                            <span className="mt-2 inline-flex items-center gap-1.5 text-xs text-primary font-medium">
+                              <Linkedin className="size-3.5 shrink-0" aria-hidden="true" />
                               {lead.tech}
                             </span>
                           </div>
-                          <span className="shrink-0 rounded-full border border-success/30 bg-success/10 px-2.5 py-0.5 text-xs font-bold text-success">
-                            ✓ {lead.badge}
+                          <span className="col-start-2 inline-flex w-fit shrink-0 items-center gap-1 rounded-full bg-success/10 px-2.5 py-1 text-[11px] font-semibold text-success sm:col-start-auto">
+                            <CircleCheck className="size-3.5" aria-hidden="true" /> {lead.badge}
                           </span>
                         </div>
                       ))}
                     </div>
                   </div>
 
-                  <div className="min-w-0 rounded-2xl border border-border bg-soft p-5 flex flex-col justify-between">
+                  <div className="hero-preview-summary min-w-0 rounded-2xl border border-primary/20 p-5 flex flex-col justify-between sm:p-6">
                     <div>
+                      <span className="mb-4 grid size-10 place-items-center rounded-xl bg-card text-primary"><Target className="size-5" aria-hidden="true" /></span>
                       <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground font-display">
                         Outreach Engine
                       </span>
-                      <strong className="mt-2 block font-display text-3xl font-black text-primary">
+                      <strong className="mt-3 block font-display text-3xl font-black tracking-tight text-primary sm:text-4xl">
                         <CountUp to={10} animate={animate} />+ Accounts
                       </strong>
                       <p className="mt-1 text-xs text-muted-foreground">
                         ICP prospecting and founder content for your US consulting niche.
                       </p>
 
-                      <div className="mt-4 space-y-2 border-t border-border pt-3 text-xs">
+                      <div className="mt-5 space-y-3 border-t border-primary/15 pt-4 text-xs">
                         <div className="flex flex-wrap justify-between gap-x-2 gap-y-1">
                           <span className="text-muted-foreground">Buyer Targeting:</span>
                           <strong className="text-foreground">US Consulting ICP</strong>
@@ -996,7 +1008,7 @@ function Hero() {
                         </div>
                       </div>
                     </div>
-                    <div className="mt-4 rounded-xl border border-primary/30 bg-primary/10 p-3 text-center">
+                    <div className="mt-5 rounded-xl bg-card/80 p-3 text-center">
                       <span className="text-xs font-bold text-primary">
                         LinkedIn Outreach + AI Replies + GHL CRM
                       </span>
@@ -1021,7 +1033,7 @@ function Hero() {
                     <div className="space-y-3">
                       <div
                         style={rowDelay(0)}
-                        className="hero-row-in rounded-xl border border-border bg-soft p-4"
+                        className="hero-row-in rounded-2xl border border-border bg-card p-5"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <span className="text-xs font-bold text-foreground">
@@ -1052,7 +1064,7 @@ function Hero() {
 
                       <div
                         style={rowDelay(1)}
-                        className="hero-row-in rounded-xl border border-border bg-soft p-4"
+                        className="hero-row-in rounded-2xl border border-border bg-card p-5"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <span className="text-xs font-bold text-foreground">
@@ -1074,8 +1086,9 @@ function Hero() {
                     </div>
                   </div>
 
-                  <div className="min-w-0 rounded-2xl border border-border bg-soft p-5 flex flex-col justify-between">
+                  <div className="hero-preview-summary min-w-0 rounded-2xl border border-primary/20 p-5 flex flex-col justify-between sm:p-6">
                     <div>
+                      <span className="mb-4 grid size-10 place-items-center rounded-xl bg-card text-primary"><Bot className="size-5" aria-hidden="true" /></span>
                       <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground font-display">
                         Reply Workflow
                       </span>
@@ -1131,20 +1144,22 @@ function Hero() {
                           stage: "New Conversations",
                           source: "LinkedIn Outreach",
                           status: "Synced",
+                          Icon: Linkedin,
                         },
-                        { stage: "Replies Classified", source: "AI Reply Agent", status: "Live" },
-                        { stage: "Qualified Leads", source: "AI Reply Agent", status: "Routed" },
-                        { stage: "Appointments", source: "Calendar", status: "Connected" },
-                        { stage: "Follow-Ups", source: "Sequences", status: "Active" },
-                        { stage: "Reporting", source: "Dashboard", status: "Real-Time" },
+                        { stage: "Replies Classified", source: "AI Reply Agent", status: "Live", Icon: Bot },
+                        { stage: "Qualified Leads", source: "AI Reply Agent", status: "Routed", Icon: Target },
+                        { stage: "Appointments", source: "Calendar", status: "Connected", Icon: CalendarCheck },
+                        { stage: "Follow-Ups", source: "Sequences", status: "Active", Icon: MessageSquareText },
+                        { stage: "Reporting", source: "Dashboard", status: "Real-Time", Icon: Activity },
                       ].map((card, index) => (
                         <div
                           key={card.stage}
                           style={rowDelay(index)}
-                          className="hero-row-in hero-preview-row min-w-0 rounded-xl border border-border bg-soft p-3 text-xs"
+                          className="hero-row-in hero-preview-row min-w-0 rounded-2xl border border-border bg-card p-4 text-xs"
                         >
+                          <span className="mb-3 grid size-9 place-items-center rounded-lg bg-primary-soft text-primary"><card.Icon className="size-4" aria-hidden="true" /></span>
                           <div className="flex items-center justify-between gap-2">
-                            <span className="min-w-0 font-mono text-xs font-semibold text-foreground">
+                            <span className="min-w-0 text-xs font-semibold text-foreground">
                               {card.stage}
                             </span>
                             <span className="size-1.5 shrink-0 rounded-full bg-success animate-pulse" />
@@ -1166,8 +1181,9 @@ function Hero() {
                     </div>
                   </div>
 
-                  <div className="min-w-0 rounded-2xl border border-border bg-soft p-5 flex flex-col justify-between">
+                  <div className="hero-preview-summary min-w-0 rounded-2xl border border-primary/20 p-5 flex flex-col justify-between sm:p-6">
                     <div>
+                      <span className="mb-4 grid size-10 place-items-center rounded-xl bg-card text-primary"><CalendarCheck className="size-5" aria-hidden="true" /></span>
                       <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground font-display">
                         Quarterly Commitment
                       </span>

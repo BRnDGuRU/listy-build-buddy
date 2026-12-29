@@ -1,4 +1,4 @@
-import { BadgeCheck, Clock3, Pause, Play, ShieldCheck } from "lucide-react";
+import { Building2, Headset, Pause, RotateCcw, ShieldCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import clutchLogo from "@/assets/logos/clutch.svg.asset.json";
@@ -171,12 +171,12 @@ function PlatformSlider() {
         </span>
         <button
           type="button"
-          aria-label={playing ? "Pause platform logo slider" : "Play platform logo slider"}
+          aria-label={playing ? "Pause platform logo slider" : "Resume platform logo slider"}
+          title={playing ? "Pause logo motion" : "Resume logo motion"}
           onClick={() => setPlaying((value) => !value)}
-          className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-[11px] font-semibold text-muted-foreground transition-colors hover:bg-primary-soft hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="inline-flex size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-primary-soft hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
-          {playing ? <Pause className="size-3" aria-hidden="true" /> : <Play className="size-3" aria-hidden="true" />}
-          {playing ? "Pause" : "Play logos"}
+          {playing ? <Pause className="size-3.5" aria-hidden="true" /> : <RotateCcw className="size-3.5" aria-hidden="true" />}
         </button>
       </div>
       <div
@@ -220,13 +220,13 @@ export function TrustShowcase() {
       </div>
       <div role="group" aria-label="Agency trust details" className="grid gap-6 px-2 pt-7 md:grid-cols-3 md:gap-6 sm:px-4">
         {[
-          { Icon: BadgeCheck, title: "UK Registered Agency", detail: "Brnd Guru · United Kingdom" },
+          { Icon: Building2, title: "UK Registered Agency", detail: "Brnd Guru · United Kingdom" },
           { Icon: ShieldCheck, title: "CAN-SPAM & GDPR Conscious", detail: "Responsible B2B outreach" },
-          { Icon: Clock3, title: "US Business Hours Support", detail: "9am–5pm ET · Monday–Friday" },
+          { Icon: Headset, title: "US Business Hours Support", detail: "9am–5pm ET · Monday–Friday" },
         ].map(({ Icon, title, detail }) => (
           <div key={title} className="flex min-w-0 items-center gap-3 text-left">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary">
-              <Icon className="size-[18px]" aria-hidden="true" />
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-2xl border border-primary/15 bg-primary-soft text-primary">
+              <Icon className="size-6" strokeWidth={1.7} aria-hidden="true" />
             </span>
             <div className="min-w-0">
               <p className="text-xs font-semibold leading-5 tracking-normal text-foreground">{title}</p>
