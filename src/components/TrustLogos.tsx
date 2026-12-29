@@ -166,7 +166,7 @@ function PlatformSlider() {
 
   return (
     <div className="w-full min-w-0">
-      <div className="mb-4 flex items-center justify-between gap-3 px-5 sm:px-7">
+      <div className="mb-2 flex items-center justify-between gap-3 px-2 sm:px-4">
         <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
           Platforms we work with
         </span>
@@ -174,7 +174,7 @@ function PlatformSlider() {
           type="button"
           aria-label={playing ? "Pause platform logo slider" : "Play platform logo slider"}
           onClick={() => setPlaying((value) => !value)}
-          className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full border border-border bg-card px-3 text-[11px] font-semibold text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+          className="inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-[11px] font-semibold text-muted-foreground transition-colors hover:bg-primary-soft hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           {playing ? <Pause className="size-3" aria-hidden="true" /> : <Play className="size-3" aria-hidden="true" />}
           {playing ? "Pause" : "Play"}
@@ -210,42 +210,34 @@ function PlatformSlider() {
 
 export function TrustShowcase() {
   return (
-    <div data-testid="trust-showcase" className="trust-showcase w-full min-w-0 overflow-hidden rounded-3xl border border-border bg-card">
-      <div className="flex flex-col items-center justify-between gap-5 px-5 pb-5 pt-6 sm:flex-row sm:items-start sm:px-7 sm:pt-7">
-        <div className="text-center sm:text-left">
-          <span className="mb-2 inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.16em] text-primary">
-            <span aria-hidden="true" className="h-px w-5 bg-primary" />
-            Built for your pipeline
-          </span>
-          <p className="font-display text-xl font-semibold tracking-[-0.04em] text-foreground sm:text-2xl">
-            One connected platform stack.
-          </p>
-        </div>
-        <div className="flex flex-col items-center gap-3 sm:items-end">
-          <span className="text-[10px] font-medium uppercase tracking-[0.12em] text-muted-foreground">Review platforms</span>
-          <div className="flex items-center gap-6">
-            <GoogleLogo />
-            <TrustpilotLogo />
-            <ClutchLogo />
-          </div>
+    <div data-testid="trust-showcase" className="w-full min-w-0">
+      <div role="group" aria-label="Review platforms" className="flex flex-col items-center gap-3 pb-5 pt-2">
+        <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">Review platforms</span>
+        <div className="flex items-center justify-center gap-6 sm:gap-9">
+          <GoogleLogo />
+          <TrustpilotLogo />
+          <ClutchLogo />
         </div>
       </div>
-      <div className="pb-6 pt-2">
+      <div className="border-y border-border/70 py-3">
         <PlatformSlider />
       </div>
-      <div className="grid gap-3 border-t border-border bg-muted/40 px-5 py-4 sm:grid-cols-3 sm:gap-5 sm:px-7">
-        <span className="inline-flex items-center justify-center gap-2 text-[11px] font-semibold text-muted-foreground sm:justify-start">
-          <BadgeCheck className="size-4 shrink-0 text-primary" aria-hidden="true" />
-          UK Registered Agency
-        </span>
-        <span className="inline-flex items-center justify-center gap-2 text-[11px] font-semibold text-muted-foreground">
-          <ShieldCheck className="size-4 shrink-0 text-primary" aria-hidden="true" />
-          CAN-SPAM &amp; GDPR Conscious
-        </span>
-        <span className="inline-flex items-center justify-center gap-2 text-[11px] font-semibold text-muted-foreground sm:justify-end">
-          <Clock3 className="size-4 shrink-0 text-primary" aria-hidden="true" />
-          US Business Hours Support
-        </span>
+      <div role="group" aria-label="Agency trust details" className="grid gap-5 px-2 py-5 sm:grid-cols-3 sm:gap-4 sm:px-4">
+        {[
+          { Icon: BadgeCheck, title: "UK Registered Agency", detail: "Brnd Guru · United Kingdom" },
+          { Icon: ShieldCheck, title: "CAN-SPAM & GDPR Conscious", detail: "Responsible B2B outreach" },
+          { Icon: Clock3, title: "US Business Hours Support", detail: "9am–5pm ET · Monday–Friday" },
+        ].map(({ Icon, title, detail }) => (
+          <div key={title} className="flex min-w-0 items-center gap-3 text-left">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary">
+              <Icon className="size-[18px]" aria-hidden="true" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-[11px] font-semibold leading-5 tracking-normal text-foreground">{title}</p>
+              <p className="text-[11px] font-normal leading-5 tracking-normal text-muted-foreground">{detail}</p>
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );

@@ -24,3 +24,5 @@
 
 - [x] Polish opening trust area and verify slow logo scrolling on desktop and phone
 - [x] Add official LinkedIn, ManyReach, OpenAI and Zapier assets and verify the expanded slow slider
+- [x] Simplify trust area: separate review logos, unboxed slow platform slider, icons and details for all three trust badges
+- [x] Verify clean layout and slider controls on desktop, preview size and phone

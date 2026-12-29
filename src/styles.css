@@ -469,11 +469,6 @@
   }
 }
 
-.trust-showcase {
-  background: linear-gradient(135deg, var(--card) 60%, color-mix(in oklab, var(--primary-soft) 45%, var(--card)));
-  box-shadow: 0 12px 40px color-mix(in oklab, var(--ink) 4%, transparent);
-}
-
 .trust-logo-slider {
   width: 100%;
   overflow: hidden;
@@ -489,20 +484,17 @@
 .trust-logo-group {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
-  padding-right: 1.5rem;
+  gap: 2rem;
+  padding-right: 2rem;
 }
 
 .trust-logo-item {
   display: flex;
-  width: 208px;
-  height: 72px;
+  width: 152px;
+  height: 52px;
   flex: none;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background: var(--card);
 }
 
 @keyframes trust-logo-scroll {
@@ -513,13 +505,13 @@
 
 @media (max-width: 640px) {
   .trust-logo-group {
-    gap: 1rem;
-    padding-right: 1rem;
+    gap: 1.25rem;
+    padding-right: 1.25rem;
   }
 
   .trust-logo-item {
-    width: 164px;
-    height: 64px;
+    width: 140px;
+    height: 52px;
   }
 }
 
