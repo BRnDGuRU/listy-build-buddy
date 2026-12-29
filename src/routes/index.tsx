@@ -24,7 +24,6 @@ import {
   Settings2,
   ShieldCheck,
   Sparkles,
-  Star,
   Target,
   Users,
   Workflow,
@@ -36,6 +35,7 @@ import { Button } from "@/components/ui/button";
 const BOOKING_URL = "https://www.brndgurumedia.com/widget/bookings/brndguru";
 
 import brndGuruLogo from "@/assets/brndguru-logo.png.asset.json";
+import { ClutchLogo, GoogleLogo, TrustpilotLogo } from "@/components/TrustLogos";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -822,13 +822,10 @@ function Hero() {
               •
             </span>
             <span>Complimentary GHL CRM</span>
-            <div className="flex basis-full items-center justify-center gap-1.5">
-              <div className="flex text-amber-500" aria-hidden="true">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="size-3.5 fill-amber-500 text-amber-500" />
-                ))}
-              </div>
-              <span className="font-bold">Top Rated Consulting Rev Engine™ – 4.9/5</span>
+            <div className="flex basis-full flex-wrap items-center justify-center gap-x-8 gap-y-3">
+              <GoogleLogo />
+              <TrustpilotLogo />
+              <ClutchLogo />
             </div>
           </div>
         </div>
