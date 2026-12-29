@@ -23,4 +23,4 @@
 - [x] Legal pages rewritten to match the owner's existing brndguru.com terms and privacy pages; placeholders, draft note and noindex removed
 
 - [x] Polish opening trust area and verify slow logo scrolling on desktop and phone
-- [ ] Add more official platform logos (waiting on owner to confirm platforms)
+- [x] Add official LinkedIn, ManyReach, OpenAI and Zapier assets and verify the expanded slow slider

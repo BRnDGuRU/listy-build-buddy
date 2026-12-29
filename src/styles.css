@@ -483,7 +483,7 @@
 .trust-logo-track {
   display: flex;
   width: max-content;
-  animation: trust-logo-scroll 75s linear infinite;
+  animation: trust-logo-scroll 150s linear infinite;
 }
 
 .trust-logo-group {

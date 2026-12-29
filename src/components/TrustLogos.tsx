@@ -6,8 +6,12 @@ import googleAdsLogo from "@/assets/logos/google-ads.svg.asset.json";
 import googleLogo from "@/assets/logos/google.svg.asset.json";
 import highLevelLogo from "@/assets/logos/highlevel.png.asset.json";
 import hubspotLogo from "@/assets/logos/hubspot.svg.asset.json";
+import linkedinLogo from "@/assets/logos/linkedin.png.asset.json";
+import manyreachLogo from "@/assets/logos/manyreach.svg.asset.json";
 import metaLogo from "@/assets/logos/meta.svg.asset.json";
+import openaiLogo from "@/assets/logos/openai.svg.asset.json";
 import trustpilotLogo from "@/assets/logos/trustpilot.svg.asset.json";
+import zapierLogo from "@/assets/logos/zapier.svg.asset.json";
 
 type BrandLogoProps = {
   src: string;
@@ -129,6 +133,27 @@ const PLATFORM_LOGOS = [
   { name: "HubSpot", logo: <HubSpotLogo /> },
   { name: "Google Ads", logo: <GoogleAdsLogo /> },
   { name: "Meta", logo: <MetaLogo /> },
+  {
+    name: "LinkedIn",
+    logo: <BrandLogo src={linkedinLogo.url} alt="LinkedIn" width={2212} height={540} className="h-[27px]" />,
+  },
+  {
+    name: "ManyReach",
+    logo: (
+      <span role="img" aria-label="ManyReach" className="inline-flex items-center gap-2">
+        <img src={manyreachLogo.url} alt="" width={22} height={22} loading="eager" fetchPriority="low" decoding="async" className="size-7 shrink-0 object-contain" />
+        <span aria-hidden="true" className="text-[18px] font-semibold tracking-[-0.03em] text-foreground">ManyReach</span>
+      </span>
+    ),
+  },
+  {
+    name: "OpenAI",
+    logo: <BrandLogo src={openaiLogo.url} alt="OpenAI" width={1212} height={542} className="h-[64px]" />,
+  },
+  {
+    name: "Zapier",
+    logo: <BrandLogo src={zapierLogo.url} alt="Zapier" width={244} height={66} className="h-[28px]" />,
+  },
 ];
 
 function PlatformSlider() {
