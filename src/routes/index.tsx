@@ -836,7 +836,7 @@ function Hero() {
                 <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-primary-soft text-primary"><Workflow className="size-5" aria-hidden="true" /></span>
                 <div className="min-w-0">
                   <strong className="block font-display text-sm font-bold text-foreground sm:text-base">Consulting Rev Engine™</strong>
-                  <span className="text-xs text-muted-foreground">Interactive workflow · Illustrative examples</span>
+                  <span className="text-xs text-muted-foreground">The right buyers. Relevant replies. One connected pipeline.</span>
                 </div>
               </div>
               <div className="flex flex-wrap items-center gap-2">
@@ -905,6 +905,18 @@ function Hero() {
                 <span className="hidden sm:inline">03</span> Complimentary GHL CRM
                 {tabProgress("infra")}
               </button>
+            </div>
+
+            <div data-testid="engine-value-intro" className="border-b border-border/70 bg-soft/40 px-5 py-5 sm:px-8 sm:py-6">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
+                {activeTab === "scraping" ? "01 / Reach the right buyers" : activeTab === "replies" ? "02 / Keep conversations moving" : "03 / See your pipeline clearly"}
+              </p>
+              <h3 className="mt-2 font-display text-xl font-bold leading-tight tracking-tight text-foreground sm:text-2xl">
+                {activeTab === "scraping" ? "Your expertise. In front of the right decision-makers." : activeTab === "replies" ? "Turn buyer interest into a clear next step." : "From first reply to appointment. All in one place."}
+              </h3>
+              <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
+                {activeTab === "scraping" ? "Targeted LinkedIn outreach and founder content, built around your US consulting niche." : activeTab === "replies" ? "AI-assisted replies, intent classification and follow-ups connect interested buyers to your calendar." : "Your complimentary GHL CRM connects conversations, follow-ups and opportunities with real-time reporting."}
+              </p>
             </div>
 
             {/* Tab 1: AI Scraping & Lead Enrichment */}
@@ -986,9 +998,10 @@ function Hero() {
                       <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground font-display">
                         Outreach Engine
                       </span>
-                      <strong className="mt-3 block font-display text-3xl font-black tracking-tight text-primary sm:text-4xl">
-                        <CountUp to={10} animate={animate} />+ Accounts
+                      <strong className="mt-3 block font-display text-5xl font-bold tracking-tight text-primary">
+                        <CountUp to={10} animate={animate} />+
                       </strong>
+                      <span className="mt-1 block text-sm font-semibold text-foreground">LinkedIn accounts</span>
                       <p className="mt-1 text-xs text-muted-foreground">
                         ICP prospecting and founder content for your US consulting niche.
                       </p>
@@ -1010,7 +1023,7 @@ function Hero() {
                     </div>
                     <div className="mt-5 rounded-xl bg-card/80 p-3 text-center">
                       <span className="text-xs font-bold text-primary">
-                        LinkedIn Outreach + AI Replies + GHL CRM
+                        Reach the right buyers. Build relevant conversations.
                       </span>
                     </div>
                   </div>
@@ -1092,9 +1105,10 @@ function Hero() {
                       <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground font-display">
                         Reply Workflow
                       </span>
-                      <strong className="mt-2 block font-display text-3xl font-black text-primary">
+                      <strong className="mt-3 block font-display text-5xl font-bold tracking-tight text-primary">
                         24/7
                       </strong>
+                      <span className="mt-1 block text-sm font-semibold text-foreground">AI reply support</span>
                       <p className="mt-1 text-xs text-muted-foreground">
                         Instant classification, objection handling &amp; routing.
                       </p>
@@ -1187,11 +1201,12 @@ function Hero() {
                       <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground font-display">
                         Quarterly Commitment
                       </span>
-                      <strong className="mt-2 block font-display text-3xl font-black text-primary">
-                        <CountUp to={10} animate={animate} /> Appointments
+                      <strong className="mt-3 block font-display text-5xl font-bold tracking-tight text-primary">
+                        <CountUp to={10} animate={animate} />
                       </strong>
+                      <span className="mt-1 block text-sm font-semibold text-foreground">Qualified appointments per quarter</span>
                       <p className="mt-1 text-xs text-muted-foreground">
-                        Qualified appointments per quarter, tracked in your complimentary GHL CRM.
+                        Our commitment, tracked in your complimentary GHL CRM. Not a sample client result.
                       </p>
 
                       <div className="mt-4 space-y-2 border-t border-border pt-3 text-xs">
@@ -1218,6 +1233,18 @@ function Hero() {
                 </div>
               </div>
             )}
+            <div className="flex flex-col gap-4 border-t border-border bg-soft/50 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+              <div className="flex min-w-0 items-start gap-2.5">
+                <Workflow className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold text-foreground">One partner builds, manages and scales your pipeline.</p>
+                  <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">Illustrative workflow only. Names, replies and statuses are examples, not client results.</p>
+                </div>
+              </div>
+              <a href={BOOKING_URL} target="_blank" rel="noreferrer" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-primary/25 bg-card px-4 text-xs font-semibold text-primary transition-colors hover:border-primary hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+                Discuss your consulting pipeline <ArrowUpRight className="size-4" aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </div>
       </div>

@@ -30,3 +30,5 @@
 - [x] Relocate trust area below the opening preview and verify visible slow motion, pause/resume and reduced-motion playback
 - [x] Remove Play prompt, make three trust icons prominent, and improve detailed preview presentation
 - [x] Verify automatic slow logo motion, all preview tabs and clean layout at desktop, preview and phone sizes
+- [x] Clarify each preview's value with a concise outcome heading, readable metrics and an example disclaimer
+- [x] Verify the refined value showcase across all tabs on desktop, preview size and phone
