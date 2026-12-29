@@ -6,18 +6,6 @@ import brndGuruLogo from "@/assets/brndguru-logo.png.asset.json";
 
 const BOOKING_URL = "https://www.brndgurumedia.com/widget/bookings/brndguru";
 
-/** A company detail the owner still has to supply. Shown highlighted so it cannot be missed. */
-export function Fill({ children }: { children: ReactNode }) {
-  return (
-    <mark
-      data-testid="legal-placeholder"
-      className="rounded-md border border-primary/40 bg-primary/15 px-1.5 py-0.5 font-semibold text-foreground"
-    >
-      [ADD: {children}]
-    </mark>
-  );
-}
-
 export function LegalSection({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="mt-10">
@@ -74,13 +62,6 @@ export function LegalLayout({
         </Link>
         <h1 className="mt-4 font-display text-4xl font-bold leading-tight md:text-5xl">{title}</h1>
         <p className="mt-4 text-base leading-7 text-muted-foreground">{intro}</p>
-        <p
-          data-testid="legal-draft-note"
-          className="mt-6 rounded-2xl border border-primary/40 bg-primary/10 p-4 text-sm leading-6 text-foreground"
-        >
-          <strong>Draft.</strong> Details highlighted like <Fill>example</Fill> are still to be
-          completed by Brnd Guru.
-        </p>
         {children}
       </article>
 

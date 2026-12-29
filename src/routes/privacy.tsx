@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { Fill, LegalLayout, LegalSection } from "@/components/LegalLayout";
+import { LegalLayout, LegalSection } from "@/components/LegalLayout";
 
 export const Route = createFileRoute("/privacy")({
   head: () => ({
@@ -11,7 +11,6 @@ export const Route = createFileRoute("/privacy")({
         content:
           "How Brnd Guru handles information from visitors to this website and from consulting firms that enquire about Consulting Rev Engine™.",
       },
-      { name: "robots", content: "noindex" },
       { property: "og:title", content: "Privacy Policy | Brnd Guru" },
       {
         property: "og:description",
@@ -26,29 +25,12 @@ export const Route = createFileRoute("/privacy")({
 
 function PrivacyPage() {
   return (
-    <LegalLayout
-      title="Privacy Policy"
-      intro={
-        <>
-          This policy explains what information this website records and how Brnd Guru uses
-          information you share when you enquire about our services. Last updated:{" "}
-          <Fill>date this policy takes effect</Fill>.
-        </>
-      }
-    >
-      <LegalSection title="1. Who we are">
+    <LegalLayout title="Privacy Policy" intro={<>Last updated December 29, 2026</>}>
+      <LegalSection title="1. Introduction">
         <p>
-          This website is operated by <Fill>registered company name</Fill>, trading as Brnd Guru,
-          registered in <Fill>country of registration</Fill> under company number{" "}
-          <Fill>company registration number</Fill>, with its registered office at{" "}
-          <Fill>registered office address</Fill>.
-        </p>
-        <p>
-          For any privacy question or request, email{" "}
-          <a href="mailto:admin@brndguru.com">admin@brndguru.com</a>.
-        </p>
-        <p>
-          Data protection registration: <Fill>ICO registration number, or “not applicable”</Fill>.
+          Brnd Guru (&quot;we&quot;, &quot;us&quot;, &quot;our&quot;) operates this website (the
+          &quot;Site&quot;). This Privacy Policy explains what information we collect when you
+          use the Site, why we collect it, and how it is used.
         </p>
       </LegalSection>
 
@@ -124,46 +106,35 @@ function PrivacyPage() {
         </ul>
       </LegalSection>
 
-      <LegalSection title="6. Who we share information with">
+      <LegalSection title="6. Data sharing">
         <p>
-          We do not sell your information. We share it only with the service providers that help
-          us run the business: our CRM and booking platform (GoHighLevel), our email provider{" "}
-          <Fill>email provider, e.g. Google Workspace</Fill>, and our website host (Lovable).{" "}
-          <Fill>any other tools that hold enquiry or client data</Fill>
+          We do not sell your personal information. We may share information with service
+          providers who help us operate the Site and respond to you, such as our CRM and booking
+          platform (GoHighLevel), our email provider and our website host (Lovable), solely for
+          the purpose of providing those services to us. We do not share your information with
+          third parties for their own marketing purposes.
         </p>
       </LegalSection>
 
-      <LegalSection title="7. How long we keep it">
+      <LegalSection title="7. Your rights">
         <p>
-          Enquiry and booking details are kept for{" "}
-          <Fill>retention period for enquiries, e.g. 24 months</Fill> after our last contact, and
-          client records for <Fill>retention period for client records, e.g. 6 years</Fill>.
+          You may request access to, correction of, or deletion of the personal information
+          you&apos;ve shared with us by emailing{" "}
+          <a href="mailto:admin@brndguru.com">admin@brndguru.com</a>.
         </p>
       </LegalSection>
 
-      <LegalSection title="8. International transfers">
+      <LegalSection title="8. Changes to this policy">
         <p>
-          Brnd Guru serves firms in the United States and works with providers that may store data
-          outside your country. <Fill>where your data is stored and the safeguards used</Fill>
+          We may update this Privacy Policy from time to time. The &quot;last updated&quot; date
+          at the top of this page reflects the most recent version.
         </p>
       </LegalSection>
 
-      <LegalSection title="9. Your rights">
+      <LegalSection title="9. Contact us">
         <p>
-          Depending on where you live, you may ask us for a copy of the information we hold about
-          you, ask us to correct or delete it, or object to how we use it. Email{" "}
-          <a href="mailto:admin@brndguru.com">admin@brndguru.com</a> and we will respond within{" "}
-          <Fill>response time, e.g. 30 days</Fill>.
-        </p>
-        <p>
-          You may also complain to your data protection authority:{" "}
-          <Fill>supervisory authority, e.g. the UK Information Commissioner’s Office</Fill>.
-        </p>
-      </LegalSection>
-
-      <LegalSection title="10. Changes to this policy">
-        <p>
-          We will post any update on this page and change the date at the top.
+          Questions about this policy or your information can be sent to{" "}
+          <a href="mailto:admin@brndguru.com">admin@brndguru.com</a>.
         </p>
       </LegalSection>
     </LegalLayout>
