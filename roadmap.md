@@ -17,4 +17,5 @@
 - [x] Capacity line: 5 firms onboarded per month
 - [ ] Add a client proof section once the owner sends real results, reviews or screenshots
 - [ ] Rating source for the 4.9/5 claim (waiting on owner)
-- [ ] Privacy Policy and Terms pages (need the company's legal and contact details)
+- [x] Privacy Policy and Terms pages built with marked placeholders, linked in the footer
+- [ ] Fill the legal-page placeholders once the owner sends company details, then remove the draft note and the noindex tag on /privacy and /terms

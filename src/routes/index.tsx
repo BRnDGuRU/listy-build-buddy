@@ -1407,7 +1407,7 @@ function InvestmentSection() {
                     </p>
                     <a
                       href="#variable-costs"
-                      className="mt-4 inline-block text-sm font-semibold text-primary underline underline-offset-4"
+                      className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4"
                     >
                       Explore the $150–$2,000+ scale slider →
                     </a>
@@ -2394,7 +2394,7 @@ function Footer() {
                   href={BOOKING_URL}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 font-semibold text-primary"
+                  className="inline-flex min-h-11 items-center gap-1 font-semibold text-primary"
                 >
                   Book a call <ArrowUpRight className="size-3.5" />
                 </a>
@@ -2402,10 +2402,20 @@ function Footer() {
             </ul>
           </nav>
         </div>
-        <p className="mt-10 border-t border-border pt-6 text-xs text-muted-foreground">
-          © 2026 Brnd Guru. All product trademarks, names, logos, and brands are property of their
-          respective owners.
-        </p>
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-border pt-6 text-xs text-muted-foreground">
+          <p>
+            © 2026 Brnd Guru. All product trademarks, names, logos, and brands are property of
+            their respective owners.
+          </p>
+          <nav aria-label="Legal" className="flex gap-6">
+            <Link to="/privacy" className="inline-flex min-h-11 items-center hover:text-primary">
+              Privacy Policy
+            </Link>
+            <Link to="/terms" className="inline-flex min-h-11 items-center hover:text-primary">
+              Terms
+            </Link>
+          </nav>
+        </div>
       </div>
     </footer>
   );
