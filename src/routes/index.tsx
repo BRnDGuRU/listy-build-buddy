@@ -814,11 +814,16 @@ function Hero() {
           </div>
         </div>
         {/* ListKit-Style Interactive Showcase Window */}
-        <div className="w-full max-w-[1040px]">
+        <div className="engine-showcase w-full max-w-[1160px]">
+          <div className="mb-6 text-center sm:mb-8">
+            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-primary">Inside your consulting growth engine</span>
+            <h2 className="mt-3 font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">Not disconnected tools. One connected pipeline.</h2>
+            <p className="mt-2 text-sm text-muted-foreground">Explore how we turn the right buyers into your next sales conversation.</p>
+          </div>
           <div
             ref={previewRef}
             data-testid="engine-preview"
-            className="hero-preview overflow-hidden rounded-3xl border border-border bg-card shadow-card"
+            className="hero-preview engine-product-window overflow-hidden rounded-3xl border border-border bg-card shadow-card"
             onMouseEnter={() => setHovered(true)}
             onMouseLeave={() => setHovered(false)}
             onPointerMove={(event) => {
@@ -858,21 +863,18 @@ function Hero() {
               </div>
             </div>
 
-            {/* Interactive Tab Controls */}
-            <div role="tablist" aria-label="Engine workflow" className="grid grid-cols-3 border-b border-border bg-card text-center text-xs font-bold sm:text-sm">
+            <div className="engine-workspace">
+            {/* Interactive feature navigation */}
+            <div role="tablist" aria-label="Engine workflow" className="engine-feature-nav">
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeTab === "scraping"}
                 onClick={() => pickTab("scraping")}
-                className={`relative flex min-w-0 flex-col items-center justify-center gap-1 border-b-2 px-1 py-3.5 sm:flex-row sm:gap-2 transition-all ${
-                  activeTab === "scraping"
-                    ? "border-primary bg-primary-soft/30 text-primary font-bold"
-                    : "border-transparent text-muted-foreground hover:text-foreground"
-                }`}
+                className={`engine-feature-tab ${activeTab === "scraping" ? "is-active" : ""}`}
               >
                 <Linkedin className="size-5 shrink-0" aria-hidden="true" />
-                <span className="hidden sm:inline">01</span> LinkedIn Outreach
+                <span className="min-w-0"><span className="block">LinkedIn Outreach</span><span className="engine-feature-detail">01 · Reach your ideal buyers</span></span><ArrowUpRight className="engine-feature-arrow size-4" aria-hidden="true" />
                 {tabProgress("scraping")}
               </button>
               <button
@@ -880,14 +882,10 @@ function Hero() {
                 role="tab"
                 aria-selected={activeTab === "replies"}
                 onClick={() => pickTab("replies")}
-                className={`relative flex min-w-0 flex-col items-center justify-center gap-1 border-b-2 px-1 py-3.5 sm:flex-row sm:gap-2 transition-all ${
-                  activeTab === "replies"
-                    ? "border-primary bg-primary-soft/30 text-primary font-bold"
-                    : "border-transparent text-muted-foreground hover:text-foreground"
-                }`}
+                className={`engine-feature-tab ${activeTab === "replies" ? "is-active" : ""}`}
               >
                 <Bot className="size-5 shrink-0" aria-hidden="true" />
-                <span className="hidden sm:inline">02</span> AI Reply Agent
+                <span className="min-w-0"><span className="block">AI Reply Agent</span><span className="engine-feature-detail">02 · Turn interest into action</span></span><ArrowUpRight className="engine-feature-arrow size-4" aria-hidden="true" />
                 {tabProgress("replies")}
               </button>
               <button
@@ -895,19 +893,15 @@ function Hero() {
                 role="tab"
                 aria-selected={activeTab === "infra"}
                 onClick={() => pickTab("infra")}
-                className={`relative flex min-w-0 flex-col items-center justify-center gap-1 border-b-2 px-1 py-3.5 sm:flex-row sm:gap-2 transition-all ${
-                  activeTab === "infra"
-                    ? "border-primary bg-primary-soft/30 text-primary font-bold"
-                    : "border-transparent text-muted-foreground hover:text-foreground"
-                }`}
+                className={`engine-feature-tab ${activeTab === "infra" ? "is-active" : ""}`}
               >
                 <Database className="size-5 shrink-0" aria-hidden="true" />
-                <span className="hidden sm:inline">03</span> Complimentary GHL CRM
+                <span className="min-w-0"><span className="block">Complimentary GHL CRM</span><span className="engine-feature-detail">03 · Keep every opportunity connected</span></span><ArrowUpRight className="engine-feature-arrow size-4" aria-hidden="true" />
                 {tabProgress("infra")}
               </button>
             </div>
 
-            <div data-testid="engine-value-intro" className="border-b border-border/70 bg-soft/40 px-5 py-5 sm:px-8 sm:py-6">
+            <div data-testid="engine-value-intro" className="engine-feature-intro">
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
                 {activeTab === "scraping" ? "01 / Reach the right buyers" : activeTab === "replies" ? "02 / Keep conversations moving" : "03 / See your pipeline clearly"}
               </p>
@@ -921,9 +915,9 @@ function Hero() {
 
             {/* Tab 1: AI Scraping & Lead Enrichment */}
             {activeTab === "scraping" && (
-              <div key={contentKey} className="min-w-0 p-4 sm:p-8 animate-in fade-in duration-300">
-                <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)]">
-                  <div className="min-w-0 lg:col-span-2 space-y-3">
+              <div key={contentKey} className="engine-dashboard min-w-0 animate-in fade-in duration-300">
+                <div className="engine-dashboard-grid grid min-w-0 gap-4">
+                  <div className="min-w-0 space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-sm font-bold text-foreground font-display">
                         US Consulting Buyer Outreach
@@ -1033,9 +1027,9 @@ function Hero() {
 
             {/* Tab 2: AI Reply Agent */}
             {activeTab === "replies" && (
-              <div key={contentKey} className="min-w-0 p-4 sm:p-8 animate-in fade-in duration-300">
-                <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)]">
-                  <div className="min-w-0 lg:col-span-2 space-y-3">
+              <div key={contentKey} className="engine-dashboard min-w-0 animate-in fade-in duration-300">
+                <div className="engine-dashboard-grid grid min-w-0 gap-4">
+                  <div className="min-w-0 space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground font-display">
                         Example Buyer Replies &amp; AI Classification
@@ -1140,9 +1134,9 @@ function Hero() {
 
             {/* Tab 3: Complimentary GHL CRM */}
             {activeTab === "infra" && (
-              <div key={contentKey} className="min-w-0 p-4 sm:p-8 animate-in fade-in duration-300">
-                <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)]">
-                  <div className="lg:col-span-2 space-y-4">
+              <div key={contentKey} className="engine-dashboard min-w-0 animate-in fade-in duration-300">
+                <div className="engine-dashboard-grid grid min-w-0 gap-4">
+                  <div className="space-y-4">
                     <div className="flex items-center justify-between gap-3">
                       <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground font-display">
                         Complimentary GHL CRM · Example Pipeline
@@ -1152,7 +1146,7 @@ function Hero() {
                       </span>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                    <div className="engine-pipeline-grid grid grid-cols-2 gap-3">
                       {[
                         {
                           stage: "New Conversations",
@@ -1171,7 +1165,7 @@ function Hero() {
                           style={rowDelay(index)}
                           className="hero-row-in hero-preview-row min-w-0 rounded-2xl border border-border bg-card p-4 text-xs"
                         >
-                          <span className="mb-3 grid size-9 place-items-center rounded-lg bg-primary-soft text-primary"><card.Icon className="size-4" aria-hidden="true" /></span>
+                          <div className="mb-3 flex items-center justify-between"><span className="grid size-9 place-items-center rounded-lg bg-primary-soft text-primary"><card.Icon className="size-4" aria-hidden="true" /></span><span className="font-display text-xs font-semibold text-muted-foreground/60">0{index + 1}</span></div>
                           <div className="flex items-center justify-between gap-2">
                             <span className="min-w-0 text-xs font-semibold text-foreground">
                               {card.stage}
@@ -1233,6 +1227,7 @@ function Hero() {
                 </div>
               </div>
             )}
+            </div>
             <div className="flex flex-col gap-4 border-t border-border bg-soft/50 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
               <div className="flex min-w-0 items-start gap-2.5">
                 <Workflow className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />

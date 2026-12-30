@@ -32,3 +32,6 @@
 - [x] Verify automatic slow logo motion, all preview tabs and clean layout at desktop, preview and phone sizes
 - [x] Clarify each preview's value with a concise outcome heading, readable metrics and an example disclaimer
 - [x] Verify the refined value showcase across all tabs on desktop, preview size and phone
+
+- [x] Refine the value showcase into a feature-led SaaS-style presentation without changing the consulting offer
+- [x] Verify all three showcase views, motion controls and compact layouts
