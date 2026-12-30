@@ -32,8 +32,10 @@ import {
 } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
+import { BookingCalendar } from "@/components/BookingCalendar";
 import { Button } from "@/components/ui/button";
 const BOOKING_URL = "https://www.brndgurumedia.com/widget/bookings/brndguru";
+const BOOKING_ANCHOR = "#book-now";
 
 import brndGuruLogo from "@/assets/brndguru-logo.png.asset.json";
 import { TrustShowcase } from "@/components/TrustLogos";
@@ -433,7 +435,7 @@ const faqs = [
 function CtaButton({
   children = "Book Strategy Call",
   inverse = false,
-  href = BOOKING_URL,
+  href = BOOKING_ANCHOR,
 }: {
   children?: ReactNode;
   inverse?: boolean;
@@ -492,7 +494,7 @@ function Header() {
     <div className="sticky top-0 z-50 w-full transition-colors duration-200">
       {/* ListKit-style Top Announcement Bar */}
       <a
-        href={BOOKING_URL} target="_blank" rel="noreferrer"
+        href={BOOKING_ANCHOR}
         className="block w-full bg-primary px-4 py-2 text-center text-[12px] font-semibold leading-snug tracking-[-0.2px] text-primary-foreground transition-colors hover:bg-primary/90 sm:text-[13px]"
       >
         <strong>For US B2B Consulting Firms</strong> • Consulting Rev Engine™ in{" "}
@@ -519,7 +521,7 @@ function Header() {
               size="sm"
               className="hidden rounded-full bg-primary px-5 py-2.5 text-xs font-semibold text-primary-foreground shadow-soft transition-transform duration-200 hover:scale-[1.03] sm:inline-flex sm:text-sm"
             >
-              <a href={BOOKING_URL} target="_blank" rel="noreferrer">Book a Strategy Call →</a>
+              <a href={BOOKING_ANCHOR}>Book a Strategy Call →</a>
             </Button>
             <Button
               type="button"
@@ -562,7 +564,7 @@ function Header() {
                   size="lg"
                   className="w-full rounded-full bg-primary font-semibold text-primary-foreground shadow-soft"
                 >
-                  <a href={BOOKING_URL} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
+                  <a href={BOOKING_ANCHOR} onClick={() => setOpen(false)}>
                     Book a Strategy Call →
                   </a>
                 </Button>
@@ -822,7 +824,7 @@ function Hero() {
             <div className="flex flex-col items-center gap-2.5">
               <div className="flex flex-wrap items-center justify-center gap-3">
                 <a
-                  href={BOOKING_URL} target="_blank" rel="noreferrer"
+                  href={BOOKING_ANCHOR}
                   className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-primary bg-primary px-7 py-3.5 text-sm font-semibold leading-none tracking-[-0.03em] text-primary-foreground hero-glow-strong transition-all duration-150 hover:bg-primary/90 hover:scale-[1.02] sm:text-base"
                 >
                   Book a Strategy Call <ArrowRight className="size-4" />
@@ -1174,7 +1176,7 @@ function Hero() {
                   <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">Illustrative workflow only. Names, replies and statuses are examples, not client results.</p>
                 </div>
               </div>
-              <a href={BOOKING_URL} target="_blank" rel="noreferrer" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-primary/25 bg-card px-4 text-xs font-semibold text-primary transition-colors hover:border-primary hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              <a href={BOOKING_ANCHOR} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-primary/25 bg-card px-4 text-xs font-semibold text-primary transition-colors hover:border-primary hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
                 Discuss your consulting pipeline <ArrowUpRight className="size-4" aria-hidden="true" />
               </a>
             </div>
@@ -1473,7 +1475,7 @@ function SmallCta({ children = "Book a Strategy Call" }: { children?: ReactNode 
       asChild
       className="h-10 rounded-full px-5 text-sm font-semibold shadow-soft transition-transform duration-200 hover:-translate-y-0.5"
     >
-      <a href={BOOKING_URL} target="_blank" rel="noreferrer">{children}</a>
+      <a href={BOOKING_ANCHOR}>{children}</a>
     </Button>
   );
 }
@@ -1689,7 +1691,7 @@ function VariableCostsSection() {
                 asChild
                 className="mt-6 h-11 w-full rounded-full text-sm font-semibold shadow-soft"
               >
-                <a href={BOOKING_URL} target="_blank" rel="noreferrer">Discuss Email GTM</a>
+                <a href={BOOKING_ANCHOR}>Discuss Email GTM</a>
               </Button>
             </div>
           </div>
@@ -2163,7 +2165,7 @@ function EnginePillarsSection() {
               asChild
               className="mt-7 h-11 w-full rounded-full text-sm font-semibold shadow-soft"
             >
-              <a href={BOOKING_URL} target="_blank" rel="noreferrer">Book a Strategy Call</a>
+              <a href={BOOKING_ANCHOR}>Book a Strategy Call</a>
             </Button>
           </article>
         </Reveal>
@@ -2205,67 +2207,99 @@ function FaqSection() {
   );
 }
 
+const bookingSteps = [
+  {
+    title: "Pick a date and time",
+    detail: "Live availability, shown in your own time zone.",
+  },
+  {
+    title: "Add your details once",
+    detail: "Right inside the calendar. No extra forms, no back-and-forth.",
+  },
+  {
+    title: "Meet Shivanshu for 30 minutes",
+    detail: "We map your US consulting ICP together. No obligation.",
+  },
+];
+
 function FinalCta() {
-  const previewRows = techIntegrations[0]?.tools ?? [];
   return (
     <section id="strategy-call" className="bg-background pb-20 pt-4 md:pb-28">
-      <div className="page-container max-w-[1040px]">
+      <div className="page-container max-w-[1160px]">
         <Reveal scale>
-          <div className="relative overflow-hidden rounded-3xl border border-border bg-soft p-8 sm:p-12 lg:min-h-[440px]">
-            <div className="relative z-10 max-w-xl">
-              <p className="font-display text-xs font-bold uppercase tracking-widest text-primary">
-                Stop Chasing. Start Closing.
-              </p>
-              <h2 className="section-title mt-4">Let’s Build Your Consulting Pipeline.</h2>
-              <p className="mt-5 max-w-md text-sm leading-relaxed text-muted-foreground">
-                Map your US consulting ICP with Shivanshu Kumar, PM Consultant at Brnd Guru (UK). Add email or
-                retargeting only when it makes sense.
-              </p>
-              <div className="mt-7 flex flex-col items-start gap-3">
-                <CtaButton href={BOOKING_URL}>
-                  Book Your Strategy Call
-                </CtaButton>
+          <div
+            data-testid="booking-engine"
+            className="booking-engine relative overflow-hidden rounded-3xl border border-ink-border bg-ink text-primary-foreground shadow-card"
+          >
+            <div aria-hidden="true" className="booking-engine-glow" />
+            <div className="relative grid gap-8 p-5 sm:p-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-10 lg:p-10">
+              <div className="min-w-0 lg:py-2">
+                <p className="font-display text-xs font-bold uppercase tracking-widest text-primary">
+                  Stop Chasing. Start Closing.
+                </p>
+                <h2 className="section-title mt-4 text-primary-foreground">
+                  Let’s Build Your Consulting Pipeline.
+                </h2>
+                <p className="mt-5 max-w-md text-sm leading-relaxed text-ink-muted">
+                  Map your US consulting ICP with Shivanshu Kumar, PM Consultant at Brnd Guru (UK). Add email or
+                  retargeting only when it makes sense.
+                </p>
+
+                <ol className="booking-steps mt-8 space-y-0">
+                  {bookingSteps.map((step, index) => (
+                    <li key={step.title} className="booking-step relative flex gap-4 pb-6 last:pb-0">
+                      <span className="relative z-10 grid size-9 shrink-0 place-items-center rounded-full border border-primary/50 bg-ink-card font-display text-sm font-bold text-primary">
+                        {index + 1}
+                      </span>
+                      <div className="min-w-0 pt-1">
+                        <strong className="block font-display text-base font-bold">{step.title}</strong>
+                        <span className="mt-1 block text-sm leading-relaxed text-ink-muted">{step.detail}</span>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+
+                <div className="mt-8 flex flex-wrap gap-2 text-xs font-semibold">
+                  {["30 Min Strategy Call", "No Obligation", "5 Firms Onboarded Per Month"].map((item) => (
+                    <span
+                      key={item}
+                      className="inline-flex items-center gap-1.5 rounded-full border border-ink-border bg-ink-card px-3 py-1.5"
+                    >
+                      <Check className="size-3.5 text-primary" /> {item}
+                    </span>
+                  ))}
+                </div>
                 <Link
                   to="/deck"
-                  className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4"
+                  className="mt-5 inline-flex min-h-11 items-center text-sm font-semibold text-brand-light underline underline-offset-4"
                 >
                   Not ready to talk? View the sales deck
                 </Link>
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
-                  <span className="flex items-center gap-1.5">
-                    <Check className="size-3.5 text-primary" /> 30 Min Strategy Call
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <Check className="size-3.5 text-primary" /> No Obligation
-                  </span>
-                  <span className="flex items-center gap-1.5">
-                    <Check className="size-3.5 text-primary" /> 5 Firms Onboarded Per Month
-                  </span>
-                </div>
               </div>
-            </div>
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -bottom-16 -right-24 hidden w-[560px] -rotate-6 rounded-2xl border border-border bg-card p-5 shadow-card lg:block"
-            >
-              <p className="font-display text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                Consulting Rev Engine™ · Pipeline
-              </p>
-              <div className="mt-4 space-y-2.5">
-                {previewRows.map((tool) => (
-                  <div
-                    key={tool.name}
-                    className="flex items-center justify-between gap-3 rounded-xl border border-border bg-soft p-3"
-                  >
-                    <div>
-                      <strong className="block font-display text-sm font-bold">{tool.name}</strong>
-                      <span className="text-xs text-muted-foreground">{tool.role}</span>
+
+              <div id="book-now" className="min-w-0 scroll-mt-36">
+                <div className="overflow-hidden rounded-2xl border border-ink-border bg-ink-card">
+                  <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-ink-border px-4 py-3">
+                    <div className="flex min-w-0 items-center gap-2.5">
+                      <span className="relative flex size-2.5 shrink-0">
+                        <span className="absolute inline-flex size-full rounded-full bg-success opacity-70 motion-safe:animate-ping" />
+                        <span className="relative inline-flex size-2.5 rounded-full bg-success" />
+                      </span>
+                      <span className="truncate font-display text-sm font-bold">
+                        Live calendar<span className="hidden sm:inline"> · Choose your slot</span>
+                      </span>
                     </div>
-                    <span className="rounded-full bg-primary-soft px-2.5 py-0.5 text-xs font-semibold text-primary">
-                      {tool.badge}
-                    </span>
+                    <a
+                      href={BOOKING_URL}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex min-h-11 shrink-0 items-center gap-1 text-xs font-semibold text-ink-muted hover:text-primary-foreground"
+                    >
+                      Open in new tab <ArrowUpRight className="size-3.5" />
+                    </a>
                   </div>
-                ))}
+                  <BookingCalendar url={BOOKING_URL} />
+                </div>
               </div>
             </div>
           </div>
@@ -2397,9 +2431,7 @@ function MobileBookingBar() {
       }`}
     >
       <a
-        href={BOOKING_URL}
-        target="_blank"
-        rel="noreferrer"
+        href={BOOKING_ANCHOR}
         tabIndex={visible ? 0 : -1}
         className="flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-primary px-6 text-sm font-bold text-primary-foreground shadow-soft"
       >

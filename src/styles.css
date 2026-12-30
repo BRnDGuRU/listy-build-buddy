@@ -1127,3 +1127,23 @@ section[id],
   .engine-product-window > :last-child p { line-height: 1.6; }
   .engine-product-window > :last-child > a { width: 100%; min-height: 48px; }
 }
+
+/* Booking engine: dark console around the embedded GHL calendar */
+.booking-engine-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(520px 320px at 0% 0%, color-mix(in oklab, var(--primary) 26%, transparent), transparent 70%),
+    radial-gradient(420px 300px at 100% 100%, color-mix(in oklab, var(--primary) 14%, transparent), transparent 70%);
+}
+.booking-step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: 1.125rem;
+  top: 2.25rem;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(var(--primary), var(--ink-border));
+  opacity: 0.6;
+}
