@@ -1,5 +1,5 @@
 import { Building2, Headset, Pause, RotateCcw, ShieldCheck } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 import clutchLogo from "@/assets/logos/clutch.svg.asset.json";
 import googleAdsLogo from "@/assets/logos/google-ads.svg.asset.json";
@@ -157,19 +157,8 @@ const PLATFORM_LOGOS = [
 ];
 
 function PlatformSlider() {
-  const [playing, setPlaying] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
-
-  useEffect(() => {
-    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const syncMotion = () => {
-      setReducedMotion(preference.matches);
-      setPlaying(!preference.matches);
-    };
-    syncMotion();
-    preference.addEventListener("change", syncMotion);
-    return () => preference.removeEventListener("change", syncMotion);
-  }, []);
+  // Owner rule: the strip always starts moving by itself, on every device.
+  const [playing, setPlaying] = useState(true);
 
   return (
     <div className="w-full min-w-0">
@@ -178,9 +167,6 @@ function PlatformSlider() {
           Platforms we work with
         </span>
         <div className="flex items-center gap-2">
-          {reducedMotion && !playing && (
-            <span className="text-[11px] text-muted-foreground">Reduced motion enabled</span>
-          )}
           <button
           type="button"
           aria-label={playing ? "Pause platform logo slider" : "Resume platform logo slider"}

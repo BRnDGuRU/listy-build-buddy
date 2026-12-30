@@ -770,8 +770,8 @@ section[id],
   .hero-preview::before {
     display: none;
   }
-  /* Only explicit playback opts this slider back into motion. */
-  .trust-logo-track[data-playing="true"] {
+  /* Owner rule: the platform logo strip slides on every device; the pause button stops it. */
+  .trust-logo-track {
     animation-duration: 60s !important;
   }
 }
