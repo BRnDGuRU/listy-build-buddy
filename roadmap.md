@@ -39,3 +39,6 @@
 - [x] Check the refined showcase on desktop, compact preview and phone
 - [x] Improve mobile showcase hierarchy, readable navigation and comfortable card spacing
 - [x] Verify mobile views, touch targets, motion controls and desktop preservation
+
+- [x] Balance showcase columns, clean repeated labels and align all three views
+- [x] Verify refined showcase on desktop, compact preview and phone

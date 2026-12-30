@@ -896,7 +896,7 @@ function Hero() {
                 className={`engine-feature-tab ${activeTab === "infra" ? "is-active" : ""}`}
               >
                 <Database className="size-5 shrink-0" aria-hidden="true" />
-                <span className="min-w-0"><span className="block">Complimentary GHL CRM</span><span className="engine-feature-detail">03 · Keep every opportunity connected</span></span><ArrowUpRight className="engine-feature-arrow size-4" aria-hidden="true" />
+                <span className="min-w-0"><span className="block">Complimentary GHL CRM</span><span className="engine-feature-detail">03 · Connect your pipeline</span></span><ArrowUpRight className="engine-feature-arrow size-4" aria-hidden="true" />
                 {tabProgress("infra")}
               </button>
             </div>
@@ -917,13 +917,10 @@ function Hero() {
             {activeTab === "scraping" && (
               <div key={contentKey} className="engine-dashboard min-w-0 animate-in fade-in duration-300">
                 <div className="engine-dashboard-grid grid min-w-0 gap-4">
-                  <div className="min-w-0 space-y-3">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="engine-example-list min-w-0 space-y-3">
+                    <div className="engine-list-header flex flex-wrap items-center justify-between gap-2">
                       <span className="text-sm font-bold text-foreground font-display">
                         US Consulting Buyer Outreach
-                      </span>
-                      <span className="rounded-md border border-primary/30 bg-primary/10 px-2 py-0.5 text-xs font-bold text-primary font-display">
-                        ICP Matched
                       </span>
                     </div>
 
@@ -978,7 +975,7 @@ function Hero() {
                               {lead.tech}
                             </span>
                           </div>
-                          <span className="col-start-2 inline-flex w-fit shrink-0 items-center gap-1 rounded-full bg-success/10 px-2.5 py-1 text-[11px] font-semibold text-success sm:col-start-auto">
+                          <span className="engine-lead-status col-start-2 inline-flex w-fit shrink-0 items-center gap-1 rounded-full bg-success/10 px-2.5 py-1 text-[11px] font-semibold text-success sm:col-start-auto">
                             <CircleCheck className="size-3.5" aria-hidden="true" /> {lead.badge}
                           </span>
                         </div>
@@ -1000,7 +997,7 @@ function Hero() {
                         ICP prospecting and founder content for your US consulting niche.
                       </p>
 
-                      <div className="mt-5 space-y-3 border-t border-primary/15 pt-4 text-xs">
+                      <div className="engine-summary-details mt-5 space-y-3 border-t border-primary/15 pt-4 text-xs">
                         <div className="flex flex-wrap justify-between gap-x-2 gap-y-1">
                           <span className="text-muted-foreground">Buyer Targeting:</span>
                           <strong className="text-foreground">US Consulting ICP</strong>
@@ -1029,8 +1026,8 @@ function Hero() {
             {activeTab === "replies" && (
               <div key={contentKey} className="engine-dashboard min-w-0 animate-in fade-in duration-300">
                 <div className="engine-dashboard-grid grid min-w-0 gap-4">
-                  <div className="min-w-0 space-y-3">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="engine-example-list min-w-0 space-y-3">
+                    <div className="engine-list-header flex flex-wrap items-center justify-between gap-2">
                       <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground font-display">
                         Example Buyer Replies &amp; AI Classification
                       </span>
@@ -1040,7 +1037,7 @@ function Hero() {
                     <div className="space-y-3">
                       <div
                         style={rowDelay(0)}
-                        className="hero-row-in rounded-2xl border border-border bg-card p-5"
+                        className="hero-row-in hero-preview-row rounded-2xl border border-border bg-card p-5"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <span className="text-xs font-bold text-foreground">
@@ -1071,7 +1068,7 @@ function Hero() {
 
                       <div
                         style={rowDelay(1)}
-                        className="hero-row-in rounded-2xl border border-border bg-card p-5"
+                        className="hero-row-in hero-preview-row rounded-2xl border border-border bg-card p-5"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <span className="text-xs font-bold text-foreground">
@@ -1107,7 +1104,7 @@ function Hero() {
                         Instant classification, objection handling &amp; routing.
                       </p>
 
-                      <div className="mt-4 space-y-2 border-t border-border pt-3 text-xs">
+                      <div className="engine-summary-details mt-4 space-y-2 border-t border-border pt-3 text-xs">
                         <div className="flex flex-wrap justify-between gap-x-2 gap-y-1">
                           <span className="text-muted-foreground">Intent Classification:</span>
                           <strong className="text-foreground">AI Assisted</strong>
@@ -1136,8 +1133,8 @@ function Hero() {
             {activeTab === "infra" && (
               <div key={contentKey} className="engine-dashboard min-w-0 animate-in fade-in duration-300">
                 <div className="engine-dashboard-grid grid min-w-0 gap-4">
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between gap-3">
+                  <div className="engine-example-list min-w-0 space-y-4">
+                    <div className="engine-list-header flex items-center justify-between gap-3">
                       <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground font-display">
                         Complimentary GHL CRM · Example Pipeline
                       </span>
@@ -1203,7 +1200,7 @@ function Hero() {
                         Our commitment, tracked in your complimentary GHL CRM. Not a sample client result.
                       </p>
 
-                      <div className="mt-4 space-y-2 border-t border-border pt-3 text-xs">
+                      <div className="engine-summary-details mt-4 space-y-2 border-t border-border pt-3 text-xs">
                         <div className="flex flex-wrap justify-between gap-x-2 gap-y-1">
                           <span className="text-muted-foreground">Pipeline Tracking:</span>
                           <strong className="text-foreground">Connected</strong>
