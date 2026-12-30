@@ -42,3 +42,6 @@
 
 - [x] Balance showcase columns, clean repeated labels and align all three views
 - [x] Verify refined showcase on desktop, compact preview and phone
+
+- [x] Rebuild the showcase as a SaaS app view: app navigation, key-number tiles, buyer table and pipeline panels
+- [x] Verify the app view on desktop, preview size and phone

@@ -28,6 +28,7 @@ import {
   Users,
   Workflow,
   X,
+  type LucideIcon,
 } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
@@ -628,6 +629,52 @@ type HeroTab = "scraping" | "replies" | "infra";
 const heroTabOrder: HeroTab[] = ["scraping", "replies", "infra"];
 const rotatingSlots = ["done for you.", "built for you.", "fully managed."];
 
+const engineViews: { id: HeroTab; label: string; detail: string; Icon: LucideIcon }[] = [
+  { id: "scraping", label: "LinkedIn Outreach", detail: "Reach your ideal buyers", Icon: Linkedin },
+  { id: "replies", label: "AI Reply Agent", detail: "Turn interest into action", Icon: Bot },
+  { id: "infra", label: "Complimentary GHL CRM", detail: "Connect your pipeline", Icon: Database },
+];
+
+function EngineKpis({
+  Icon,
+  label,
+  value,
+  unit,
+  note,
+  details,
+}: {
+  Icon: LucideIcon;
+  label: string;
+  value: ReactNode;
+  unit: string;
+  note: string;
+  details: { label: string; value: string; good?: boolean }[];
+}) {
+  return (
+    <div className="engine-kpis">
+      <div className="engine-kpi engine-kpi-main">
+        <span className="engine-kpi-label">
+          <Icon className="size-4 text-primary" aria-hidden="true" /> {label}
+        </span>
+        <div className="engine-kpi-figure">
+          <strong>{value}</strong>
+          <span>{unit}</span>
+        </div>
+        <p>{note}</p>
+      </div>
+      {details.map((detail) => (
+        <div key={detail.label} className="engine-kpi">
+          <span className="engine-kpi-label">{detail.label}</span>
+          <strong className={detail.good ? "text-success" : "text-foreground"}>{detail.value}</strong>
+          <span className="engine-kpi-state" aria-hidden="true">
+            <CircleCheck className="size-3.5" />
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function Hero() {
   const [playing, setPlaying] = useState(false);
   const [motionOk, setMotionOk] = useState(false);
@@ -863,367 +910,257 @@ function Hero() {
               </div>
             </div>
 
-            <div className="engine-workspace">
-            {/* Interactive feature navigation */}
-            <div role="tablist" aria-label="Engine workflow" className="engine-feature-nav">
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeTab === "scraping"}
-                onClick={() => pickTab("scraping")}
-                className={`engine-feature-tab ${activeTab === "scraping" ? "is-active" : ""}`}
-              >
-                <Linkedin className="size-5 shrink-0" aria-hidden="true" />
-                <span className="min-w-0"><span className="block">LinkedIn Outreach</span><span className="engine-feature-detail">01 · Reach your ideal buyers</span></span><ArrowUpRight className="engine-feature-arrow size-4" aria-hidden="true" />
-                {tabProgress("scraping")}
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeTab === "replies"}
-                onClick={() => pickTab("replies")}
-                className={`engine-feature-tab ${activeTab === "replies" ? "is-active" : ""}`}
-              >
-                <Bot className="size-5 shrink-0" aria-hidden="true" />
-                <span className="min-w-0"><span className="block">AI Reply Agent</span><span className="engine-feature-detail">02 · Turn interest into action</span></span><ArrowUpRight className="engine-feature-arrow size-4" aria-hidden="true" />
-                {tabProgress("replies")}
-              </button>
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeTab === "infra"}
-                onClick={() => pickTab("infra")}
-                className={`engine-feature-tab ${activeTab === "infra" ? "is-active" : ""}`}
-              >
-                <Database className="size-5 shrink-0" aria-hidden="true" />
-                <span className="min-w-0"><span className="block">Complimentary GHL CRM</span><span className="engine-feature-detail">03 · Connect your pipeline</span></span><ArrowUpRight className="engine-feature-arrow size-4" aria-hidden="true" />
-                {tabProgress("infra")}
-              </button>
-            </div>
-
-            <div data-testid="engine-value-intro" className="engine-feature-intro">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
-                {activeTab === "scraping" ? "01 / Reach the right buyers" : activeTab === "replies" ? "02 / Keep conversations moving" : "03 / See your pipeline clearly"}
-              </p>
-              <h3 className="mt-2 font-display text-xl font-bold leading-tight tracking-tight text-foreground sm:text-2xl">
-                {activeTab === "scraping" ? "Your expertise. In front of the right decision-makers." : activeTab === "replies" ? "Turn buyer interest into a clear next step." : "From first reply to appointment. All in one place."}
-              </h3>
-              <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">
-                {activeTab === "scraping" ? "Targeted LinkedIn outreach and founder content, built around your US consulting niche." : activeTab === "replies" ? "AI-assisted replies, intent classification and follow-ups connect interested buyers to your calendar." : "Your complimentary GHL CRM connects conversations, follow-ups and opportunities with real-time reporting."}
-              </p>
-            </div>
-
-            {/* Tab 1: AI Scraping & Lead Enrichment */}
-            {activeTab === "scraping" && (
-              <div key={contentKey} className="engine-dashboard min-w-0 animate-in fade-in duration-300">
-                <div className="engine-dashboard-grid grid min-w-0 gap-4">
-                  <div className="engine-example-list min-w-0 space-y-3">
-                    <div className="engine-list-header flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-sm font-bold text-foreground font-display">
-                        US Consulting Buyer Outreach
+            <div className="engine-app">
+              {/* App-style navigation */}
+              <div className="engine-app-side">
+                <p className="engine-app-side-label">Your engine</p>
+                <div role="tablist" aria-label="Engine workflow" className="engine-app-nav">
+                  {engineViews.map((view) => (
+                    <button
+                      key={view.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={activeTab === view.id}
+                      onClick={() => pickTab(view.id)}
+                      className={`engine-feature-tab ${activeTab === view.id ? "is-active" : ""}`}
+                    >
+                      <span className="engine-feature-icon" aria-hidden="true">
+                        <view.Icon className="size-4" />
                       </span>
-                    </div>
+                      <span className="min-w-0">
+                        <span className="block">{view.label}</span>
+                        <span className="engine-feature-detail">{view.detail}</span>
+                      </span>
+                      {tabProgress(view.id)}
+                    </button>
+                  ))}
+                </div>
+                <p className="engine-app-side-note">
+                  <Database className="size-4 shrink-0 text-primary" aria-hidden="true" />
+                  <span>Complimentary GHL CRM included</span>
+                </p>
+              </div>
 
-                    <div className="space-y-2.5">
-                      {[
-                        {
-                          name: "Alex Vance",
-                          title: "Managing Partner",
-                          company: "Management Consulting (US)",
-                          email: "Sample consulting buyer",
-                          tech: "LinkedIn • ICP Prospecting",
-                          badge: "ICP Matched",
-                        },
-                        {
-                          name: "Elena Rostova",
-                          title: "Founder",
-                          company: "IT / Tech Consulting (US)",
-                          email: "Sample technology buyer",
-                          tech: "LinkedIn • Founder Content",
-                          badge: "Outreach Ready",
-                        },
-                        {
-                          name: "David Sterling",
-                          title: "Director",
-                          company: "HR & Operations Consulting (US)",
-                          email: "Sample operations buyer",
-                          tech: "LinkedIn • Follow-Up",
-                          badge: "ICP Matched",
-                        },
-                      ].map((lead, index) => (
-                        <div
-                          key={lead.email}
-                          style={rowDelay(index)}
-                          className="hero-row-in hero-preview-row grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-start gap-3 rounded-2xl border border-border bg-card p-4 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:items-center"
-                        >
-                          <span aria-hidden="true" className="grid size-11 shrink-0 place-items-center rounded-full bg-primary-soft font-display text-sm font-bold text-primary">
-                            {lead.name.split(" ").map((part) => part.charAt(0)).join("")}
-                          </span>
-                          <div className="min-w-0">
-                            <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                              <strong className="text-sm font-bold text-foreground font-display">
-                                {lead.name}
-                              </strong>
-                              <span className="text-xs text-muted-foreground">{lead.title}</span>
+              <div className="engine-app-main">
+                <div data-testid="engine-value-intro" className="engine-app-head">
+                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
+                    {activeTab === "scraping" ? "01 / Reach the right buyers" : activeTab === "replies" ? "02 / Keep conversations moving" : "03 / See your pipeline clearly"}
+                  </p>
+                  <h3 className="font-display font-bold text-foreground">
+                    {activeTab === "scraping" ? "Your expertise. In front of the right decision-makers." : activeTab === "replies" ? "Turn buyer interest into a clear next step." : "From first reply to appointment. All in one place."}
+                  </h3>
+                  <p className="text-muted-foreground">
+                    {activeTab === "scraping" ? "Targeted LinkedIn outreach and founder content, built around your US consulting niche." : activeTab === "replies" ? "AI-assisted replies, intent classification and follow-ups connect interested buyers to your calendar." : "Your complimentary GHL CRM connects conversations, follow-ups and opportunities with real-time reporting."}
+                  </p>
+                </div>
+
+                {/* View 1: LinkedIn Outreach */}
+                {activeTab === "scraping" && (
+                  <div key={contentKey} className="engine-view animate-in fade-in duration-300">
+                    <EngineKpis
+                      Icon={Target}
+                      label="Outreach Engine"
+                      value={<><CountUp to={10} animate={animate} />+</>}
+                      unit="LinkedIn accounts"
+                      note="ICP prospecting and founder content for your US consulting niche."
+                      details={[
+                        { label: "Buyer Targeting", value: "US Consulting ICP" },
+                        { label: "Founder Content", value: "Included" },
+                        { label: "GHL CRM", value: "Complimentary", good: true },
+                      ]}
+                    />
+                    <div className="engine-panel">
+                      <div className="engine-panel-head">
+                        <strong>US Consulting Buyer Outreach</strong>
+                        <span className="engine-panel-chip">Reach the right buyers. Build relevant conversations.</span>
+                      </div>
+                      <div className="engine-table">
+                        <div className="engine-table-head" aria-hidden="true">
+                          <span>Buyer</span>
+                          <span>Segment</span>
+                          <span>Channel</span>
+                          <span>Status</span>
+                        </div>
+                        {[
+                          {
+                            name: "Alex Vance",
+                            title: "Managing Partner",
+                            company: "Management Consulting (US)",
+                            email: "Sample consulting buyer",
+                            tech: "LinkedIn • ICP Prospecting",
+                            badge: "ICP Matched",
+                          },
+                          {
+                            name: "Elena Rostova",
+                            title: "Founder",
+                            company: "IT / Tech Consulting (US)",
+                            email: "Sample technology buyer",
+                            tech: "LinkedIn • Founder Content",
+                            badge: "Outreach Ready",
+                          },
+                          {
+                            name: "David Sterling",
+                            title: "Director",
+                            company: "HR & Operations Consulting (US)",
+                            email: "Sample operations buyer",
+                            tech: "LinkedIn • Follow-Up",
+                            badge: "ICP Matched",
+                          },
+                        ].map((lead, index) => (
+                          <div
+                            key={lead.email}
+                            style={rowDelay(index)}
+                            className="hero-row-in hero-preview-row engine-table-row"
+                          >
+                            <div className="engine-cell-buyer">
+                              <span aria-hidden="true" className="grid size-9 shrink-0 place-items-center rounded-full bg-primary-soft font-display text-xs font-bold text-primary">
+                                {lead.name.split(" ").map((part) => part.charAt(0)).join("")}
+                              </span>
+                              <div className="min-w-0">
+                                <strong className="block font-display text-sm font-bold text-foreground">{lead.name}</strong>
+                                <span className="block text-xs text-muted-foreground">{lead.title}</span>
+                              </div>
                             </div>
-                            <p className="text-xs text-muted-foreground break-words">
-                              {lead.company}
-                            </p>
-                            <p className="text-[11px] text-muted-foreground">{lead.email}</p>
-                            <span className="mt-2 inline-flex items-center gap-1.5 text-xs text-primary font-medium">
+                            <div className="engine-cell-segment min-w-0">
+                              <span className="block text-xs font-medium text-foreground">{lead.company}</span>
+                              <span className="block text-[11px] text-muted-foreground">{lead.email}</span>
+                            </div>
+                            <span className="engine-cell-channel inline-flex min-w-0 items-center gap-1.5 text-xs font-medium text-primary">
                               <Linkedin className="size-3.5 shrink-0" aria-hidden="true" />
                               {lead.tech}
                             </span>
-                          </div>
-                          <span className="engine-lead-status col-start-2 inline-flex w-fit shrink-0 items-center gap-1 rounded-full bg-success/10 px-2.5 py-1 text-[11px] font-semibold text-success sm:col-start-auto">
-                            <CircleCheck className="size-3.5" aria-hidden="true" /> {lead.badge}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="hero-preview-summary min-w-0 rounded-2xl border border-primary/20 p-5 flex flex-col justify-between sm:p-6">
-                    <div>
-                      <span className="mb-4 grid size-10 place-items-center rounded-xl bg-card text-primary"><Target className="size-5" aria-hidden="true" /></span>
-                      <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground font-display">
-                        Outreach Engine
-                      </span>
-                      <strong className="mt-3 block font-display text-5xl font-bold tracking-tight text-primary">
-                        <CountUp to={10} animate={animate} />+
-                      </strong>
-                      <span className="mt-1 block text-sm font-semibold text-foreground">LinkedIn accounts</span>
-                      <p className="mt-1 text-xs text-muted-foreground">
-                        ICP prospecting and founder content for your US consulting niche.
-                      </p>
-
-                      <div className="engine-summary-details mt-5 space-y-3 border-t border-primary/15 pt-4 text-xs">
-                        <div className="flex flex-wrap justify-between gap-x-2 gap-y-1">
-                          <span className="text-muted-foreground">Buyer Targeting:</span>
-                          <strong className="text-foreground">US Consulting ICP</strong>
-                        </div>
-                        <div className="flex flex-wrap justify-between gap-x-2 gap-y-1">
-                          <span className="text-muted-foreground">Founder Content:</span>
-                          <strong className="text-foreground">Included</strong>
-                        </div>
-                        <div className="flex flex-wrap justify-between gap-x-2 gap-y-1">
-                          <span className="text-muted-foreground">GHL CRM:</span>
-                          <strong className="text-success">Complimentary</strong>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="mt-5 rounded-xl bg-card/80 p-3 text-center">
-                      <span className="text-xs font-bold text-primary">
-                        Reach the right buyers. Build relevant conversations.
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Tab 2: AI Reply Agent */}
-            {activeTab === "replies" && (
-              <div key={contentKey} className="engine-dashboard min-w-0 animate-in fade-in duration-300">
-                <div className="engine-dashboard-grid grid min-w-0 gap-4">
-                  <div className="engine-example-list min-w-0 space-y-3">
-                    <div className="engine-list-header flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground font-display">
-                        Example Buyer Replies &amp; AI Classification
-                      </span>
-                      <span className="size-2 rounded-full bg-success animate-pulse" />
-                    </div>
-
-                    <div className="space-y-3">
-                      <div
-                        style={rowDelay(0)}
-                        className="hero-row-in hero-preview-row rounded-2xl border border-border bg-card p-5"
-                      >
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="text-xs font-bold text-foreground">
-                            Sample Buyer · Managing Partner
-                          </span>
-                          <span className="shrink-0 whitespace-nowrap rounded bg-success/20 px-2 py-0.5 text-xs font-bold text-success font-display">
-                            BOOKED DEMO
-                          </span>
-                        </div>
-                        <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                          &ldquo;We’re exploring support for our operations strategy. Let’s discuss
-                          how your consulting team can help.&rdquo;
-                        </p>
-                        <div className="mt-2.5 rounded-lg border border-primary/20 bg-primary/5 p-2.5 text-xs leading-relaxed text-foreground">
-                          <span className="mb-1 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary">
-                            <Bot className="size-3.5" /> AI Reply Agent · Sample Reply
-                          </span>
-                          <TypedText
-                            animate={animate}
-                            text="Thanks for reaching out. Happy to walk you through it — here is a link to pick a time that suits you this week."
-                          />
-                        </div>
-                        <div className="mt-2.5 flex items-center gap-2 text-xs font-semibold text-primary">
-                          <Check className="size-3.5" /> AI reply workflow routes qualified interest
-                          to your calendar and GHL CRM.
-                        </div>
-                      </div>
-
-                      <div
-                        style={rowDelay(1)}
-                        className="hero-row-in hero-preview-row rounded-2xl border border-border bg-card p-5"
-                      >
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="text-xs font-bold text-foreground">
-                            Sample Buyer · Consulting Founder
-                          </span>
-                          <span className="shrink-0 whitespace-nowrap rounded bg-primary/20 px-2 py-0.5 text-xs font-bold text-primary font-display">
-                            INTERESTED
-                          </span>
-                        </div>
-                        <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-                          &ldquo;Can you share more about your consulting approach and next
-                          steps?&rdquo;
-                        </p>
-                        <div className="mt-2.5 flex items-center gap-2 text-xs font-semibold text-primary">
-                          <Bot className="size-3.5" /> AI reply workflow supports relevant responses
-                          and follow-ups.
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="hero-preview-summary min-w-0 rounded-2xl border border-primary/20 p-5 flex flex-col justify-between sm:p-6">
-                    <div>
-                      <span className="mb-4 grid size-10 place-items-center rounded-xl bg-card text-primary"><Bot className="size-5" aria-hidden="true" /></span>
-                      <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground font-display">
-                        Reply Workflow
-                      </span>
-                      <strong className="mt-3 block font-display text-5xl font-bold tracking-tight text-primary">
-                        24/7
-                      </strong>
-                      <span className="mt-1 block text-sm font-semibold text-foreground">AI reply support</span>
-                      <p className="mt-1 text-xs text-muted-foreground">
-                        Instant classification, objection handling &amp; routing.
-                      </p>
-
-                      <div className="engine-summary-details mt-4 space-y-2 border-t border-border pt-3 text-xs">
-                        <div className="flex flex-wrap justify-between gap-x-2 gap-y-1">
-                          <span className="text-muted-foreground">Intent Classification:</span>
-                          <strong className="text-foreground">AI Assisted</strong>
-                        </div>
-                        <div className="flex flex-wrap justify-between gap-x-2 gap-y-1">
-                          <span className="text-muted-foreground">Follow-Up:</span>
-                          <strong className="text-success">Connected</strong>
-                        </div>
-                        <div className="flex flex-wrap justify-between gap-x-2 gap-y-1">
-                          <span className="text-muted-foreground">Appointment Workflow:</span>
-                          <strong className="text-foreground">GHL CRM</strong>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="mt-4 rounded-xl border border-success/30 bg-success/10 p-3 text-center">
-                      <span className="text-xs font-bold text-success">
-                        Buyer Interest → Qualified Next Step
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Tab 3: Complimentary GHL CRM */}
-            {activeTab === "infra" && (
-              <div key={contentKey} className="engine-dashboard min-w-0 animate-in fade-in duration-300">
-                <div className="engine-dashboard-grid grid min-w-0 gap-4">
-                  <div className="engine-example-list min-w-0 space-y-4">
-                    <div className="engine-list-header flex items-center justify-between gap-3">
-                      <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground font-display">
-                        Complimentary GHL CRM · Example Pipeline
-                      </span>
-                      <span className="shrink-0 rounded-md border border-success/30 bg-success/10 px-2 py-0.5 text-xs font-bold text-success font-display">
-                        Included Free
-                      </span>
-                    </div>
-
-                    <div className="engine-pipeline-grid grid grid-cols-2 gap-3">
-                      {[
-                        {
-                          stage: "New Conversations",
-                          source: "LinkedIn Outreach",
-                          status: "Synced",
-                          Icon: Linkedin,
-                        },
-                        { stage: "Replies Classified", source: "AI Reply Agent", status: "Live", Icon: Bot },
-                        { stage: "Qualified Leads", source: "AI Reply Agent", status: "Routed", Icon: Target },
-                        { stage: "Appointments", source: "Calendar", status: "Connected", Icon: CalendarCheck },
-                        { stage: "Follow-Ups", source: "Sequences", status: "Active", Icon: MessageSquareText },
-                        { stage: "Reporting", source: "Dashboard", status: "Real-Time", Icon: Activity },
-                      ].map((card, index) => (
-                        <div
-                          key={card.stage}
-                          style={rowDelay(index)}
-                          className="hero-row-in hero-preview-row min-w-0 rounded-2xl border border-border bg-card p-4 text-xs"
-                        >
-                          <div className="mb-3 flex items-center justify-between"><span className="grid size-9 place-items-center rounded-lg bg-primary-soft text-primary"><card.Icon className="size-4" aria-hidden="true" /></span><span className="font-display text-xs font-semibold text-muted-foreground/60">0{index + 1}</span></div>
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="min-w-0 text-xs font-semibold text-foreground">
-                              {card.stage}
+                            <span className="engine-lead-status inline-flex w-fit shrink-0 items-center gap-1 rounded-full bg-success/10 px-2.5 py-1 text-[11px] font-semibold text-success">
+                              <CircleCheck className="size-3.5" aria-hidden="true" /> {lead.badge}
                             </span>
-                            <span className="size-1.5 shrink-0 rounded-full bg-success animate-pulse" />
                           </div>
-                          <div className="mt-2 flex flex-wrap justify-between gap-2 text-xs text-muted-foreground">
-                            <span>{card.source}</span>
-                            <span className="shrink-0 font-bold text-success">{card.status}</span>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div className="rounded-xl border border-border bg-soft p-3.5 text-xs text-muted-foreground flex items-center gap-3">
-                      <Layers className="size-5 text-primary shrink-0" />
-                      <span>
-                        Contacts, follow-ups and opportunities connected in one pipeline, with a
-                        real-time dashboard.
-                      </span>
+                        ))}
+                      </div>
                     </div>
                   </div>
+                )}
 
-                  <div className="hero-preview-summary min-w-0 rounded-2xl border border-primary/20 p-5 flex flex-col justify-between sm:p-6">
-                    <div>
-                      <span className="mb-4 grid size-10 place-items-center rounded-xl bg-card text-primary"><CalendarCheck className="size-5" aria-hidden="true" /></span>
-                      <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground font-display">
-                        Quarterly Commitment
-                      </span>
-                      <strong className="mt-3 block font-display text-5xl font-bold tracking-tight text-primary">
-                        <CountUp to={10} animate={animate} />
-                      </strong>
-                      <span className="mt-1 block text-sm font-semibold text-foreground">Qualified appointments per quarter</span>
-                      <p className="mt-1 text-xs text-muted-foreground">
-                        Our commitment, tracked in your complimentary GHL CRM. Not a sample client result.
-                      </p>
+                {/* View 2: AI Reply Agent */}
+                {activeTab === "replies" && (
+                  <div key={contentKey} className="engine-view animate-in fade-in duration-300">
+                    <EngineKpis
+                      Icon={Bot}
+                      label="Reply Workflow"
+                      value="24/7"
+                      unit="AI reply support"
+                      note="Instant classification, objection handling & routing."
+                      details={[
+                        { label: "Intent Classification", value: "AI Assisted" },
+                        { label: "Follow-Up", value: "Connected", good: true },
+                        { label: "Appointment Workflow", value: "GHL CRM" },
+                      ]}
+                    />
+                    <div className="engine-panel">
+                      <div className="engine-panel-head">
+                        <strong>Example Buyer Replies &amp; AI Classification</strong>
+                        <span className="engine-panel-chip is-success">Buyer Interest → Qualified Next Step</span>
+                      </div>
+                      <div className="engine-inbox">
+                        <div style={rowDelay(0)} className="hero-row-in hero-preview-row engine-inbox-item">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="text-xs font-bold text-foreground">Sample Buyer · Managing Partner</span>
+                            <span className="shrink-0 whitespace-nowrap rounded-full bg-success/15 px-2.5 py-0.5 font-display text-[11px] font-bold text-success">BOOKED DEMO</span>
+                          </div>
+                          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                            &ldquo;We’re exploring support for our operations strategy. Let’s discuss
+                            how your consulting team can help.&rdquo;
+                          </p>
+                          <div className="mt-2.5 rounded-lg border border-primary/20 bg-primary/5 p-2.5 text-xs leading-relaxed text-foreground">
+                            <span className="mb-1 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-primary">
+                              <Bot className="size-3.5" aria-hidden="true" /> AI Reply Agent · Sample Reply
+                            </span>
+                            <TypedText
+                              animate={animate}
+                              text="Thanks for reaching out. Happy to walk you through it — here is a link to pick a time that suits you this week."
+                            />
+                          </div>
+                          <div className="mt-2.5 flex items-start gap-2 text-xs font-semibold text-primary">
+                            <Check className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" /> AI reply workflow routes qualified interest to your calendar and GHL CRM.
+                          </div>
+                        </div>
 
-                      <div className="engine-summary-details mt-4 space-y-2 border-t border-border pt-3 text-xs">
-                        <div className="flex flex-wrap justify-between gap-x-2 gap-y-1">
-                          <span className="text-muted-foreground">Pipeline Tracking:</span>
-                          <strong className="text-foreground">Connected</strong>
-                        </div>
-                        <div className="flex flex-wrap justify-between gap-x-2 gap-y-1">
-                          <span className="text-muted-foreground">Dashboard:</span>
-                          <strong className="text-success">Real-Time</strong>
-                        </div>
-                        <div className="flex flex-wrap justify-between gap-x-2 gap-y-1">
-                          <span className="text-muted-foreground">Optional Channels:</span>
-                          <strong className="text-foreground">Email &amp; Ads</strong>
+                        <div style={rowDelay(1)} className="hero-row-in hero-preview-row engine-inbox-item">
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <span className="text-xs font-bold text-foreground">Sample Buyer · Consulting Founder</span>
+                            <span className="shrink-0 whitespace-nowrap rounded-full bg-primary/15 px-2.5 py-0.5 font-display text-[11px] font-bold text-primary">INTERESTED</span>
+                          </div>
+                          <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
+                            &ldquo;Can you share more about your consulting approach and next
+                            steps?&rdquo;
+                          </p>
+                          <div className="mt-2.5 flex items-start gap-2 text-xs font-semibold text-primary">
+                            <Bot className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" /> AI reply workflow supports relevant responses and follow-ups.
+                          </div>
                         </div>
                       </div>
                     </div>
-                    <div className="mt-4 rounded-xl border border-primary/30 bg-primary/10 p-3 text-center">
-                      <span className="text-xs font-bold text-primary">
-                        One CRM. No Disconnected Leads.
-                      </span>
+                  </div>
+                )}
+
+                {/* View 3: Complimentary GHL CRM */}
+                {activeTab === "infra" && (
+                  <div key={contentKey} className="engine-view animate-in fade-in duration-300">
+                    <EngineKpis
+                      Icon={CalendarCheck}
+                      label="Quarterly Commitment"
+                      value={<CountUp to={10} animate={animate} />}
+                      unit="Qualified appointments per quarter"
+                      note="Our commitment, tracked in your complimentary GHL CRM. Not a sample client result."
+                      details={[
+                        { label: "Pipeline Tracking", value: "Connected" },
+                        { label: "Dashboard", value: "Real-Time", good: true },
+                        { label: "Optional Channels", value: "Email & Ads" },
+                      ]}
+                    />
+                    <div className="engine-panel">
+                      <div className="engine-panel-head">
+                        <strong>Complimentary GHL CRM · Example Pipeline</strong>
+                        <span className="engine-panel-chip is-success">Included Free</span>
+                      </div>
+                      <div className="engine-pipeline-grid">
+                        {[
+                          { stage: "New Conversations", source: "LinkedIn Outreach", status: "Synced", Icon: Linkedin },
+                          { stage: "Replies Classified", source: "AI Reply Agent", status: "Live", Icon: Bot },
+                          { stage: "Qualified Leads", source: "AI Reply Agent", status: "Routed", Icon: Target },
+                          { stage: "Appointments", source: "Calendar", status: "Connected", Icon: CalendarCheck },
+                          { stage: "Follow-Ups", source: "Sequences", status: "Active", Icon: MessageSquareText },
+                          { stage: "Reporting", source: "Dashboard", status: "Real-Time", Icon: Activity },
+                        ].map((card, index) => (
+                          <div
+                            key={card.stage}
+                            style={rowDelay(index)}
+                            className="hero-row-in hero-preview-row engine-stage"
+                          >
+                            <span className="engine-stage-icon" aria-hidden="true"><card.Icon className="size-4" /></span>
+                            <div className="min-w-0">
+                              <span className="engine-stage-step">Stage 0{index + 1}</span>
+                              <span className="block text-sm font-semibold text-foreground">{card.stage}</span>
+                              <span className="mt-1 flex flex-wrap items-center justify-between gap-x-2 gap-y-1 text-xs text-muted-foreground">
+                                <span>{card.source}</span>
+                                <span className="inline-flex shrink-0 items-center gap-1.5 font-bold text-success">
+                                  <span className="size-1.5 rounded-full bg-success animate-pulse" /> {card.status}
+                                </span>
+                              </span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                      <div className="engine-panel-foot">
+                        <Layers className="size-4 shrink-0 text-primary" aria-hidden="true" />
+                        <span>
+                          <strong className="text-foreground">One CRM. No Disconnected Leads.</strong>{" "}
+                          Contacts, follow-ups and opportunities connected in one pipeline, with a
+                          real-time dashboard.
+                        </span>
+                      </div>
                     </div>
                   </div>
-                </div>
+                )}
               </div>
-            )}
             </div>
             <div className="flex flex-col gap-4 border-t border-border bg-soft/50 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8">
               <div className="flex min-w-0 items-start gap-2.5">
