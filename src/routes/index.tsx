@@ -417,6 +417,11 @@ const faqs = [
       "We manage the outreach, replies and follow-ups. Your team provides input on your offer and ideal buyers, reviews content when needed and takes qualified sales calls. We agree the review rhythm before launch so responsibilities are clear.",
   },
   {
+    question: "How do you write founder content in our voice?",
+    answer:
+      "We start with your point of view, offer and examples of how you communicate. Drafts are shaped around your consulting expertise and reviewed with you before publishing, so the content sounds like your firm rather than generic outreach.",
+  },
+  {
     question: "What do I keep if I pause or stop?",
     answer:
       "You keep the GHL CRM pipeline, your lead data, and the LinkedIn accounts. Nothing is held back when you pause or stop.",

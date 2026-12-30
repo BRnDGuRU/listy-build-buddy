@@ -53,4 +53,4 @@
 - [x] Shorten the phone opening while preserving the SaaS showcase and approved offers
 - [x] Verify quick fixes on desktop, compact preview and phone
 - [x] Publish the approved partner-time FAQ answer
-- [ ] Publish the content-voice FAQ answer (waiting on owner approval)
+- [x] Publish the approved content-voice FAQ answer
