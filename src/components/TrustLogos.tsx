@@ -163,7 +163,7 @@ function PlatformSlider() {
   return (
     <div className="w-full min-w-0">
       <div className="mb-2 flex items-center justify-between gap-3 px-2 sm:px-4">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+        <span className="text-[12px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
           Platforms we work with
         </span>
         <div className="flex items-center gap-2">
@@ -207,7 +207,7 @@ export function TrustShowcase() {
   return (
     <div data-testid="trust-showcase" className="w-full min-w-0">
       <div role="group" aria-label="Review platforms" className="flex flex-col items-center gap-3 pb-7">
-        <span className="text-[10px] font-medium uppercase tracking-[0.14em] text-muted-foreground">Review platforms</span>
+        <span className="text-[12px] font-medium uppercase tracking-[0.14em] text-muted-foreground">Review platforms</span>
         <div className="flex items-center justify-center gap-6 sm:gap-9">
           <GoogleLogo />
           <TrustpilotLogo />

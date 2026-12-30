@@ -47,3 +47,9 @@
 - [x] Verify the app view on desktop, preview size and phone
 - [x] Refine mobile SaaS tabs, readable dashboard cards and comfortable spacing
 - [x] Check all mobile views, controls and unchanged pricing with desktop preservation
+
+- [x] Add a consulting share image and remove long-dash copy from the homepage
+- [x] Raise small homepage and trust text to at least 12px
+- [x] Shorten the phone opening while preserving the SaaS showcase and approved offers
+- [x] Verify quick fixes on desktop, compact preview and phone
+- [ ] Publish two proposed FAQ answers (waiting on owner approval of each draft)

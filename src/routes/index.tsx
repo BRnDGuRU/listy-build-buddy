@@ -37,6 +37,7 @@ import { Button } from "@/components/ui/button";
 const BOOKING_URL = "https://www.brndgurumedia.com/widget/bookings/brndguru";
 const BOOKING_ANCHOR = "#book-now";
 
+import consultingShare from "@/assets/consulting-share.png.asset.json";
 import brndGuruLogo from "@/assets/brndguru-logo.png.asset.json";
 import { TrustShowcase } from "@/components/TrustLogos";
 
@@ -60,6 +61,11 @@ export const Route = createFileRoute("/")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: `https://consulting.brndguru.com${consultingShare.url}` },
+      { property: "og:image:width", content: "1760" },
+      { property: "og:image:height", content: "880" },
+      { property: "og:image:alt", content: "Brnd Guru Consulting Rev Engine for US B2B consulting firms" },
+      { name: "twitter:image", content: `https://consulting.brndguru.com${consultingShare.url}` },
     ],
   }),
   component: HomePage,
@@ -808,7 +814,7 @@ function Hero() {
 
           {/* Clean Subtitle Paragraph (ListKit Style with Underline & Highlight Box) */}
           <div>
-            <p className="max-w-[960px] text-center text-base font-normal leading-[1.5] tracking-[-0.02em] text-muted-foreground sm:text-lg md:text-[21px]">
+            <p className="hidden max-w-[960px] text-center text-base sm:block font-normal leading-[1.5] tracking-[-0.02em] text-muted-foreground sm:text-lg md:text-[21px]">
               Turn your expertise into qualified sales conversations. LinkedIn outreach, AI replies, founder content and a complimentary GHL CRM, built for US consulting firms.{" "}
               <span className="underline decoration-primary decoration-[3px] underline-offset-4 font-semibold text-foreground">
                 We run your pipeline. You focus on your clients.
@@ -818,6 +824,13 @@ function Hero() {
               </span>
             </p>
           </div>
+
+          <p className="text-center text-[15px] leading-6 text-muted-foreground sm:hidden">
+            LinkedIn outreach, AI replies, founder content and a complimentary GHL CRM. We run your pipeline.
+            <span className="mt-2 block rounded-lg bg-primary/10 px-3 py-2 font-semibold text-foreground">
+              10 qualified appointments per quarter. Your $319 ops fee pauses if we miss the target.
+            </span>
+          </p>
 
           {/* Dual Pill CTA Buttons & Fast Direct Apply (ListKit Style) */}
           <div>
@@ -852,7 +865,7 @@ function Hero() {
           </div>
         </div>
 
-        <div className="w-full max-w-[980px]">
+        <div className="hidden w-full max-w-[980px] sm:block">
           <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-semibold tracking-[-0.02em] text-foreground">
             {["10+ LinkedIn Accounts", "AI Reply Agent", "Founder Content", "Real-Time Dashboard", "Complimentary GHL CRM"].map((benefit) => (
               <span key={benefit} className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card/80 px-3 py-2">
@@ -949,7 +962,7 @@ function Hero() {
 
               <div className="engine-app-main">
                 <div data-testid="engine-value-intro" className="engine-app-head">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
+                  <p className="text-[12px] font-semibold uppercase tracking-[0.14em] text-primary">
                     {activeTab === "scraping" ? "01 / Reach the right buyers" : activeTab === "replies" ? "02 / Keep conversations moving" : "03 / See your pipeline clearly"}
                   </p>
                   <h3 className="font-display font-bold text-foreground">
@@ -1029,13 +1042,13 @@ function Hero() {
                             </div>
                             <div className="engine-cell-segment min-w-0">
                               <span className="block text-xs font-medium text-foreground">{lead.company}</span>
-                              <span className="block text-[11px] text-muted-foreground">{lead.email}</span>
+                              <span className="block text-[12px] text-muted-foreground">{lead.email}</span>
                             </div>
                             <span className="engine-cell-channel inline-flex min-w-0 items-center gap-1.5 text-xs font-medium text-primary">
                               <Linkedin className="size-3.5 shrink-0" aria-hidden="true" />
                               {lead.tech}
                             </span>
-                            <span className="engine-lead-status inline-flex w-fit shrink-0 items-center gap-1 rounded-full bg-success/10 px-2.5 py-1 text-[11px] font-semibold text-success">
+                            <span className="engine-lead-status inline-flex w-fit shrink-0 items-center gap-1 rounded-full bg-success/10 px-2.5 py-1 text-[12px] font-semibold text-success">
                               <CircleCheck className="size-3.5" aria-hidden="true" /> {lead.badge}
                             </span>
                           </div>
@@ -1069,19 +1082,19 @@ function Hero() {
                         <div style={rowDelay(0)} className="hero-row-in hero-preview-row engine-inbox-item">
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <span className="text-xs font-bold text-foreground">Sample Buyer · Managing Partner</span>
-                            <span className="shrink-0 whitespace-nowrap rounded-full bg-success/15 px-2.5 py-0.5 font-display text-[11px] font-bold text-success">BOOKED DEMO</span>
+                            <span className="shrink-0 whitespace-nowrap rounded-full bg-success/15 px-2.5 py-0.5 font-display text-[12px] font-bold text-success">BOOKED DEMO</span>
                           </div>
                           <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
                             &ldquo;We’re exploring support for our operations strategy. Let’s discuss
                             how your consulting team can help.&rdquo;
                           </p>
                           <div className="mt-2.5 rounded-lg border border-primary/20 bg-primary/5 p-2.5 text-xs leading-relaxed text-foreground">
-                            <span className="mb-1 flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-primary">
+                            <span className="mb-1 flex items-center gap-1.5 text-[12px] font-bold uppercase tracking-wider text-primary">
                               <Bot className="size-3.5" aria-hidden="true" /> AI Reply Agent · Sample Reply
                             </span>
                             <TypedText
                               animate={animate}
-                              text="Thanks for reaching out. Happy to walk you through it — here is a link to pick a time that suits you this week."
+                              text="Thanks for reaching out. Happy to walk you through it. Here is a link to pick a time that suits you this week."
                             />
                           </div>
                           <div className="mt-2.5 flex items-start gap-2 text-xs font-semibold text-primary">
@@ -1092,7 +1105,7 @@ function Hero() {
                         <div style={rowDelay(1)} className="hero-row-in hero-preview-row engine-inbox-item">
                           <div className="flex flex-wrap items-center justify-between gap-2">
                             <span className="text-xs font-bold text-foreground">Sample Buyer · Consulting Founder</span>
-                            <span className="shrink-0 whitespace-nowrap rounded-full bg-primary/15 px-2.5 py-0.5 font-display text-[11px] font-bold text-primary">INTERESTED</span>
+                            <span className="shrink-0 whitespace-nowrap rounded-full bg-primary/15 px-2.5 py-0.5 font-display text-[12px] font-bold text-primary">INTERESTED</span>
                           </div>
                           <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
                             &ldquo;Can you share more about your consulting approach and next
@@ -1173,7 +1186,7 @@ function Hero() {
                 <Workflow className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
                 <div className="min-w-0">
                   <p className="text-xs font-semibold text-foreground">One partner builds, manages and scales your pipeline.</p>
-                  <p className="mt-1 text-[11px] leading-relaxed text-muted-foreground">Illustrative workflow only. Names, replies and statuses are examples, not client results.</p>
+                  <p className="mt-1 text-[12px] leading-relaxed text-muted-foreground">Illustrative workflow only. Names, replies and statuses are examples, not client results.</p>
                 </div>
               </div>
               <a href={BOOKING_ANCHOR} className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-primary/25 bg-card px-4 text-xs font-semibold text-primary transition-colors hover:border-primary hover:bg-primary-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
@@ -1283,8 +1296,8 @@ function InvestmentSection() {
             note: "14-day launch sprint · 90-day minimum implementation commitment",
             benefits: [
               "AI scraping & reply agents",
-              "8M+ B2B leads + 50K Agency Owners — complimentary",
-              "20K ManyReach credits — complimentary",
+              "8M+ B2B leads + 50K Agency Owners, complimentary",
+              "20K ManyReach credits, complimentary",
             ],
             cta: "Discuss Email GTM",
           },
@@ -1664,12 +1677,12 @@ function VariableCostsSection() {
                 <strong className="text-foreground">
                   $650 activation + $347/month retainer + $750/month infrastructure.
                 </strong>{" "}
-                The $750/month is the offer’s starting quote, not a price for the selected slider volume. Included sending volume is agreed before launch. If your scope needs a revised infrastructure quote, it replaces $750 — it is never added on top.
+                The $750/month is the offer’s starting quote, not a price for the selected slider volume. Included sending volume is agreed before launch. If your scope needs a revised infrastructure quote, it replaces $750; it is never added on top.
               </div>
             </div>
 
             <div className="border-t border-border bg-soft p-6 sm:p-8 lg:border-l lg:border-t-0">
-              <h3 className="font-display text-base font-bold">Scale Examples — Not Your Quote</h3>
+              <h3 className="font-display text-base font-bold">Illustrative Infrastructure Costs</h3>
               <div className="mt-5 grid grid-cols-2 gap-3">
                 {tiles.map((tile) => (
                   <div key={tile.label} className="rounded-xl border border-border bg-card p-4">
@@ -1860,8 +1873,8 @@ const techIntegrations = [
     points: [
       "14-day email launch sprint",
       "AI scraping & reply agents",
-      "8M+ B2B leads + 50K Agency Owners — complimentary",
-      "20K ManyReach credits — complimentary",
+      "8M+ B2B leads + 50K Agency Owners, complimentary",
+      "20K ManyReach credits, complimentary",
     ],
     tools: [
       { name: "AI Scraping & Reply Agents", role: "Research & Reply Workflows", badge: "Email" },
@@ -1899,7 +1912,7 @@ function TechStackSection() {
       <div className="page-container max-w-[1040px]">
         <SplitHead
           title="Your Channels. Connected To One CRM."
-          text="Core LinkedIn outreach, optional email and optional retargeting — all connected to your complimentary GHL CRM."
+          text="Core LinkedIn outreach, optional email and optional retargeting, all connected to your complimentary GHL CRM."
           cta="Book a Strategy Call"
         />
         <div className="mt-14 space-y-16 lg:space-y-20">
@@ -1962,7 +1975,7 @@ function IncludedSection() {
             <h2 className="section-title">Everything Inside Your Engine.</h2>
             <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
               Start with Consulting Rev Engine™. Add email reach or paid retargeting when you need
-              it — without rebuilding your pipeline.
+              it, without rebuilding your pipeline.
             </p>
             <div className="mt-6">
               <SmallCta />
@@ -2182,7 +2195,7 @@ function FaqSection() {
           <div>
             <h2 className="section-title">Everything You Need To Know</h2>
             <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-              Core offer, optional top-ups, pricing and commitment — explained clearly.
+              Core offer, optional top-ups, pricing and commitment, explained clearly.
             </p>
           </div>
         </Reveal>
