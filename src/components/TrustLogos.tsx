@@ -158,9 +158,17 @@ const PLATFORM_LOGOS = [
 
 function PlatformSlider() {
   const [playing, setPlaying] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
-    setPlaying(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const syncMotion = () => {
+      setReducedMotion(preference.matches);
+      setPlaying(!preference.matches);
+    };
+    syncMotion();
+    preference.addEventListener("change", syncMotion);
+    return () => preference.removeEventListener("change", syncMotion);
   }, []);
 
   return (
@@ -169,7 +177,11 @@ function PlatformSlider() {
         <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground">
           Platforms we work with
         </span>
-        <button
+        <div className="flex items-center gap-2">
+          {reducedMotion && !playing && (
+            <span className="text-[11px] text-muted-foreground">Reduced motion enabled</span>
+          )}
+          <button
           type="button"
           aria-label={playing ? "Pause platform logo slider" : "Resume platform logo slider"}
           title={playing ? "Pause logo motion" : "Resume logo motion"}
@@ -177,7 +189,8 @@ function PlatformSlider() {
           className="inline-flex size-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-primary-soft hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
         >
           {playing ? <Pause className="size-3.5" aria-hidden="true" /> : <RotateCcw className="size-3.5" aria-hidden="true" />}
-        </button>
+          </button>
+        </div>
       </div>
       <div
         className="trust-logo-slider"
