@@ -35,3 +35,5 @@
 
 - [x] Refine the value showcase into a feature-led SaaS-style presentation without changing the consulting offer
 - [x] Verify all three showcase views, motion controls and compact layouts
+- [x] Tighten showcase spacing and refine premium visual hierarchy without changing offers or pricing
+- [x] Check the refined showcase on desktop, compact preview and phone
