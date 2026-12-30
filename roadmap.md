@@ -37,3 +37,5 @@
 - [x] Verify all three showcase views, motion controls and compact layouts
 - [x] Tighten showcase spacing and refine premium visual hierarchy without changing offers or pricing
 - [x] Check the refined showcase on desktop, compact preview and phone
+- [x] Improve mobile showcase hierarchy, readable navigation and comfortable card spacing
+- [x] Verify mobile views, touch targets, motion controls and desktop preservation
