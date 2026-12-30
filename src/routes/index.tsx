@@ -412,6 +412,11 @@ const faqs = [
       "Full US business hours: 9am–5pm Eastern, Monday to Friday, for calls and replies.",
   },
   {
+    question: "How much of our partners’ time is needed each week?",
+    answer:
+      "We manage the outreach, replies and follow-ups. Your team provides input on your offer and ideal buyers, reviews content when needed and takes qualified sales calls. We agree the review rhythm before launch so responsibilities are clear.",
+  },
+  {
     question: "What do I keep if I pause or stop?",
     answer:
       "You keep the GHL CRM pipeline, your lead data, and the LinkedIn accounts. Nothing is held back when you pause or stop.",

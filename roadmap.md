@@ -52,4 +52,5 @@
 - [x] Raise small homepage and trust text to at least 12px
 - [x] Shorten the phone opening while preserving the SaaS showcase and approved offers
 - [x] Verify quick fixes on desktop, compact preview and phone
-- [ ] Publish two proposed FAQ answers (waiting on owner approval of each draft)
+- [x] Publish the approved partner-time FAQ answer
+- [ ] Publish the content-voice FAQ answer (waiting on owner approval)
