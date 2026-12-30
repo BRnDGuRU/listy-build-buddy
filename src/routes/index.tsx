@@ -920,6 +920,7 @@ function Hero() {
                       key={view.id}
                       type="button"
                       role="tab"
+                      aria-label={view.label}
                       aria-selected={activeTab === view.id}
                       onClick={() => pickTab(view.id)}
                       className={`engine-feature-tab ${activeTab === view.id ? "is-active" : ""}`}
@@ -927,9 +928,12 @@ function Hero() {
                       <span className="engine-feature-icon" aria-hidden="true">
                         <view.Icon className="size-4" />
                       </span>
-                      <span className="min-w-0">
+                      <span className="engine-feature-copy min-w-0">
                         <span className="block">{view.label}</span>
                         <span className="engine-feature-detail">{view.detail}</span>
+                      </span>
+                      <span className="engine-feature-mobile-label" aria-hidden="true">
+                        {view.id === "scraping" ? "Outreach" : view.id === "replies" ? "AI Replies" : "GHL CRM"}
                       </span>
                       {tabProgress(view.id)}
                     </button>

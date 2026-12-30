@@ -828,6 +828,7 @@ section[id],
   text-transform: uppercase;
 }
 .engine-app-nav { display: flex; flex-direction: column; gap: 4px; }
+.engine-feature-mobile-label { display: none; }
 .engine-feature-tab {
   position: relative;
   display: grid;
@@ -1067,8 +1068,24 @@ section[id],
   .engine-product-window > :first-child > :first-child > div > span { display: block; margin-top: 4px; line-height: 1.55; }
   .engine-product-window > :first-child > :last-child { flex-direction: row-reverse; justify-content: space-between; }
   .engine-app-side { padding: 12px; }
-  .engine-app-nav { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  .engine-feature-tab { min-height: 60px; padding: 10px 12px; gap: 12px; border-color: var(--border); background: var(--card); }
+  .engine-app-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .engine-feature-tab {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    align-content: center;
+    min-height: 88px;
+    padding: 12px 4px;
+    gap: 8px;
+    text-align: center;
+    background: transparent;
+  }
+  .engine-feature-copy { display: none; }
+  .engine-feature-mobile-label { display: block; font-size: 0.75rem; line-height: 1.4; }
+  .engine-feature-tab.is-active {
+    border-color: color-mix(in oklab, var(--primary) 25%, var(--border));
+    background: var(--card);
+    color: var(--primary);
+  }
   .engine-feature-detail { font-size: 0.75rem; }
   .engine-app-main { padding: 20px 16px; }
   .engine-app-head h3 { font-size: 1.375rem; line-height: 1.28; text-wrap: balance; }
@@ -1076,17 +1093,35 @@ section[id],
   .engine-view { gap: 16px; margin-top: 20px; }
   .engine-kpis { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .engine-kpi { padding: 12px 14px; }
-  .engine-kpi:not(.engine-kpi-main) { flex-direction: row; align-items: center; padding-right: 38px; }
-  .engine-kpi:not(.engine-kpi-main) > strong { text-align: right; font-size: 0.8125rem; }
-  .engine-kpi-label { padding-right: 0; }
+  .engine-kpi:not(.engine-kpi-main) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 12px; padding: 14px 34px 14px 14px; }
+  .engine-kpi:not(.engine-kpi-main) > strong { text-align: right; font-size: 0.875rem; line-height: 1.45; }
+  .engine-kpi-label { padding-right: 0; font-size: 0.75rem; letter-spacing: 0.025em; }
   .engine-kpi-state { top: 50%; transform: translateY(-50%); }
   .engine-kpi-main { padding: 16px; gap: 8px; }
   .engine-kpi-main p { font-size: 0.8125rem; line-height: 1.6; }
   .engine-table-head { display: none; }
-  .engine-table-row { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 14px; }
-  .engine-table-row:first-of-type { border-top: 0; }
-  .engine-inbox-item p { font-size: 0.8125rem; line-height: 1.6; }
-  .engine-pipeline-grid { grid-template-columns: minmax(0, 1fr); padding: 12px; }
+  .engine-panel-head { display: grid; grid-template-columns: minmax(0, 1fr); padding: 16px; gap: 10px; }
+  .engine-panel-head strong { font-size: 0.9375rem; line-height: 1.45; }
+  .engine-panel-chip { justify-self: start; font-size: 0.75rem; line-height: 1.55; }
+  .engine-table { display: grid; gap: 12px; padding: 12px; background: color-mix(in oklab, var(--soft) 50%, var(--card)); }
+  .engine-table-row { grid-template-columns: minmax(0, 1fr); gap: 14px; padding: 16px; border: 1px solid var(--border); border-radius: 10px; background: var(--card); }
+  .engine-cell-buyer { padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+  .engine-cell-buyer strong { font-size: 0.9375rem; }
+  .engine-cell-buyer span:not([aria-hidden]), .engine-cell-segment span, .engine-cell-channel { font-size: 0.8125rem; line-height: 1.55; }
+  .engine-cell-segment span + span { margin-top: 3px; }
+  .engine-lead-status { font-size: 0.75rem; }
+  .engine-inbox-item { padding: 18px 16px; }
+  .engine-inbox-item > div:first-child { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .engine-inbox-item > div:first-child > span:last-child { justify-self: start; }
+  .engine-inbox-item p, .engine-inbox-item > div { font-size: 0.875rem; line-height: 1.65; }
+  .engine-inbox-item > div:first-child > span:first-child { font-size: 0.875rem; line-height: 1.5; }
+  .engine-inbox-item > div:nth-of-type(2) { padding: 14px; margin-top: 14px; }
+  .engine-pipeline-grid { grid-template-columns: minmax(0, 1fr); padding: 12px; gap: 12px; }
+  .engine-stage { padding: 16px 14px; gap: 12px; }
+  .engine-stage-icon { width: 40px; height: 40px; }
+  .engine-stage-step { margin-bottom: 4px; font-size: 0.6875rem; }
+  .engine-stage > div > span:last-child { font-size: 0.8125rem; line-height: 1.55; }
+  .engine-panel-foot { padding: 16px; font-size: 0.8125rem; line-height: 1.65; }
   .engine-product-window > :last-child { padding: 18px 16px; gap: 16px; }
   .engine-product-window > :last-child p { line-height: 1.6; }
   .engine-product-window > :last-child > a { width: 100%; min-height: 48px; }

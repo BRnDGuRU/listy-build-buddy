@@ -45,3 +45,5 @@
 
 - [x] Rebuild the showcase as a SaaS app view: app navigation, key-number tiles, buyer table and pipeline panels
 - [x] Verify the app view on desktop, preview size and phone
+- [x] Refine mobile SaaS tabs, readable dashboard cards and comfortable spacing
+- [x] Check all mobile views, controls and unchanged pricing with desktop preservation
